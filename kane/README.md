@@ -4,7 +4,7 @@ A continuous dogfooding loop for Kane CLI (TestMu AI / LambdaTest) on one evolvi
 
 The full journal, with every finding marked **[file]**, is in [`LOOP_LOG.md`](LOOP_LOG.md).
 
-## Scorecard (cycles 000–059, 2026-12-16)
+## Scorecard (cycles 000–063, 2026-12-16)
 
 ### Did Kane react correctly to each kind of change?
 
@@ -30,6 +30,10 @@ The full journal, with every finding marked **[file]**, is in [`LOOP_LOG.md`](LO
 | Latent product bug, out of spec → specified | own ride group offered back as a "Suggested Match" (found by me in a Kane screenshot, 052); spec R8.1 added (053) | catch once specified | **Caught at `application_issue` 0.99**: reconcile → approve → design → run in about 4 min, about 125 credits. Fixed in SQL (migration 034) → green. Before the spec, runs screenshotted it and passed without comment. |
 | Display-format change that contradicts the spec | 24-hour times ("18:30 ±30 min") while R6.10 says "9:00 AM ±15 min" (056) | flag | **FALSE PASS with fabricated evidence.** Replay failed correctly. Heal re-ran, and the analyzer reported the observed value as "6:30 PM ±30 min" (not on the page) while its generated check compared against '18:30 ±30 min'. After the spec was updated (057), reconcile replaced exactly the 2 affected tests for 38 credits. |
 | Product setting surfaced by a misfire | Knot's sign-out was global (revokes every device) (057–058) | n/a | A parallel test's agent signed out David to switch riders, killing another test's session. Kane filed "signed-in rider sent to login" as `application_issue` 0.96. Literally true, wrongly attributed; found via the Supabase audit log. Fixed in product (`scope: "local"`) and in tests (one rider per test). |
+| Nav label copy change contradicting 2 specs | "Post Ride" → "New ride" (060) | flag | **Caught** (`application_issue` 0.97) by the one test that asserts nav labels. Collateral: a test that recorded the nav click as a *text* locator failed, heal restarted on a consumed signup, and the verdict was "clicked submit on an incomplete form". Whether a UI change is free or catastrophic depends on invisible recording details. |
+| Silent validation regression | Seats needed offers 5 and 6 (spec: up to 4) (061) | catch | **Caught**, `application_issue` 0.99. |
+| Icon-only destructive control | "Decline" text → ✕ with `aria-label="Decline request"` (063) | ignore or flag | **Ignored:** 8/8 pure replay (71 credits); "a Decline button" passed via the accessible name (containment). |
+| No change (steady state) | 062 | pass | 30/31. One **false product bug** near the top of the hour: an "expired" window that hadn't expired (the agent ignored its own ±15 min). |
 
 ### Real Knot bugs Kane found by itself (plus, 053: own-group suggestion, caught at 0.99 once specified)
 1. The Sign up button was disabled for malformed emails, so the spec'd "Please enter a valid email address." could never appear.
@@ -64,6 +68,8 @@ The full journal, with every finding marked **[file]**, is in [`LOOP_LOG.md`](LO
 | Check bound to the wrong (seeded) card (B7) | "Check what you created, not something similar…" | **Not fixed.** The wrong binding lives in the *recorded* check, which replay runs without the agent. `testrun run --author` kept it. A freshly minted test failed for the wrong reason. **0 clean catches in 4 attempts.** |
 
 ### Cost and speed (per full run)
+- **Day-long loop (cycles 050–063, 30–31 tests):** full runs cost **236–1,022 credits and 7–23 min**, and the spread is driven almost entirely by **which flaky tests heal**, not by the change under test. After removing stored-value dependencies from the worst flake (061), a no-change run cost 485 credits in 10 min (062). Pure replay is about 8 credits per test (051: 28 tests, 236 credits). Single-use-case runs after a change cost 70–400 credits.
+- **Chronic heal sources** (all from record/replay design): values stored in one step and read in a later one (lost across replay↔heal), frozen signup emails plus heal-restart after signup, secrets not injected on replay, and **time-relative steps frozen into recordings** (past dates, "an hour that has passed").
 - Replay-only runs: **4–5 min, about 190–350 credits** for 14–22 tests.
 - Runs with heal or authoring: 7–19 min, 400–830 credits.
 - Reconcile: about 2.5–4 min, 66–75 credits. Evolve: about 20–60 s and 6–30 credits per use case.

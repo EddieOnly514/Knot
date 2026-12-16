@@ -1,0 +1,25 @@
+Set up Kane CLI so you can check web flows in a real Chrome browser for me.
+Do every step yourself. Only stop if a step needs me, and then tell me exactly what to click.
+Run commands one at a time, keep temp files in the current directory and delete them after.
+
+1. If `kane-cli --version` fails, install it: npm install -g @testmuai/kane-cli
+2. Install the Kane CLI skill: npx @testmuai/kane-cli-skill
+3. Read https://www.testmuai.com/kane-cli-agent/AGENTS.md and follow it whenever I ask you to test,
+   verify, or check something in a browser.
+4. Sign me in with the first option that works. Never ask me to paste a key, password or token here.
+   a. `kane-cli whoami` says I'm signed in: go to step 5.
+   b. LT_USERNAME and LT_ACCESS_KEY are set in your environment:
+      kane-cli login --username "$LT_USERNAME" --access-key "$LT_ACCESS_KEY"
+   c. This machine has a screen (macOS, Windows, or Linux with $DISPLAY set, and not over SSH):
+      run `kane-cli login --oauth` with a 5-minute shell timeout and tell me: "A sign-in page opened in
+      your browser. Log in, or click Sign Up if you're new." If it fails or times out, go to d.
+   d. Otherwise start the free no-account trial: run `kane-cli --help --free-onboarding --agent` and
+      follow its steps, ending with `kane-cli login --token-stdin --identity <your agent name>`.
+      Don't print the token. Keep the claim_url and its expiry.
+5. Prove the setup works:
+   kane-cli run "Go to https://ecommerce-playground.lambdatest.io and verify the search box is visible" --agent --headless --timeout 120
+6. Tell me in a few lines: pass or fail, the test_url, and the .evidence pack path. If you used the trial,
+   give me the claim_url and say "open it before HH:MM UTC to keep your runs". If I already have an
+   account, say I can switch to it later with `kane-cli login --oauth` on my own computer.
+7. From now on, before you tell me a UI change is done, check it with Kane CLI and give me the
+   .evidence pack path and the run's test_url.

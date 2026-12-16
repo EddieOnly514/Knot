@@ -1,0 +1,16 @@
+#!/bin/bash
+# PROTOTYPE of a proposed CLI feature, not shipped by TestMu:
+#   kane-cli login --trial [--identity <agent>]   -> one-command no-account sign-in
+# Every other invocation is passed to the real kane-cli further down PATH.
+SELF_DIR=$(cd "$(dirname "$0")" && pwd)
+REAL=$(PATH=$(echo "$PATH" | tr ':' '\n' | grep -vx "$SELF_DIR" | paste -sd:) command -v kane-cli)
+[ -z "$REAL" ] && { echo "kane-cli: command not found" >&2; exit 127; }
+if [ "$1" = "login" ] && [[ " $* " == *" --trial "* ]]; then
+  ident=$(echo "$*" | sed -n 's/.*--identity \([^ ]*\).*/\1/p'); ident=${ident:-${KANE_CLI_USER_AGENT:-agent}}
+  exec node "$SELF_DIR/trial.js" "$REAL" "$ident"
+fi
+if [ "$1" = "login" ] && [[ " $* " == *" --help "* || " $* " == *" -h "* ]]; then
+  "$REAL" "$@" | sed 's/^  --oauth .*/&\n  --trial                  No account? Start a free 1-hour trial in one step (works headless; prints a claim_url)/'
+  exit 0
+fi
+exec "$REAL" "$@"

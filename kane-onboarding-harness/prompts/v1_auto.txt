@@ -1,0 +1,22 @@
+Set up Kane CLI so you can check web flows in a real Chrome browser for me.
+Work through every step yourself and don't stop to ask me anything. Run commands one at a time (no `&&` or `;`),
+and keep any temp files in the current directory, deleting them when you're done.
+
+1. If `kane-cli --version` fails, install it: npm install -g @testmuai/kane-cli
+2. Install the Kane CLI skill: npx @testmuai/kane-cli-skill
+3. Read https://www.testmuai.com/kane-cli-agent/AGENTS.md and follow it whenever I ask you to test,
+   verify, or check something in a browser.
+4. Sign in using the first option that applies. Never use `kane-cli login --oauth`, and never ask me to paste a key or token here.
+   a. `kane-cli whoami` shows I'm signed in: go to step 5.
+   b. LT_USERNAME and LT_ACCESS_KEY are set in your environment:
+      kane-cli login --username "$LT_USERNAME" --access-key "$LT_ACCESS_KEY"
+   c. Otherwise, start the free no-account trial: run `kane-cli --help --free-onboarding --agent` and follow
+      its steps exactly, ending with `kane-cli login --token-stdin --identity <your agent name>`.
+      Don't print the token. Save the claim_url and when it expires.
+5. Prove the setup works:
+   kane-cli run "Go to https://ecommerce-playground.lambdatest.io and verify the search box is visible" --agent --headless --timeout 120
+6. Report back in a few lines: pass or fail, the .evidence pack path, and the test_url.
+   If you used the trial, also send the claim_url and its expiry time ("open before HH:MM UTC to keep
+   your runs as a free account"). Add that if I have an account, I can later run `kane-cli login` in my own terminal.
+7. From now on, before you tell me a UI change is done, check it with Kane CLI and give me the
+   .evidence pack path and the run's test_url.

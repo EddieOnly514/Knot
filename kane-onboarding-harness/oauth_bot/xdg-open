@@ -1,0 +1,8 @@
+#!/bin/sh
+# Stand-in for a desktop browser: kane-cli calls `xdg-open <url>`; we complete the
+# OAuth consent in headless Chromium with a test account from the environment.
+# Put this directory first on PATH. Needs KANE_TEST_EMAIL and KANE_TEST_PASSWORD.
+DIR=$(cd "$(dirname "$0")" && pwd)
+echo "$(date +%T) $1" >> "${OAUTH_BOT_LOG:-/tmp/oauth_bot.log}"
+nohup node "$DIR/complete_oauth.js" "$1" >> "${OAUTH_BOT_LOG:-/tmp/oauth_bot.log}" 2>&1 &
+exit 0

@@ -4,7 +4,7 @@ A continuous dogfooding loop for Kane CLI (TestMu AI / LambdaTest) on one evolvi
 
 The full journal, with every finding marked **[file]**, is in [`LOOP_LOG.md`](LOOP_LOG.md).
 
-## Scorecard (cycles 000–025, 2026-12-16)
+## Scorecard (cycles 000–027, 2026-12-16)
 
 ### Did Kane react correctly to each kind of change?
 
@@ -35,6 +35,13 @@ The full journal, with every finding marked **[file]**, is in [`LOOP_LOG.md`](LO
 5. **Coverage counts options, not behaviour.** "Offers AM and PM" is a criterion; "a PM ride is saved as PM" isn't. AC-121 was "proven" by a single AM case.
 6. **Test-design gaps that recur:** empty variable stubs that runs proceed with (2), substring "absence" checks, an email domain mistaken for the site URL, and no isolation between parallel tests sharing an account.
 7. **Lifecycle bookkeeping:** reconcile leaves replaced tests on disk with `stale_created: 0`. `evolve_diff` lists kept tests as both superseded and minted.
+
+### What a user can do today: context rules tested against live bugs
+| Failure mode | Rule added to `.testmuai/context.md` | Result |
+|---|---|---|
+| Heal navigates to make "URL reaches /home" true (B1) | "Never navigate to make an assertion true…" | **Fixed.** 6 false passes became 5 correct `application_issue` verdicts (0.97–0.99), and the run cost 75% less (cycle 026). |
+| Heal retries a failing save until it works (flaky save) | "Never retry the action under test…" | **Fixed.** 4 tests caught it, quoting the real error (cycle 027). |
+| Check bound to the wrong (seeded) card (B7) | "Check what you created, not something similar…" | **Not fixed.** The wrong binding lives in the *recorded* check, which replay runs without the agent. `testrun run --author` kept it. A freshly minted test failed for the wrong reason. **0 clean catches in 4 attempts.** |
 
 ### Cost and speed (per full run)
 - Replay-only runs: **4–5 min, about 190–350 credits** for 14–22 tests.

@@ -1,0 +1,10 @@
+Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
+
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+
+coverage: 0% across this folder's 6 use-cases, from this run's tests
+  this run reached 1 use-case: 1 criterion passed, 2 failed
+
+Evidence — view locally:
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/a83e01bc-02e5-4e95-a520-ec3f55b05e7c.evidence   # execution
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/a83e01bc-02e5-4e95-a520-ec3f55b05e7c.evidence   # .testmuai/tests/exact-pickup-6-30-pm-ride-departure-on-dashboard_test.md (authored)

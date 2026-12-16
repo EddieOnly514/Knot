@@ -277,3 +277,15 @@ I added one line to `context.md`: "Never navigate to make an assertion true… d
   - For users today: put an explicit "never navigate to make an assertion true" rule in `.testmuai/context.md`.
   - For Kane: make that the default heal behaviour. After the action under test, heal should only observe until the assertion about the action's outcome has been evaluated.
 - Kept the rule. Reverted B1.
+
+## Cycle 027: do context rules also stop the other two false-pass mechanisms?
+Two more rules in `context.md`: "check what you created, not something similar" (identity) and "never retry the action under test". Two bugs re-introduced, hitting different tests: **B7** (PM saved as AM, false-passed in 016–017) and the **intermittent first-save failure** (masked by heal in 025).
+- **Run: 17/22.** 376 s, 241 credits.
+- **Retry rule: worked.** The intermittent save failure was **caught by 4 tests**, each `application_issue` (0.86–0.94) quoting the real error ("the app reported that the session was not ready"). In cycle 025 heal masked it completely.
+- **Identity rule vs B7: didn't help. The false pass was baked into the recording.** The PM test passed in 34 s *on pure replay* while its ride (DB: 06:30) showed "6:30 AM". Replay re-executes the check reader recorded in cycle 017, which is bound to "the second requested-ride card, whose origin is UCLA Ackerman Union". Replay never consults the agent, so context rules can't reach it.
+  - `testrun run --author` (documented as "re-author every member in place") **re-authored the actions but kept the poisoned check:** step 3 ran as a "replay check" on the Ackerman card. The run summary claims it "inspected the card with the exact pickup location UCLA Ackerman Union", while the stored pickup was "Kane Pickup 2026-12-16 12:06". It PASSED, a third false pass on the same bug.
+  - **[file, critical] A check that bound to the wrong element during authoring stays wrong on every replay, and `--author` doesn't clear it.** The only way out was to mint a new test (evolve).
+  - A brand-new test (t-67, evolve, identity rule in context) against B7 then **failed, but not cleanly**. The pickup was typed as "Kane Pickup " (empty timestamp), the ride was saved at 12:30, and the verdict was `automation_bug` (0.84), "the dashboard displayed the expected requested ride", which is false.
+- **B7 scorecard: 0 clean catches in 4 attempts** (016 false pass, 017 false pass, 027 replay false pass, 027 fresh run failed for the wrong reason).
+- The fresh-signup failure ("email already in use") is the frozen-email replay issue again.
+- Kept the rules. Reverted B7 and the flaky save.

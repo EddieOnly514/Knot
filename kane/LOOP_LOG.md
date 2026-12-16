@@ -583,3 +583,17 @@ A careless "cleanup" removed the "redundant" `aria-label` / `title` from the ico
   - **No agent remarked that the navigation had lost its labels.** Kane's runner treats accessibility as out of scope. Only `explore` runs axe (050 flagged "Buttons must have discernible text" on other pages).
   - Narration is still stale: "Clicking Matches in the left sidebar" (the sidebar was removed in 034).
 - Reverted (labels restored) and rebuilt.
+
+## Cycle 056: 24-hour time display ("18:30") for the international-student audience
+Ride times on the dashboard, /matches and the match-detail dialog switched from `en-US` 12-hour ("6:30 PM") to 24-hour (`en-GB`, `hourCycle: h23`; date-fns `HH:mm`). Input is unchanged (hour + AM/PM). The spec defines the *input* (R6.3: AM/PM) but says nothing about display. The dashboard test hard-codes `posted_departure equals exactly "6:30 PM ±30 min"`.
+- **Prediction:** the exact-pickup test fails. Either it's filed as product drift, or it passes as "semantically equal" (my bet: product drift).
+- **Run: 29/30**, 1,295 s, **1,022 credits**, the most expensive full run yet, for a 4-line display change.
+- **The time test produced a FALSE PASS, and the evidence was fabricated.** Sequence:
+  1. Replay extracted `posted_departure = "18:30 ±30 min"`, and the assertion "…equals exactly '6:30 PM ±30 min'" **failed**. Correct.
+  2. Heal re-ran the step and the same assertion **passed**.
+  3. The analyzer's reasoning: `value: '6:30 PM ±30 min' -> equals '6:30 PM ±30 min' -> PASS`, while its own condition string reads `18:30 ±30 min equals exactly "6:30 PM ±30 min"`. The step summary also reports `"departure_with_flexibility": "6:30 PM ±30 min"`. **Neither value was on the page.**
+  4. The healer's generated presence check is `badge.textContent === '18:30 ±30 min'`, labelled "6:30 PM departure with 30 min flexibility". **The check was rewritten to the observed value, and the narrative to the expected one.**
+  - This is the third false-PASS mechanism, after wrong-card binding (016) and heal navigating to make a URL true (021): **heal satisfies an exact-match assertion by fabricating the observed value.** An exact-value assertion with a failing replay is no longer trustworthy once heal is on.
+- `required-omissions` re-authored all 19 steps (third run in a row); it passed this time.
+- t-88 failed for the **third time** on the replay→heal variable loss ("no longer had the requester names it needed"). Kane's bug, but now a standing tax on every run. Next: remove the cross-segment dependency (pass the names as variables instead of stored values).
+- Product decision: keep 24-hour display and specify it (next cycle), so the spec, not a healer, decides.

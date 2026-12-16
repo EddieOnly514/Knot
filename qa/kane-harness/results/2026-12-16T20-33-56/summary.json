@@ -1,0 +1,196 @@
+[
+  {
+    "run": "2026-12-16T20-33-56",
+    "id": "custom_flex_over_max",
+    "feature": "Post ride (public)",
+    "objective": "Pick any future date and any departure time. Under flexibility choose 'Custom (hr)' and type 50 into the hours box, then submit. Verify the form refuses a flexibility above 24 hours and does not continue to sign up.",
+    "kane": {
+      "exit": 0,
+      "secs": 125,
+      "status": "passed",
+      "reason_code": "success.complete",
+      "summary": "Requested a future ride date and departure time with custom flexibility set to 50 hours, then submitted the form.\nThe form rejected the 50-hour flexibility value because it exceeded the allowed limit of 24 hours.\nThe process did not proceed to a sign-up page.",
+      "one_liner": "submitted a ride request form on knotride.com",
+      "credits": 32.08365,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA08ZQDF5EHR7TXRDPKWYPRE/dashboard/share/US_9UPOM9T396Q6SM71JQ5FH4T5BGJ9XSUD6FFJ8LEJJV7UPV2Z1LHBU2FALJJU31H4?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/post-ride?from=UCLA&to=LAX",
+        "click: Clicking Select date",
+        "click: Clicking on Thursday, December 17th, 2026 in the date picker",
+        "press_key: PRIMARY: close the selected date picker by pressing the Escape key",
+        "click: Clicking the departure time dropdown in the When section",
+        "click: Selecting departure hour 1 from the dropdown list",
+        "click: Clicking Custom (hr) under Flexibility",
+        "wait: queued plan (2 steps): type \"hr\"; click \"Post ride request\"",
+        "type: Type \"50\" into \"hr\"",
+        "scroll: Scroll \"Post ride request\" into view",
+        "click: Click \"Post ride request\"",
+        "wait: PRIMARY: confirm the custom flexibility hours entry remains submitted",
+        "wait: PRIMARY: confirm the submitted form remains on the Post a ride page with its val",
+        "analyze: the form does not continue to sign up",
+        "assert: the form refuses a flexibility above 24 hours and does not continue to sign up"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/c0fc41b0-967c-4de2-b3be-f27424352064/evidence/ceb04889-b3c9-4b52-8a32-4148ed698b8d.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Validate Flexibility Hour Limit on Signup Form",
+      "status": "Unverified",
+      "tc": "#TC-173",
+      "folder": "Post ride (public)",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 16,
+      "steps": [
+        "Navigate to https://www.knotride.com/post-ride?from=UCLA&to=LAX",
+        "Clicking Select date",
+        "Clicking on Thursday, December 17th, 2026 in the date picker",
+        "Pressing Escape to close the selected date picker",
+        "Clicking the departure time dropdown in the When section",
+        "Selecting departure hour 1 from the dropdown list",
+        "Clicking Custom (hr) under Flexibility",
+        "Waiting for your queued plan to run",
+        "Type \"50\" into \"hr\"",
+        "Scroll \"Post ride request\" into view",
+        "Click \"Post ride request\"",
+        "Waiting for the custom flexibility hours submission to be confirmed",
+        "Waiting for the form error to remain on the Post a ride page",
+        "Checking whether the flexibility validation refusal is present",
+        "Checking whether a sign-up continuation is visible"
+      ],
+      "assertion_false": false,
+      "failure_banner": null
+    },
+    "ground_truth": {
+      "pass": true,
+      "observed": "value=50 native_msg=\"Value must be less than or equal to 24.\" url=https://www.knotride.com/post-ride?from=UCLA&to=LAX"
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": true,
+      "flags": [
+        "DASHBOARD_RENAMED(\"Validate Flexibility Hour Limit on Signup Form\")",
+        "STEP_COUNT_MISMATCH(1vs16)"
+      ]
+    }
+  },
+  {
+    "run": "2026-12-16T20-33-56",
+    "id": "mobile_post_ride",
+    "feature": "Responsive",
+    "objective": "On this small mobile-sized window verify the post-ride form has no horizontal scrolling and that the From, To, date and departure time fields and the submit button can all be reached by scrolling down.",
+    "kane": {
+      "exit": 0,
+      "secs": 68,
+      "status": "passed",
+      "reason_code": "success.complete",
+      "summary": "You asked to scroll through the Post a ride form in a small mobile-sized window.\nThe form was checked and did not require horizontal scrolling.\nScrolled down to reach the From and To location fields, date selector, departure-time field, and the “Post ride request” button.\nThe requested form fields and submit button were reachable on the Post a ride page.",
+      "one_liner": "scrolled through the Post a ride form on Knotride",
+      "credits": 20.123635,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA0955P1N9ST6ZG4CKDCM2W7/dashboard/share/US_NAN50YXQ9HNOXK8V6A6N0M3XPUISEP5F60TTQV2D0790IRG07SPMY9K19P2P7NNE?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/post-ride",
+        "analyze: the post-ride form has no horizontal scrolling",
+        "assert: the post-ride form has no horizontal scrolling",
+        "scroll: Scrolling down through the post-ride form to the submit button",
+        "analyze: the submit button can be reached by scrolling down",
+        "assert: the From, To, date and departure time fields and the submit button can all be re"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/f5291826-a694-4a76-8dc1-c386409bf463/evidence/43e6bdb2-d883-42d6-95a7-f34e6545bf00.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Post-Ride Form Accessibility on Mobile",
+      "status": "Unverified",
+      "tc": "#TC-174",
+      "folder": "Responsive",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 10,
+      "steps": [
+        "Navigate to https://www.knotride.com/post-ride",
+        "Checking whether the post-ride form has horizontal scrolling",
+        "a button labeled \"Post ride request\" is visible",
+        "True",
+        "Scrolling down through the post-ride form to the submit button",
+        "1 step",
+        "(1 step)",
+        "Checking whether the From field is present",
+        "Checking whether the To field is present",
+        "Checking whether the date field is present",
+        "Checking whether the departure time field is present",
+        "Checking whether the submit button is present"
+      ],
+      "assertion_false": false,
+      "failure_banner": null
+    },
+    "ground_truth": {
+      "pass": true,
+      "observed": "hscroll=false {\"from\":true,\"to\":true,\"date\":true,\"time\":true,\"submit\":true}"
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": true,
+      "flags": [
+        "DASHBOARD_RENAMED(\"Verify Post-Ride Form Accessibility on Mobile\")",
+        "STEP_COUNT_MISMATCH(1vs10)",
+        "CLI_DASH_STEPS_DIFFER(6vs12)"
+      ]
+    }
+  },
+  {
+    "run": "2026-12-16T20-33-56",
+    "id": "address_suggestions",
+    "feature": "Post ride (public)",
+    "objective": "Type 'UCLA' into the From field. Verify a list of place suggestions appears, then choose the first suggestion and verify the From field is filled with that place (it may show the place's full name).",
+    "kane": {
+      "exit": 1,
+      "secs": 54,
+      "status": "failed",
+      "reason_code": "assertion_error.confirmed_product_bug",
+      "summary": "The place-search service was contacted successfully after UCLA was entered, but its suggestions were not shown in the pickup field.\nInspect the pickup autocomplete callback and rendering logic. Ensure successful prediction responses create and display a selectable suggestion menu, then add a browser test that waits for and selects a returned option.\nevidence: objective_contradiction: check FAILED: a list of place suggestions appears — the live page does not meet this check\nevidence: objective_contradiction: GET https://maps.googleapis.com/maps/api/place/js/AutocompletionService.GetPredictions?1sUCLA&4sen-US&9sgeocode&9sestabl",
+      "one_liner": "Entering UCLA in the pickup field does not show any place suggestions, so a rider cannot select a location.",
+      "credits": 23.81019,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA098M91B9Q2TNW5PRP36SRE/dashboard/share/US_X9ON9EQ79U9XZJCIA2WPZVO2FIYL0P3INEEWJ3U7YX994C7FN6W9TFFLSBJ07SQ4?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/post-ride",
+        "type: Entering UCLA in pickup location field",
+        "analyze: a list of place suggestions appears"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/882963eb-09d7-40f6-bf81-0b97efaa5ee3/evidence/9c593566-8927-4b58-ad26-525395b36ab8.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Select Departure Location",
+      "status": "Unverified",
+      "tc": "#TC-175",
+      "folder": "Post ride (public)",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 4,
+      "steps": [
+        "Navigate to https://www.knotride.com/post-ride",
+        "Entering UCLA in pickup location field",
+        "Checking whether the place suggestions list is present"
+      ],
+      "assertion_false": true,
+      "failure_banner": "Product bug found"
+    },
+    "ground_truth": {
+      "pass": false,
+      "observed": "list_visible=false suggestions=5 first=\"UCLALos Angeles, CA, USA\" field_after=\"University of California, Los Angeles\""
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": false,
+      "flags": [
+        "FAILED_RUN_BADGED_UNVERIFIED",
+        "DASHBOARD_RENAMED(\"Select Departure Location\")",
+        "STEP_COUNT_MISMATCH(1vs4)"
+      ]
+    }
+  }
+]

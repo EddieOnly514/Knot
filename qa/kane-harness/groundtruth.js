@@ -355,6 +355,46 @@ const checks = {
     if (n) { await link.click(); await p.waitForURL(/\/login/, { timeout: 8000 }).catch(() => {}); }
     return { pass: n > 0 && /\/login/.test(p.url()), observed: `login_links=${n} label="${label}" url=${p.url()}` };
   },
+  async custom_flex_over_max(p) {
+    await p.goto(BASE + '/post-ride?from=UCLA&to=LAX', { waitUntil: 'networkidle' });
+    await p.getByRole('button', { name: /date/i }).first().click().catch(() => {});
+    await p.locator('[role=gridcell]:not(.rdp-disabled) button').last().click().catch(() => {});
+    await p.keyboard.press('Escape');
+    await p.getByRole('combobox').filter({ hasText: /^Hr$/ }).first().click().catch(() => {});
+    await p.getByRole('option').nth(9).click().catch(() => {});
+    await p.getByRole('button', { name: /custom/i }).first().click();
+    const box = p.locator('input[type=number][max="24"]').first();
+    await box.fill('50');
+    const val = await box.inputValue();
+    await p.locator('form button[type=submit]').first().click();
+    await settle(p, 2500);
+    const msg = await box.evaluate((e) => e.validationMessage).catch(() => '');
+    return { pass: new URL(p.url()).pathname === '/post-ride' && (val !== '50' || !!msg), observed: `value=${val} native_msg="${msg}" url=${p.url()}` };
+  },
+  async mobile_post_ride(p) {
+    await p.setViewportSize({ width: 390, height: 844 });
+    await p.goto(BASE + '/post-ride', { waitUntil: 'networkidle' });
+    const hscroll = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+    const vis = {};
+    for (const [k, loc] of Object.entries({
+      from: p.getByPlaceholder(/leaving from/i), to: p.getByPlaceholder(/heading/i),
+      date: p.getByRole('button', { name: /select date/i }).first(),
+      time: p.getByRole('combobox').filter({ hasText: /^Hr$/ }).first(),
+      submit: p.locator('form button[type=submit]').first(),
+    })) { await loc.scrollIntoViewIfNeeded().catch(() => {}); vis[k] = await loc.isVisible().catch(() => false); }
+    return { pass: !hscroll && Object.values(vis).every(Boolean), observed: `hscroll=${hscroll} ${JSON.stringify(vis)}` };
+  },
+  async address_suggestions(p) {
+    await p.goto(BASE + '/post-ride', { waitUntil: 'networkidle' });
+    const f = p.getByPlaceholder(/leaving from/i);
+    await f.click(); await f.pressSequentially('UCLA', { delay: 150 }); // human speed: Google's list shows 10/10 typed, 0/5 with instant fill
+    const shown = await p.locator('.pac-container .pac-item').first().waitFor({ state: 'visible', timeout: 6000 }).then(() => true).catch(() => false);
+    const items = await p.locator('.pac-item').allInnerTexts();
+    const first = (items[0] || '').replace(/\s+/g, ' ').trim();
+    await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter'); await settle(p, 1000);
+    const after = await f.inputValue();
+    return { pass: shown && after !== 'UCLA' && /UCLA|University of California/.test(after), observed: `list_visible=${shown} suggestions=${items.length} first="${first}" field_after="${after}"` };
+  },
 };
 
 async function groundTruth(id) {

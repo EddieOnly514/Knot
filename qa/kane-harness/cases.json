@@ -192,5 +192,24 @@
   "feature": "Auth / signup",
   "url": "https://www.knotride.com/signup",
   "objective": "Verify the sign-up page offers a link for users who already have an account, and that clicking it opens the /login page."
+ },
+ {
+  "id": "custom_flex_over_max",
+  "feature": "Post ride (public)",
+  "url": "https://www.knotride.com/post-ride?from=UCLA&to=LAX",
+  "objective": "Pick any future date and any departure time. Under flexibility choose 'Custom (hr)' and type 50 into the hours box, then submit. Verify the form refuses a flexibility above 24 hours and does not continue to sign up."
+ },
+ {
+  "id": "mobile_post_ride",
+  "feature": "Responsive",
+  "url": "https://www.knotride.com/post-ride",
+  "window": "390x844",
+  "objective": "On this small mobile-sized window verify the post-ride form has no horizontal scrolling and that the From, To, date and departure time fields and the submit button can all be reached by scrolling down."
+ },
+ {
+  "id": "address_suggestions",
+  "feature": "Post ride (public)",
+  "url": "https://www.knotride.com/post-ride",
+  "objective": "Type 'UCLA' into the From field. Verify a list of place suggestions appears, then choose the first suggestion and verify the From field is filled with that place (it may show the place's full name)."
  }
 ]

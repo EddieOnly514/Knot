@@ -32,6 +32,7 @@ function OnboardingContent() {
     const searchParams = useSearchParams();
     const nextUrl = searchParams.get("next");
     const [saving, setSaving] = useState(false);
+    const [firstNameError, setFirstNameError] = useState<string | null>(null);
 
     const [avatarUploading, setAvatarUploading] = useState(false);
     const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -142,9 +143,10 @@ function OnboardingContent() {
 
     const handleComplete = async () => {
         if (!firstName.trim()) {
-            toast.error("Please enter your first name");
+            setFirstNameError("Please enter your first name");
             return;
         }
+        setFirstNameError(null);
 
         setSaving(true);
         try {
@@ -232,10 +234,16 @@ function OnboardingContent() {
                                 </Label>
                                 <Input
                                     value={firstName}
-                                    onChange={(e) => setFirstName(e.target.value)}
+                                    onChange={(e) => { setFirstName(e.target.value); setFirstNameError(null); }}
                                     placeholder="First name"
-                                    className="h-12"
+                                    aria-invalid={firstNameError ? true : undefined}
+                                    className={firstNameError ? "h-12 border-red-400" : "h-12"}
                                 />
+                                {firstNameError ? (
+                                    <p role="alert" className="mt-1.5 text-xs text-red-600">
+                                        {firstNameError}
+                                    </p>
+                                ) : null}
                             </div>
                             <div>
                                 <Label className="text-xs text-zinc-600 mb-1.5 block">

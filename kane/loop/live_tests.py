@@ -1,31 +1,31 @@
 #!/usr/bin/env python3
-"""Print the live Kane test ids (comma-separated) and remove superseded test files.
+"""Print the live Kane test ids (comma-separated); with --prune, delete test files Kane no longer lists.
 
-Live = every *_test.md under kane/ws/.testmuai/tests minus every test that an
-`evolve_diff` event in kane/runs/*/ marked as superseded. Superseded files are
-deleted (with --prune) so a plain testrun can never pick them up.
+Live = the `test` items in `kane-cli context list --json` (run in kane/ws). That is
+Kane's own view after evolve AND reconcile. (An earlier version inferred it from
+`evolve_diff` events, which misses tests that reconcile replaces: reconcile emits
+no supersede pairs.) Files whose id isn't live are deleted with --prune, so a
+plain `testrun run` can never pick up an old generation.
 """
-import json, re, sys
+import json, re, subprocess, sys
 from pathlib import Path
 
-root = Path(__file__).resolve().parents[1]
-superseded = set()
-for f in sorted(root.glob("runs/*/*.ndjson")):
-    for line in f.open():
-        if '"evolve_diff"' not in line:
-            continue
-        try:
-            e = json.loads(line)
-        except ValueError:
-            continue
-        superseded.update(p["test"] for p in e.get("superseded", []))
-live, dead = [], []
-for f in sorted((root / "ws/.testmuai/tests").glob("*_test.md")):
-    m = re.search(r"^\s*id:\s*(t-\d+)", f.read_text(), re.M)
-    if not m:
+ws = Path(__file__).resolve().parents[1] / "ws"
+out = subprocess.run(["kane-cli", "context", "list", "--json"], cwd=ws,
+                     capture_output=True, text=True, stdin=subprocess.DEVNULL).stdout
+live = set()
+for line in out.splitlines():
+    try:
+        e = json.loads(line)
+    except ValueError:
         continue
-    (dead if m.group(1) in superseded else live).append((m.group(1), f))
+    if e.get("label") == "test" and re.fullmatch(r"t-\d+", e.get("id", "")):
+        live.add(e["id"])
+if not live:
+    sys.exit("live_tests: kane-cli context list returned no tests")
 if "--prune" in sys.argv:
-    for _, f in dead:
-        f.unlink()
-print(",".join(t for t, _ in sorted(live, key=lambda x: int(x[0][2:]))))
+    for f in (ws / ".testmuai/tests").glob("*_test.md"):
+        m = re.search(r"^\s*id:\s*(t-\d+)", f.read_text(), re.M)
+        if m and m.group(1) not in live:
+            f.unlink()
+print(",".join(sorted(live, key=lambda t: int(t[2:]))))

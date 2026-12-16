@@ -1,0 +1,19 @@
+Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
+
+[lock] run not committed (failed); discarding playground lock
+warn: discardLock failed: other (HTTP 409): Playground session has expired — call /playground to start a new session
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+
+coverage: 79% across this folder's 5 use-cases, from this run's tests
+  this run reached 5 use-cases: 47 criteria passed, 16 failed
+
+Evidence — view locally:
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/71bcca12-e630-4e79-ad02-8325cb520512.evidence   # execution
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/71bcca12-e630-4e79-ad02-8325cb520512.evidence   # .testmuai/tests/fresh-rider-signup-shows-a-brief-toast-and-reaches_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/71bcca12-e630-4e79-ad02-8325cb520512.evidence   # .testmuai/tests/invalid-email-signup-shows-a-persistent-inline-alert_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/71bcca12-e630-4e79-ad02-8325cb520512.evidence   # .testmuai/tests/five-character-password-signup-shows-a-persistent-inline_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/71bcca12-e630-4e79-ad02-8325cb520512.evidence   # .testmuai/tests/complete-profile-choices-persist-with-a-brief-welcome-toast_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/71bcca12-e630-4e79-ad02-8325cb520512.evidence   # .testmuai/tests/registered-email-signup-shows-a-persistent-inline-alert_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/71bcca12-e630-4e79-ad02-8325cb520512.evidence   # .testmuai/tests/missing-first-name-rejects-profile-setup-with-persistent_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/71bcca12-e630-4e79-ad02-8325cb520512.evidence   # .testmuai/tests/wrong-password-keeps-a-returning-rider-signed-out_test.md (authored)

@@ -109,3 +109,35 @@ The three `<Select>` dropdowns (Conversation, Music, Gender preference) are now 
 
 ### Sumo cross-check, 06:40–07:30 UTC
 2,065 credits, 1,951 model calls. That breaks down into baseline 3 (about 600, finished by 06:56) plus cycles 003–005 (680 + 347 + 393 = 1,420), which leaves about 45 unaccounted for: a rounding gap. Peak 5-minute bucket: 451 credits (cycle 003's heal-heavy run). **Change cost so far: ignore-class changes cost about 350 credits per full run; heal-class changes cost about 400–680.**
+
+## Cycle 006: B2 + B6, two silent regressions (expected: catch)
+A plausible developer slip in two places at once: the onboarding default conversation preference changed from `chill` to `quiet` (one `useState` literal), and the "CO2 Reduced" stat card was deleted during a "tile cleanup" on the dashboard. No spec change, no test change.
+- **Result: both caught, both correctly blamed on the app.**
+  - first-name-only defaults: `application_issue` (0.96): "The onboarding form opens with Quiet selected for Conversation, rather than the required default of Chill."
+  - first-dashboard guidance: `application_issue` (0.97): "A new rider reaches the dashboard, but the required CO2 Reduced stat tile is missing."
+- 6/14: the reference set minus the dashboard test. 427 s, 269 credits. **There were no false `application_issue` verdicts on the other 12 tests.**
+- This is the best Kane result so far. The diagnoses are exact enough to paste straight into a bug ticket, and both bugs would pass a type check, a build and a casual click-through.
+- **Heal ran on both failing tests, but neither test source changed** (`git diff` on `*_test.md` is clean). Heal re-authored the navigation and didn't weaken the assertion to fit the bug. That was the main risk of combining self-healing with regression detection, and it didn't happen.
+- **[note]** The toast-blocked test "complete-profile choices" would also have exercised preference persistence, but it dies on the welcome toast first. **The toast limit hides coverage, not just pass rate.**
+
+## Cycle 007: revert B2/B6 + V3 looser spacing (expected: recover + ignore)
+- **Result: 7/14, the reference set exactly.** 430 s, 321 credits. Recovery after a caught regression is clean. Heal recordings from the buggy build didn't stick: the dashboard test re-authored 3 steps against the fixed page and passed. Spacing changes (padding, `space-y`, input height 44 → 48 px) were ignored.
+- **[file] Kane parsed an evolved instruction into the expected string, then told the developer to change the product copy.** During cycle 002 I had evolved missing-first-name with "assert the message *before leaving this step or navigating*". The rewritten test says, without quotes: `assert the transient message reads Please enter your first name before leaving this step or navigating`. Kane compiled that to `equals 'Please enter your first name before leaving this step or navigating'`. This time it read the real toast in time ("Please enter your first name"), so the comparison failed. Then:
+  - verdict `application_issue` (0.94): "shows a shorter error message than required"
+  - fix suggestion: "Update the first-name validation toast to read exactly: 'Please enter your first name before leaving this step or navigating.'"
+  - **Evolve wrote an ambiguous assertion, the runner trusted it, and the classifier turned the test's own wording bug into a confident product change request.** Fix ideas: evolve should quote expected literals, or the runner should flag assertion strings that aren't in the spec.
+
+## Cycle 008: S5, errors become inline alerts (spec v3, reconcile, run)
+Real product change: the four validation and sign-in errors (invalid email, signup failure, wrong password, missing first name) moved from sonner toasts to persistent inline `role="alert"` messages that clear when the rider edits the field. Also fixed the **Knot bug Kane had surfaced in cycles 001–007**: the Sign up button was disabled for malformed emails, so R1.2's message could never appear (the button is now enabled whenever both fields have text, and the form has `noValidate`). Spec v3 adds a "Messages" section and rewrites R1.2–R1.4, R2.5 and R4.3.
+
+**Reconcile (236 s, 75 credits): this time it did the work by itself.**
+- It redesigned uc-1, uc-2 and uc-4 and wrote 8 new tests (t-30…t-37). They assert exactly the new behaviour: the alert is inline with `role="alert"`, it is still visible after 4 s, it disappears after editing the field, and Sign up is enabled with an invalid email. For R1.2 it used the `app_invalid_email` variable, an address the browser accepts but Knot rejects. **That is the right design, without me naming a single use case.** The contrast with spec v2 (where reconcile skipped everything) is that this change rewrote requirement sentences, while v2 added a cross-cutting section.
+- **[file] `reconcile_summary` says `stale_created: 0` and emits no supersede pairs**, but `context list` shows the 8 old tests replaced. The old `_test.md` files stay on disk, so an unfiltered `testrun run` would run 22 tests across two generations. `loop/live_tests.py` now asks `context list --json` for the live ids rather than inferring them from `evolve_diff`.
+- **[note] `context list --json` prints redesigned use cases with hash ids** (`sha256:ad9c…`), while the text view still shows `uc-1`.
+
+**Run: 11/14 passed** (up from 7/14), 477 s, 566 credits (8 fresh tests authored from scratch, at 115–181 s each).
+- All 5 inline-error tests pass, persistence and clear-on-edit included. **Moving errors out of toasts turned 4 permanently red tests green, and each now checks more than before.**
+- The 3 failures are all success-toast timing, and now in both directions:
+  - Missed toast: "checked the temporary welcome message after it disappeared" (2 tests).
+  - New: **reconcile turned the spec's descriptive phrase "disappear after about 4 seconds" into an assertion** ("wait about four seconds, then assert the toast has disappeared"). Kane then saw the toast *still* visible. **[file] Kane's sense of elapsed time can't support duration assertions either way.** The verdict text, "the automated checkpoint rejected that successful state", is too vague to act on.
+- **Lesson for spec writers: descriptive wording in a spec becomes test assertions.** "Brief, about 4 seconds" was context for the tester, and Kane made it a requirement.

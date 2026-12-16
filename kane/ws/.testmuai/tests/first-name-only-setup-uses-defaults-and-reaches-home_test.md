@@ -1,7 +1,7 @@
 ---
 assurance:
-  id: t-29
-  base: sha256:0b9b6c919d3e801c7947e4cf7ee177c9b70bc48e5e215c8c7170e1371eac4463
+  id: t-37
+  base: sha256:cdd2c3d6caed43f5a93833ef64bff146fd02dc5676ca5f35d762f028692faf0a
 ---
 # First-name-only setup uses defaults and reaches home
 
@@ -17,8 +17,12 @@ On the Knot /onboarding page, inspect the default Conversation, Music, and Gende
 
 ## Step 3 @verifies ac-45, ac-46
 
-On the Knot /onboarding page, enter {{rider_first_name}} in First name, leave Last name, School / company, Phone, and Bio empty, and submit Complete Setup, then immediately assert the transient message reads Welcome to Knot! 🎉 before leaving this step or navigating, and assert the browser URL reaches /home.
+On the Knot /onboarding page, enter {{rider_first_name}} in First name, leave Last name, School / company, Phone, and Bio empty, and submit Complete Setup, then immediately assert a toast reads Welcome to Knot! 🎉 and the browser URL reaches /home.
 
-## Step 4 @verifies ac-47
+## Step 4 @verifies ac-79
+
+On Knot /home after completing first-name-only setup, wait until about four seconds after the Welcome to Knot! 🎉 toast appeared, then assert the toast has disappeared.
+
+## Step 5 @verifies ac-47
 
 From Knot /home, open /profile for this rider, then assert the displayed first name equals {{rider_first_name}}.

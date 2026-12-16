@@ -1,0 +1,193 @@
+{"type":"run_start","v":1,"verb":"reconcile","session":"as-20261216T0739-bx7e14w8"}
+{"type":"corpus","v":1,"verb":"reconcile","sources":[{"source_id":"knot-onboarding","cid":"sha256:59cbeffd2d2f6c2fbe91df059245bda3920035a3f31972652622c1c9d29beaca"}],"skipped":[]}
+{"type":"source_start","v":1,"verb":"reconcile","source_id":"knot-onboarding","cid":"sha256:59cbeffd2d2f6c2fbe91df059245bda3920035a3f31972652622c1c9d29beaca","index":1,"total":1,"resumed":false}
+{"type":"agent_activity","v":1,"verb":"reconcile","kind":"tool","label":"→ list a source's items…"}
+{"type":"agent_activity","v":1,"verb":"reconcile","kind":"tool","label":"→ list sources…"}
+{"type":"agent_activity","v":1,"verb":"reconcile","kind":"tool","label":"→ find similar items…"}
+{"type":"usage","v":1,"verb":"reconcile","credits":1.68,"total_credits":1.68}
+{"type":"agent_activity","v":1,"verb":"reconcile","kind":"decision","label":"checking what came from a source"}
+{"type":"agent_activity","v":1,"verb":"reconcile","kind":"tool","label":"✓ list a source's items"}
+{"type":"agent_activity","v":1,"verb":"reconcile","kind":"decision","label":"checking which sources there are"}
+{"type":"agent_activity","v":1,"verb":"reconcile","kind":"tool","label":"✓ list sources"}
+{"type":"agent_activity","v":1,"verb":"reconcile","kind":"decision","label":"checking a possible duplicate"}
+{"type":"agent_activity","v":1,"verb":"reconcile","kind":"tool","label":"✓ find similar items"}
+{"type":"agent_activity","v":1,"verb":"reconcile","kind":"tool","label":"→ read history…"}
+{"type":"agent_activity","v":1,"verb":"reconcile","kind":"tool","label":"→ read history…"}
+{"type":"agent_activity","v":1,"verb":"reconcile","kind":"tool","label":"→ read history…"}
+{"type":"usage","v":1,"verb":"reconcile","credits":1.92,"total_credits":3.61}
+{"type":"agent_activity","v":1,"verb":"reconcile","kind":"decision","label":"checking an item's past versions"}
+{"type":"agent_activity","v":1,"verb":"reconcile","kind":"tool","label":"✓ read history"}
+{"type":"agent_activity","v":1,"verb":"reconcile","kind":"decision","label":"checking an item's past versions"}
+{"type":"agent_activity","v":1,"verb":"reconcile","kind":"tool","label":"✓ read history"}
+{"type":"agent_activity","v":1,"verb":"reconcile","kind":"decision","label":"checking an item's past versions"}
+{"type":"agent_activity","v":1,"verb":"reconcile","kind":"tool","label":"✓ read history"}
+{"type":"agent_activity","v":1,"verb":"reconcile","kind":"tool","label":"→ propose use-cases…"}
+{"type":"usage","v":1,"verb":"reconcile","credits":5.87,"total_credits":9.48}
+{"type":"agent_activity","v":1,"verb":"reconcile","kind":"decision","label":"putting the result together"}
+{"type":"agent_activity","v":1,"verb":"reconcile","kind":"tool","label":"✓ propose use-cases"}
+{"type":"commit","v":1,"verb":"reconcile","source_id":"knot-onboarding","proposal_id":"20261216T073952-knot-onboarding","trusted":3,"derived":0,"archived":0,"superseded":3,"assumed":0,"evidence_matched":2,"minted":[{"cid":"sha256:ad9c047aca005165fc257dc5f57a98b535a76c6f24a075910323f10e7fe6995b"},{"cid":"sha256:896d2c9978a14f4834c969baffaa938e1d332691f192cb3041678dc765eb408c"},{"cid":"sha256:561e22b77bfb270ca8c2b414ad699e2f17d859f5261fda7b789a8f23e1d5fd51"}]}
+{"type":"extract_use_cases","v":1,"verb":"reconcile","use_cases":[]}
+{"type":"defaults_taken","v":1,"verb":"reconcile","count":0}
+{"type":"reconcile_plan","v":1,"verb":"reconcile","source_id":"knot-onboarding","plan_path":"/home/user/Knot/kane/ws/.context/reconcile/plans/2026-12-16T07-40-26-658Z-knot-onboarding.json","rows":[{"kind":"ADD","ref":"uc-1","why":"new use-case extracted from knot-onboarding"},{"kind":"ADD","ref":"uc-2","why":"new use-case extracted from knot-onboarding"},{"kind":"ADD","ref":"uc-4","why":"new use-case extracted from knot-onboarding"},{"kind":"ADD","ref":"ac-11","why":"no live test verifies this acceptance criterion"},{"kind":"ADD","ref":"ac-13","why":"no live test verifies this acceptance criterion"},{"kind":"ADD","ref":"ac-31","why":"no live test verifies this acceptance criterion"},{"kind":"ADD","ref":"ac-32","why":"no live test verifies this acceptance criterion"},{"kind":"ADD","ref":"ac-33","why":"no live test verifies this acceptance criterion"},{"kind":"ADD","ref":"ac-34","why":"no live test verifies this acceptance criterion"},{"kind":"ADD","ref":"ac-35","why":"no live test verifies this acceptance criterion"},{"kind":"ADD","ref":"ac-36","why":"no live test verifies this acceptance criterion"},{"kind":"ADD","ref":"ac-37","why":"no live test verifies this acceptance criterion"},{"kind":"ADD","ref":"ac-38","why":"no live test verifies this acceptance criterion"},{"kind":"ADD","ref":"ac-39","why":"no live test verifies this acceptance criterion"},{"kind":"ADD","ref":"ac-40","why":"no live test verifies this acceptance criterion"},{"kind":"ADD","ref":"ac-41","why":"no live test verifies this acceptance criterion"},{"kind":"ADD","ref":"ac-44","why":"no live test verifies this acceptance criterion"},{"kind":"ADD","ref":"ac-8","why":"no live test verifies this acceptance criterion"},{"kind":"ADD","ref":"ac-9","why":"no live test verifies this acceptance criterion"},{"kind":"MODIFY","ref":"ac-1","why":"stale (structural)"},{"kind":"MODIFY","ref":"ac-15","why":"stale (structural)"},{"kind":"MODIFY","ref":"ac-16","why":"stale (structural)"},{"kind":"MODIFY","ref":"ac-17","why":"stale (structural)"},{"kind":"MODIFY","ref":"ac-2","why":"stale (structural)"},{"kind":"MODIFY","ref":"ac-25","why":"stale (structural)"},{"kind":"MODIFY","ref":"ac-26","why":"stale (structural)"},{"kind":"MODIFY","ref":"ac-27","why":"stale (structural)"},{"kind":"MODIFY","ref":"ac-28","why":"stale (structural)"},{"kind":"MODIFY","ref":"ac-29","why":"stale (structural)"},{"kind":"MODIFY","ref":"ac-3","why":"stale (structural)"},{"kind":"MODIFY","ref":"ac-30","why":"stale (structural)"},{"kind":"MODIFY","ref":"ac-31","why":"stale (structural)"},{"kind":"MODIFY","ref":"ac-32","why":"stale (structural)"},{"kind":"MODIFY","ref":"ac-33","why":"stale (structural)"},{"kind":"MODIFY","ref":"ac-34","why":"stale (structural)"},{"kind":"MODIFY","ref":"ac-35","why":"stale (structural)"},{"kind":"MODIFY","ref":"ac-36","why":"stale (structural)"},{"kind":"MODIFY","ref":"ac-37","why":"stale (structural)"},{"kind":"MODIFY","ref":"ac-38","why":"stale (structural)"},{"kind":"MODIFY","ref":"ac-39","why":"stale (structural)"},{"kind":"MODIFY","ref":"ac-40","why":"stale (structural)"},{"kind":"MODIFY","ref":"ac-41","why":"stale (structural)"},{"kind":"MODIFY","ref":"sc-1","why":"stale (structural)"},{"kind":"MODIFY","ref":"sc-10","why":"stale (structural)"},{"kind":"MODIFY","ref":"sc-11","why":"stale (structural)"},{"kind":"MODIFY","ref":"sc-12","why":"stale (structural)"},{"kind":"MODIFY","ref":"sc-13","why":"stale (structural)"},{"kind":"MODIFY","ref":"sc-2","why":"stale (structural)"},{"kind":"MODIFY","ref":"sc-3","why":"stale (structural)"},{"kind":"MODIFY","ref":"sc-4","why":"stale (structural)"},{"kind":"MODIFY","ref":"sc-5","why":"stale (structural)"},{"kind":"MODIFY","ref":"sc-6","why":"stale (structural)"}],"archive":[]}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"ADD","ref":"uc-1"}
+trace: ~/.testmuai/kaneai/assurance/ctx-06290e4951b5/logs/design-as-20261216T0740-jk3nxy38.log
+designing: uc-1
+saved 5 ACs as drafts
+saved 4 scenarios as drafts
+warning: scoped_to_repoints ac-4: already scoped to sc-15 — no-op
+warning: scoped_to_repoints ac-5: already scoped to sc-15 — no-op
+warning: scoped_to_repoints ac-6: already scoped to sc-15 — no-op
+warning: scoped_to_repoints ac-7: already scoped to sc-15 — no-op
+warning: scoped_to_repoints ac-8: already scoped to sc-15 — no-op
+warning: scoped_to_repoints ac-9: already scoped to sc-16 — no-op
+warning: scoped_to_repoints ac-10: already scoped to sc-16 — no-op
+warning: scoped_to_repoints ac-11: already scoped to sc-17 — no-op
+warning: scoped_to_repoints ac-12: already scoped to sc-17 — no-op
+warning: scoped_to_repoints ac-13: already scoped to sc-18 — no-op
+warning: scoped_to_repoints ac-14: already scoped to sc-18 — no-op
+saved 2 ACs as drafts
+note: 4 tests check criteria not approved yet; to approve them, run:
+  kane-cli context review
+saved 4 tests · 1 gap as drafts
+⚒ wrote invalid-email-signup-shows-a-persistent-inline-alert_test.md · registered-email-signup-shows-a-persistent-inline-alert_test.md · five-character-password-signup-shows-a-persistent-inline_test.md · fresh-rider-signup-shows-a-brief-toast-and-reaches_test.md
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"ADD","ref":"uc-1","outcome":"applied"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"ADD","ref":"uc-2"}
+trace: ~/.testmuai/kaneai/assurance/ctx-06290e4951b5/logs/design-as-20261216T0741-6m01a2wg.log
+designing: uc-2
+warning: everything in this phase is already current — nothing re-committed
+saved 3 ACs as drafts
+saved 2 scenarios as drafts
+warning: scoped_to_repoints ac-18: already scoped to sc-19 — no-op
+warning: scoped_to_repoints ac-19: already scoped to sc-19 — no-op
+warning: scoped_to_repoints ac-20: already scoped to sc-19 — no-op
+saved 6 ACs as drafts
+note: 2 tests check criteria not approved yet; to approve them, run:
+  kane-cli context review
+saved 1 test as drafts
+⚒ wrote wrong-password-keeps-a-returning-rider-signed-out_test.md · correct-credentials-take-a-returning-rider-home-2_test.md
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"ADD","ref":"uc-2","outcome":"applied"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"ADD","ref":"uc-4"}
+trace: ~/.testmuai/kaneai/assurance/ctx-06290e4951b5/logs/design-as-20261216T0742-x47g5l1x.log
+designing: uc-4
+warning: everything in this phase is already current — nothing re-committed
+saved 17 ACs as drafts
+saved 4 scenarios as drafts
+warning: scoped_to_repoints ac-42: already scoped to sc-20 — no-op
+warning: scoped_to_repoints ac-43: already scoped to sc-20 — no-op
+warning: scoped_to_repoints ac-44: already scoped to sc-20 — no-op
+warning: scoped_to_repoints ac-45: already scoped to sc-21 — no-op
+warning: scoped_to_repoints ac-46: already scoped to sc-21 — no-op
+warning: scoped_to_repoints ac-47: already scoped to sc-21 — no-op
+warning: scoped_to_repoints ac-48: already scoped to sc-21 — no-op
+warning: scoped_to_repoints ac-49: already scoped to sc-21 — no-op
+warning: scoped_to_repoints ac-50: already scoped to sc-21 — no-op
+warning: scoped_to_repoints ac-51: already scoped to sc-21 — no-op
+warning: scoped_to_repoints ac-52: already scoped to sc-21 — no-op
+warning: scoped_to_repoints ac-53: already scoped to sc-21 — no-op
+saved 7 ACs as drafts
+note: 4 tests check criteria not approved yet; to approve them, run:
+  kane-cli context review
+saved 3 tests as drafts
+⚒ wrote missing-first-name-rejects-profile-setup-with-persistent_test.md · complete-profile-choices-persist-with-a-brief-welcome-toast_test.md · first-name-only-setup-uses-defaults-and-reaches-home_test.md · bio-overflow-is-ignored-at-the-240-character-cap_test.md
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"ADD","ref":"uc-4","outcome":"applied"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-11"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-11","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-13"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-13","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-31"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-31","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-32"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-32","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-33"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-33","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-34"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-34","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-35"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-35","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-36"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-36","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-37"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-37","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-38"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-38","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-39"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-39","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-40"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-40","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-41"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-41","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-44"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-44","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-8"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-8","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-9"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"ADD","ref":"ac-9","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-1"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-1","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-15"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-15","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-16"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-16","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-17"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-17","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-2"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-2","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-25"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-25","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-26"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-26","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-27"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-27","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-28"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-28","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-29"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-29","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-3"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-3","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-30"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-30","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-31"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-31","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-32"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-32","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-33"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-33","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-34"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-34","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-35"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-35","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-36"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-36","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-37"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-37","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-38"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-38","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-39"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-39","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-40"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-40","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-41"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"ac-41","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"sc-1"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"sc-1","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"sc-10"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"sc-10","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"sc-11"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"sc-11","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"sc-12"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"sc-12","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"sc-13"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"sc-13","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"sc-2"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"sc-2","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"sc-3"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"sc-3","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"sc-4"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"sc-4","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"sc-5"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"sc-5","outcome":"skipped"}
+{"type":"reconcile_row_start","v":1,"verb":"reconcile","kind":"MODIFY","ref":"sc-6"}
+{"type":"reconcile_row_end","v":1,"verb":"reconcile","kind":"MODIFY","ref":"sc-6","outcome":"skipped"}
+{"type":"reconcile_summary","v":1,"verb":"reconcile","applied":3,"skipped":49,"deferred":0,"plan_only":0,"failed":0,"paused":0,"stale_created":0}
+{"type":"reconcile_use_cases","v":1,"verb":"reconcile","source_id":"knot-onboarding","use_cases":[]}
+{"type":"done","v":1,"verb":"reconcile","status":"complete","exit_code":0}

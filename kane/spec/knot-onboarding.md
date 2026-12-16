@@ -1,6 +1,6 @@
 # Knot web: account creation and onboarding requirements
 
-Version: 2
+Version: 3
 Product: Knot, web app built with Next.js and Supabase.
 
 ## Environments
@@ -20,12 +20,17 @@ Out of scope for this document: Google sign-in, email verification links, photo 
 - **Returning rider**: a person with an account who has finished onboarding.
 - **Half-onboarded rider**: a person with an account who never finished onboarding (no first name saved).
 
+## Messages
+
+- **Errors are inline.** Validation and sign-in errors appear in a red alert (`role="alert"`) on the page, next to the form or field they belong to, and stay visible until the rider edits that field. They are not toasts.
+- **Success confirmations are toasts.** "Account created…" (R1.5) and "Welcome to Knot! 🎉" (R2.6) are brief toasts that disappear after about 4 seconds. The lasting proof of success is where the rider lands (`/onboarding`, `/home`), not the toast.
+
 ## R1. Create an account with email and password
 
 - R1.1 The signup page is at `/signup`. It shows an email field (placeholder "Enter email") and a password field (placeholder "Enter password").
-- R1.2 If the email is not a valid address, the account is not created and the rider sees "Please enter a valid email address."
-- R1.3 Passwords shorter than 6 characters are refused, with an error message, and no account is created.
-- R1.4 If the email already belongs to an account, signup does not create a second account and shows an error.
+- R1.2 If the email is not a valid address, pressing "Sign up" does not create an account and shows the inline error "Please enter a valid email address." The "Sign up" button is enabled whenever both fields have text.
+- R1.3 Passwords shorter than 6 characters are refused with an inline error, and no account is created.
+- R1.4 If the email already belongs to an account, signup does not create a second account and shows an inline error.
 - R1.5 After a successful signup the rider sees the message "Account created. Let’s set up your profile." (the message continues with a note about the verification email) and lands on `/onboarding`.
 - R1.6 Signup also sends a welcome email. It never blocks the rider from continuing.
 
@@ -38,7 +43,7 @@ Out of scope for this document: Google sign-in, email verification links, photo 
   - Conversation: Chatty, Chill (default), Quiet
   - Music: Yes please, No thanks, Any music (default)
   - Gender preference: No preference (default), Male, Female
-- R2.5 If the rider presses "Complete Setup" without a first name, nothing is saved and they see "Please enter your first name". They stay on the onboarding page.
+- R2.5 If the rider presses "Complete Setup" without a first name, nothing is saved, the First name field is marked invalid and the inline error "Please enter your first name" appears directly under it. They stay on the onboarding page.
 - R2.6 If a first name is given, the profile is saved, the rider sees "Welcome to Knot! 🎉" and lands on the dashboard at `/home`.
 - R2.7 The page says "You can always update these later in your profile settings."
 - R2.8 Values entered during onboarding show up on the rider's profile page at `/profile` (first name, last name, school, bio, and the three preferences).
@@ -53,7 +58,7 @@ Out of scope for this document: Google sign-in, email verification links, photo 
 
 - R4.1 The login page is at `/login`. It shows "Welcome back", an email field and a password field.
 - R4.2 Correct credentials take a returning rider to `/home`.
-- R4.3 A wrong password keeps the rider on `/login` and shows an error. No session is created.
+- R4.3 A wrong password keeps the rider on `/login` and shows an inline error. No session is created.
 
 ## R5. First view of the dashboard
 

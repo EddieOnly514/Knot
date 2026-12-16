@@ -29,6 +29,7 @@ function SignupForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const [resendLoading, setResendLoading] = useState(false);
   const [needsEmailConfirmation] = useState(false);
 
@@ -48,8 +49,9 @@ function SignupForm() {
   const handleEmailSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !password) return;
+    setFormError(null);
     if (!isValidEmail(email)) {
-      toast.error("Please enter a valid email address.");
+      setFormError("Please enter a valid email address.");
       return;
     }
 
@@ -58,7 +60,7 @@ function SignupForm() {
     const emailRedirectNext = nextUrl ? `/onboarding?next=${encodeURIComponent(nextUrl)}` : "/onboarding";
     const { error: signUpError } = await signUpWithEmailPassword(email, password, emailRedirectNext);
     if (signUpError) {
-      toast.error(signUpError.message ?? "Failed to sign up");
+      setFormError(signUpError.message ?? "Failed to sign up");
       setIsLoading(false);
       return;
     }
@@ -101,7 +103,7 @@ function SignupForm() {
           </div>
         )}
 
-        <form onSubmit={handleEmailSignUp} className="space-y-6">
+        <form onSubmit={handleEmailSignUp} noValidate className="space-y-6">
           <div className="space-y-5">
             <div className="relative">
               <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-zinc-400">
@@ -111,7 +113,7 @@ function SignupForm() {
                 type="email"
                 placeholder="Enter email"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => { setEmail(e.target.value); setFormError(null); }}
                 className="h-12 w-full rounded-full bg-white border-zinc-200 pl-10 pr-4 text-base text-zinc-900 placeholder:text-zinc-400 md:text-sm"
                 disabled={isLoading}
               />
@@ -124,18 +126,24 @@ function SignupForm() {
                 type="password"
                 placeholder="Enter password"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={(e) => { setPassword(e.target.value); setFormError(null); }}
                 className="h-12 w-full rounded-full bg-white border-zinc-200 pl-10 pr-4 text-base text-zinc-900 placeholder:text-zinc-400 md:text-sm"
                 disabled={isLoading}
               />
             </div>
           </div>
 
+          {formError ? (
+            <p role="alert" className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              {formError}
+            </p>
+          ) : null}
+
           <Button
             type="submit"
             size="lg"
             className="w-full h-12 rounded-full bg-[#0052FF] hover:bg-[#0042CC] text-white text-sm font-semibold shadow-[0_14px_30px_rgba(0,82,255,0.28)]"
-          disabled={isLoading || !email || !password || !isValidEmail(email)}
+          disabled={isLoading || !email || !password}
           >
             {isLoading ? (
               <Loader2 className="w-5 h-5 animate-spin mr-2" />

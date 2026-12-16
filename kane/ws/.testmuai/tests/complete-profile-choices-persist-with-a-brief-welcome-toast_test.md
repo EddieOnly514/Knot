@@ -1,11 +1,11 @@
 ---
 assurance:
-  id: t-28
-  base: sha256:24b8f1bbaa7bbac8372a425481c325144d07b79ed5818a1f84411260c92d410d
+  id: t-36
+  base: sha256:d49e4dd3282fa2967508ce23a636a2b0f76172b4c91f744a168a148c0986cee2
 ---
-# Complete profile choices persist on the rider profile
+# Complete profile choices persist with a brief welcome toast
 
-> A half-onboarded rider completes the profile with optional details and nondefault conversation, music, and gender choices, then observes saved specified fields on /profile.
+> A half-onboarded rider completes the profile with optional details and nondefault conversation, music, and gender choices, briefly sees the welcome toast, then observes saved specified fields on /profile.
 
 ## Step 1
 
@@ -17,8 +17,12 @@ On the Knot /onboarding page, enter {{rider_first_name}} in First name, {{rider_
 
 ## Step 3 @verifies ac-45, ac-46
 
-On the filled Knot /onboarding page, submit Complete Setup, then immediately assert the transient message reads Welcome to Knot! 🎉 before leaving this step or navigating, and assert the browser URL reaches /home.
+On the filled Knot /onboarding page, submit Complete Setup, then immediately assert a toast reads Welcome to Knot! 🎉 and the browser URL reaches /home.
 
-## Step 4 @verifies ac-47, ac-48, ac-49, ac-50, ac-51, ac-52, ac-53
+## Step 4 @verifies ac-79
+
+On Knot /home after the successful setup, wait until about four seconds after the Welcome to Knot! 🎉 toast appeared, then assert the toast has disappeared.
+
+## Step 5 @verifies ac-47, ac-48, ac-49, ac-50, ac-51, ac-52, ac-53
 
 From Knot /home, open /profile for this rider, then assert that the displayed first name is {{rider_first_name}}, last name is {{rider_last_name}}, school is {{rider_school}}, bio is {{rider_bio}}, conversation preference is Chatty, music preference is Yes please, and gender preference is Female.

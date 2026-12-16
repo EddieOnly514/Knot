@@ -24,6 +24,7 @@ function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const [resendLoading, setResendLoading] = useState(false);
   const [isSeeding, setIsSeeding] = useState(false);
   const [emailNotConfirmed, setEmailNotConfirmed] = useState(false);
@@ -50,6 +51,7 @@ function LoginForm() {
 
     setIsLoading(true);
     setEmailNotConfirmed(false);
+    setFormError(null);
     const { error } = await signInWithEmailPassword(email, password);
     if (error) {
       const msg = (error as { message?: string }).message ?? "Failed to sign in";
@@ -57,9 +59,9 @@ function LoginForm() {
         /email not confirmed|confirm your email/i.test(msg);
       if (isUnconfirmed) {
         setEmailNotConfirmed(true);
-        toast.error("Please verify your email before signing in.");
+        setFormError("Please verify your email before signing in.");
       } else {
-        toast.error(msg);
+        setFormError(msg);
       }
       setIsLoading(false);
       return;
@@ -144,7 +146,7 @@ function LoginForm() {
                 type="email"
                 placeholder="Enter email"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => { setEmail(e.target.value); setFormError(null); }}
                 className="h-12 w-full rounded-full bg-white border-zinc-200 pl-10 pr-4 text-base text-zinc-900 placeholder:text-zinc-400 md:text-sm"
                 disabled={isLoading}
               />
@@ -157,12 +159,18 @@ function LoginForm() {
                 type="password"
                 placeholder="Enter password"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={(e) => { setPassword(e.target.value); setFormError(null); }}
                 className="h-12 w-full rounded-full bg-white border-zinc-200 pl-10 pr-4 text-base text-zinc-900 placeholder:text-zinc-400 md:text-sm"
                 disabled={isLoading}
               />
             </div>
           </div>
+
+          {formError ? (
+            <p role="alert" className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              {formError}
+            </p>
+          ) : null}
 
           <Button
             type="submit"

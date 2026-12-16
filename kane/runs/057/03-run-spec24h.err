@@ -1,0 +1,15 @@
+Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
+
+[lock] run not committed (failed); discarding playground lock
+[lock] run not committed (commit did not land); discarding playground lock
+warn: discardLock failed: other (HTTP 409): Playground session has expired — call /playground to start a new session
+[lock] run not committed (commit did not land); discarding playground lock
+warn: discardLock failed: other (HTTP 409): Playground session has expired — call /playground to start a new session
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+
+coverage: 84% across this folder's 9 use-cases, from this run's tests
+  this run reached 9 use-cases: 133 criteria passed, 11 failed
+
+Evidence — view locally:
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/9b5aa91f-74f0-4330-a83b-614754f970bf.evidence   # execution
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/9b5aa91f-74f0-4330-a83b-614754f970bf.evidence   # .testmuai/tests/exact-pickup-6-30-pm-ride-departure-on-dashboard-2_test.md (authored)

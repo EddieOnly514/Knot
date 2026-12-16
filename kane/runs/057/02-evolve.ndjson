@@ -1,0 +1,28 @@
+{"type":"evolve_target","v":1,"verb":"evolve","ref":"uc-8","use_case":"uc-8","pairs":3,"because":"t-88 fails whenever a heal happens mid-run (cycles 051, 054, 056): values stored by earlier replayed steps (pending_requesters) are lost after a heal, so the final checks cannot run. Do not depend on any value stored in an earlier step for the pending requesters: use the variable {{bulk_decline_pending_names}} (the isolated rider's pending requesters, 'Jordan L., Mike C.') wherever the pending requester names are needed. Keep the accepted-group baseline check (rider count, member names, no 'left the group' message) exactly as it is, but make the post-decline check self-contained: re-open the same accepted group and assert it lists Sophia T. and Alex R. with 3 riders, with no 'left the group' system message."}
+{"type":"child_start","v":1,"verb":"evolve","child":"design","subject":"uc-8"}
+{"type":"run_start","v":1,"verb":"design","mode":"agent","trace":"/root/.testmuai/kaneai/assurance/ctx-06290e4951b5/logs/design-as-20261216T2113-pbajh45j.log","use_case":"sha256:38c9f3f630f60667248acb9a695fb5292d0cfe847375ea420f2bbe3c56441446","session":"as-20261216T2113-pbajh45j"}
+{"type":"message_sent","v":1,"verb":"design","sid":"design-20261216T211359-9a407a50","chars":974}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read an item…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read source…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ list sources…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read history…"}
+{"type":"usage","v":1,"verb":"design","credits":4.13,"total_credits":4.13}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what's already there"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read an item"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what the source says"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking which sources there are"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ list sources"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking an item's past versions"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read history"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"thinking_done","label":"thought for 2.8s"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ propose design…"}
+{"type":"usage","v":1,"verb":"design","credits":3.39,"total_credits":7.52}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"putting the result together"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ propose design"}
+{"type":"commit","v":1,"verb":"design","acs":0,"scenarios":0,"tests":1,"gaps":1,"warnings":0,"minted":[{"temp_ref":"g1","cid":"sha256:1e519d56e263286579c3d06d9a5939dfade85d5779721f8f0af9b7762ae3ff85","logical_id":"gap-25"},{"temp_ref":"t1","cid":"sha256:27e12adbcb3fc0781e06a8064108f4738f97219d71d2a33d6e6c290704111c12","logical_id":"t-93"}]}
+{"type":"receipt","v":1,"verb":"design","commit_n":1,"phase":"rework","committed":[{"temp_ref":"g1","cid":"sha256:1e519d56e263286579c3d06d9a5939dfade85d5779721f8f0af9b7762ae3ff85","logical_id":"gap-25"},{"temp_ref":"t1","cid":"sha256:27e12adbcb3fc0781e06a8064108f4738f97219d71d2a33d6e6c290704111c12","logical_id":"t-93"}],"reused":0,"rejected":[],"warnings":[],"parity":{"live_scenarios":3,"live_tests":3,"missing":[],"blocked":[],"unresolved_blockers":[]}}
+{"type":"session_complete","v":1,"verb":"design","sid":"design-20261216T211359-9a407a50"}
+{"type":"child_end","v":1,"verb":"evolve","ok":true,"dur_s":20,"exit_code":0}
+{"type":"evolve_diff","v":1,"verb":"evolve","use_case":"uc-8","generation":{"before":307,"after":340},"superseded":[{"scenario":"sc-53","test":"t-88"}],"minted":[{"scenario":"sc-53","test":"t-93"}],"retained":[{"scenario":"sc-51","test":"t-84"},{"scenario":"sc-52","test":"t-85"}],"moves":[{"ac":"ac-168","before":["t-84","t-88","t-85"],"after":["t-93","t-84","t-85"]},{"ac":"ac-169","before":["t-84","t-88","t-85"],"after":["t-93","t-84","t-85"]},{"ac":"ac-170","before":["t-88"],"after":["t-93"]},{"ac":"ac-171","before":["t-88"],"after":["t-93"]},{"ac":"ac-172","before":["t-88"],"after":["t-93"]},{"ac":"ac-174","before":["t-88"],"after":["t-93"]},{"ac":"ac-175","before":["t-88"],"after":["t-93"]},{"ac":"ac-176","before":["t-88"],"after":["t-93"]}]}
+{"type":"done","v":1,"verb":"evolve","status":"complete","exit_code":0}

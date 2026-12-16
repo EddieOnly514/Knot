@@ -73,5 +73,6 @@
     "value": "KnotTest2026!",
     "secret": true,
     "description": "Password for the isolated two-pending-request rider."
-  }
+  },
+  "bulk_decline_pending_names": "Jordan L., Mike C."
 }

@@ -85,7 +85,7 @@ function toErrorDetails(err: unknown): string {
 
 function formatMatchTime(value: string | Date) {
   const d = typeof value === "string" ? new Date(value) : value;
-  return d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  return d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 }
 
 function compactRoute(origin: string, dest: string) {
@@ -703,7 +703,7 @@ export default function HomePage() {
     const l = new Date(latest);
     const mid = new Date((e.getTime() + l.getTime()) / 2);
     const dateStr = format(mid, "EEE, MMM d");
-    const timeStr = format(mid, "h:mm a");
+    const timeStr = format(mid, "HH:mm");
     const diffMin = Math.round((l.getTime() - e.getTime()) / (2 * 60 * 1000));
     return { dateStr, timeStr, tolerance: `±${diffMin} min` };
   };

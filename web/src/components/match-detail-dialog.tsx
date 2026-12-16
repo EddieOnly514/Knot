@@ -16,7 +16,7 @@ import { toast } from "sonner";
 
 function formatTime(value: string | Date) {
   const d = typeof value === "string" ? new Date(value) : value;
-  return d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  return d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 }
 
 function formatTimeRange(earliest: string, latest: string) {

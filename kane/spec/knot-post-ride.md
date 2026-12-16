@@ -1,6 +1,6 @@
 # Knot web: posting a ride request
 
-Version: 1
+Version: 2
 Product: Knot, web app built with Next.js and Supabase. Riders who finished onboarding post a ride request (where from, where to, when) so Knot can match them with other riders going the same way.
 
 ## Environments
@@ -29,4 +29,4 @@ Out of scope: editing or cancelling a ride, accepting or declining requests, mat
 - R6.7 Pressing "Post ride request" with pickup, destination, date or departure hour missing posts nothing and shows the error "Please fill in all required fields". The rider stays on `/post`.
 - R6.8 A departure window that has already passed is refused with "Departure time must be in the future". Nothing is posted.
 - R6.9 A complete request is posted and the rider lands on `/matches` for that ride (the URL carries `?ride=`), which says "Showing rides from <pickup> to <destination>".
-- R6.10 Back on the dashboard (`/home`), the new ride is listed under "Requested ride(s)" with its pickup, destination, date, departure time with its flexibility (for example "9:00 AM ±15 min") and the status "Finding matches".
+- R6.10 Back on the dashboard (`/home`), the new ride is listed under "Requested ride(s)" with its pickup, destination, date, departure time with its flexibility, displayed in 24-hour time with two-digit hours and no AM/PM (a 9:00 AM ride with 15 min flexibility shows exactly "09:00 ±15 min"; a 6:30 PM ride with 30 min shows exactly "18:30 ±30 min", never "6:30 PM ±30 min") and the status "Finding matches".

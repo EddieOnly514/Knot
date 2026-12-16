@@ -597,3 +597,22 @@ Ride times on the dashboard, /matches and the match-detail dialog switched from 
 - `required-omissions` re-authored all 19 steps (third run in a row); it passed this time.
 - t-88 failed for the **third time** on the replay→heal variable loss ("no longer had the requester names it needed"). Kane's bug, but now a standing tax on every run. Next: remove the cross-segment dependency (pass the names as variables instead of stored values).
 - Product decision: keep 24-hour display and specify it (next cycle), so the spec, not a healer, decides.
+
+## Cycle 057: specify 24-hour display (post-ride spec v2), de-flake t-88, and a cross-test logout
+**Correction to 056:** the post-ride spec *did* define the display by example (R6.10, "9:00 AM ±15 min"). So 056's change contradicted the spec, and the heal false pass hid **real spec drift**, not just an over-specified test.
+- **Spec v2 (product decision: keep 24-hour):** R6.10 now says exactly "09:00 ±15 min" / "18:30 ±30 min", never "6:30 PM ±30 min".
+  - Reconcile (92 s, 38 credits) replaced **exactly the two affected tests** (t-91, t-92), each with the exact string and the counter-example. Precise.
+- **t-88 de-flake:** added variable `bulk_decline_pending_names` = "Jordan L., Mike C.". Evolve (21 s, 8 credits) → t-93: no value stored across steps; the post-check asserts "Sophia T. and Alex R. with 3 riders, no 'left the group'" directly.
+- **Run: 28/30.** 1,402 s, 848 credits (3 new tests authored).
+  - t-91 (new 24-hour test): "required pickup value was missing", `automation_bug` 0.97. The value-storing gap again, this time in a fresh authoring run.
+  - **t-93: `application_issue` 0.96, "Opening the accepted ride-group conversation sent an already signed-in rider to the login page." A FALSE product bug** (Playwright: the group opens normally). Root cause, from the Supabase auth audit log:
+    - David signed in for t-93 at 21:16:03, and **`logout` for david@knot-test.dev at 21:16:17**.
+    - The logout came from **t-89**, running in parallel, whose step 3 switches from David to Maya "in a separate fresh browser session". Its agent signed David out.
+    - Knot calls `supabase.auth.signOut()` with default **global** scope, which revokes all of David's sessions, so t-93's next navigation hit the middleware's `getUser()` → `/login`.
+    - Then t-93's heal tried to sign in as **casey** (wrong rider), "read the virtual clipboard", and filed a major navigation defect.
+  - **Lessons:**
+    1. Kane's parallel isolation assumes accounts are independent. Kane-designed tests share isolated riders across use cases (uc-8 and uc-9 both use David), and an agent will sign out to "start a fresh session".
+    2. The verdict was literally true but wrongly attributed; nothing in Kane correlates failures across parallel tests.
+    3. **Product question surfaced:** Knot's "Log out" signs the rider out on *every* device. Worth deciding (`signOut({ scope: 'local' })`?).
+  - Fix: evolve uc-9 (46 s, 19 credits) split t-89 into t-94 (David only) and t-95 (Maya only), no sign-out.
+- Kept: 24-hour display (`web/src/app/(app)/home/page.tsx`, `matches/page.tsx`, `components/match-detail-dialog.tsx`).

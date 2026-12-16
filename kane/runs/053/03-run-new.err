@@ -1,0 +1,10 @@
+Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
+
+
+coverage: 0% across this folder's 9 use-cases, from this run's tests
+  this run reached 1 use-case: 0 criteria passed, 3 failed
+
+Evidence — view locally:
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/8733c08b-54a7-4cd1-a3e9-df4ebf854666.evidence   # execution
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/8733c08b-54a7-4cd1-a3e9-df4ebf854666.evidence   # .testmuai/tests/accepted-member-hosts-are-absent-from-their-own-suggested_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/8733c08b-54a7-4cd1-a3e9-df4ebf854666.evidence   # .testmuai/tests/casey-s-own-ride-is-absent-from-suggested-matches_test.md (authored)

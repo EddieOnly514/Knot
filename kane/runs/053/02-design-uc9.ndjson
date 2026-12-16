@@ -1,0 +1,51 @@
+{"type":"run_start","v":1,"verb":"design","mode":"agent","trace":"/root/.testmuai/kaneai/assurance/ctx-06290e4951b5/logs/design-as-20261216T1951-ismw7nsa.log","use_case":"uc-9","session":"as-20261216T1951-ismw7nsa"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read source…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ list sources…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ search source…"}
+{"type":"usage","v":1,"verb":"design","credits":2.78,"total_credits":2.78}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what the source says"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking which sources there are"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ list sources"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"searching the source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ search source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ propose design…"}
+{"type":"usage","v":1,"verb":"design","credits":1.63,"total_credits":4.4}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"putting the result together"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ propose design"}
+{"type":"commit","v":1,"verb":"design","acs":3,"scenarios":0,"tests":0,"gaps":0,"warnings":0,"minted":[{"temp_ref":"a1","cid":"sha256:8a47164537b66125e78e0798ec4f8bac976d62297cd5c5569e76016bdc4f4a87","logical_id":"ac-177"},{"temp_ref":"a2","cid":"sha256:678ed65198d82c72c3cde9abb8f1d065e5893e96c40f9f6fcce93209219304ee","logical_id":"ac-178"},{"temp_ref":"a3","cid":"sha256:31dd866ce8a87216c2e3ec96a7e9058000c25566407ca04a217aaa4bed70b93e","logical_id":"ac-179"}]}
+{"type":"receipt","v":1,"verb":"design","commit_n":1,"phase":"acs","committed":[{"temp_ref":"a1","cid":"sha256:8a47164537b66125e78e0798ec4f8bac976d62297cd5c5569e76016bdc4f4a87","logical_id":"ac-177"},{"temp_ref":"a2","cid":"sha256:678ed65198d82c72c3cde9abb8f1d065e5893e96c40f9f6fcce93209219304ee","logical_id":"ac-178"},{"temp_ref":"a3","cid":"sha256:31dd866ce8a87216c2e3ec96a7e9058000c25566407ca04a217aaa4bed70b93e","logical_id":"ac-179"}],"reused":0,"rejected":[],"warnings":[],"parity":{"live_scenarios":0,"live_tests":0,"missing":[],"blocked":[],"unresolved_blockers":[]}}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ find similar items…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ drop duplicates…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ combine the options…"}
+{"type":"usage","v":1,"verb":"design","credits":1.22,"total_credits":5.62}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking a possible duplicate"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ find similar items"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"working out the scenarios"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ drop duplicates"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"working out the scenarios"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ combine the options"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ propose design…"}
+{"type":"usage","v":1,"verb":"design","credits":1.84,"total_credits":7.46}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"putting the result together"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ propose design"}
+{"type":"commit","v":1,"verb":"design","acs":0,"scenarios":2,"tests":0,"gaps":0,"warnings":0,"minted":[{"temp_ref":"s1","cid":"sha256:bf51b590d2ee8d9137c88862c081b9c1663f823d571271562dcfe45d50a2219a","logical_id":"sc-54"},{"temp_ref":"s2","cid":"sha256:dc97b43079d2d68788b3484d008a241e3c9d51fa0ac2389fe85ac8902e4a45a9","logical_id":"sc-55"}]}
+{"type":"receipt","v":1,"verb":"design","commit_n":2,"phase":"scenarios","committed":[{"temp_ref":"s1","cid":"sha256:bf51b590d2ee8d9137c88862c081b9c1663f823d571271562dcfe45d50a2219a","logical_id":"sc-54"},{"temp_ref":"s2","cid":"sha256:dc97b43079d2d68788b3484d008a241e3c9d51fa0ac2389fe85ac8902e4a45a9","logical_id":"sc-55"}],"reused":0,"rejected":[],"warnings":[],"parity":{"live_scenarios":2,"live_tests":0,"missing":["sc-54","sc-55"],"blocked":[],"unresolved_blockers":[]}}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ propose design…"}
+{"type":"usage","v":1,"verb":"design","credits":1.45,"total_credits":8.91}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"putting the result together"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ propose design"}
+{"type":"commit","v":1,"verb":"design","acs":0,"scenarios":0,"tests":0,"gaps":0,"warnings":0,"minted":[]}
+{"type":"receipt","v":1,"verb":"design","commit_n":3,"phase":"wiring","committed":[],"reused":0,"rejected":[],"warnings":[],"parity":{"live_scenarios":2,"live_tests":0,"missing":["sc-54","sc-55"],"blocked":[],"unresolved_blockers":[]}}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ trim to the limit…"}
+{"type":"usage","v":1,"verb":"design","credits":1.18,"total_credits":10.09}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"working out the scenarios"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ trim to the limit"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ propose design…"}
+{"type":"usage","v":1,"verb":"design","credits":2.06,"total_credits":12.15}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"putting the result together"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ propose design"}
+{"type":"commit","v":1,"verb":"design","acs":0,"scenarios":0,"tests":2,"gaps":1,"warnings":4,"awaiting_approval":[{"test":"t-89","criterion":"ac-177"},{"test":"t-89","criterion":"ac-178"},{"test":"t-89","criterion":"ac-179"},{"test":"t-90","criterion":"ac-177"}],"minted":[{"temp_ref":"g1","cid":"sha256:40795f828d3ff5a9ad275a86cd914904880e481d25fc885458a7c2b1c2c47611","logical_id":"gap-24"},{"temp_ref":"t1","cid":"sha256:288d5d6312ca8da64129fe78b692793652e21675dbdd8e3e7a7854ba60c050b3","logical_id":"t-89"},{"temp_ref":"t2","cid":"sha256:329cbac923cb40dc1f3e1ff76a2530b075cd654fdb91ebf4ad07a3fc507289f3","logical_id":"t-90"}]}
+{"type":"receipt","v":1,"verb":"design","commit_n":4,"phase":"tests","committed":[{"temp_ref":"g1","cid":"sha256:40795f828d3ff5a9ad275a86cd914904880e481d25fc885458a7c2b1c2c47611","logical_id":"gap-24"},{"temp_ref":"t1","cid":"sha256:288d5d6312ca8da64129fe78b692793652e21675dbdd8e3e7a7854ba60c050b3","logical_id":"t-89"},{"temp_ref":"t2","cid":"sha256:329cbac923cb40dc1f3e1ff76a2530b075cd654fdb91ebf4ad07a3fc507289f3","logical_id":"t-90"}],"reused":0,"rejected":[],"warnings":["T-89 checks AC-177, a criterion not approved yet","T-89 checks AC-178, a criterion not approved yet","T-89 checks AC-179, a criterion not approved yet","T-90 checks AC-177, a criterion not approved yet"],"parity":{"live_scenarios":2,"live_tests":2,"missing":[],"blocked":[],"unresolved_blockers":[]}}
+{"type":"session_complete","v":1,"verb":"design","sid":"design-20261216T195144-27c0ff97"}
+{"type":"done","v":1,"verb":"design","status":"complete","exit_code":0,"next":[{"cmd":"kane-cli context review --approve ac-177 --mode agent","why":"approves the criterion 2 tests check"},{"cmd":"kane-cli context review --approve ac-178 --mode agent","why":"approves the criterion 1 test checks"},{"cmd":"kane-cli context review --approve ac-179 --mode agent","why":"approves the criterion 1 test checks"}]}

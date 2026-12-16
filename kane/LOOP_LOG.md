@@ -548,3 +548,15 @@ The trigger asked for a mobile run. **Kane can't do phone widths locally:** `con
   - It's not a seed artefact: accepted groups come from the accept trigger, so **every host who has accepted anyone sees their own group suggested.**
   - Kane didn't test it because the spec puts Suggested Matches **out of scope**. Fair. But runs that screenshotted the anomaly passed without comment: agents stay strictly inside the step's intent.
 - Next: specify "Suggested Matches never includes the signed-in rider's own ride or group", and see whether reconcile → design → run catches it before I fix the SQL.
+
+## Cycle 053: specify R8.1 (never suggest your own ride or group), catch the 052 bug, fix it in SQL
+Spec v7 adds R8.1: Suggested Matches never offers the rider's own ride or the group they belong to, with named examples (David K., Maya R.) and a read-only instruction. The out-of-scope line was narrowed to "ranking and sort tabs".
+- **Reconcile** (62 s, 27 credits): minted uc-9, but **the design row failed** (exit 2: a new use case must be approved before design). It also re-designed uc-7 for stale ac-143 and rewrote the three casey tests, byte-identically. **ac-165 ("Accept") is listed again**, the stale criterion that still can't be retired. After `context review --approve uc-9`, `design tests --use-case uc-9` (46 s, 12 credits) built:
+  - t-89: David and then Maya, read-only, "no card offers his own ride or group and no card carries 'David K.'".
+  - t-90: a control on casey.
+- **Prediction:** t-89 fails with a product verdict (static, read-only bug, no consumed state); t-90 passes.
+- **Run, bug live: exactly that.** t-89 `application_issue` **0.99**: "Suggested Matches shows David K. a card for his own ride and the ride group he already belongs to." t-90 passed. 88 s, 86 credits. **From spec line to a correctly attributed bug: about 125 credits and about 4 minutes.**
+- **Fix:** `web/supabase/034_exclude_own_group_from_matches.sql` recreates `find_matches_v3` with the anchor group excluded from `base`, plus a guard that the host isn't the rider's own ride. Playwright check: David and Maya no longer see themselves, and their genuine suggestions (Sarah J., Mike C.) remain.
+- **Full run on the fix: 29/30** (758 s, 488 credits). t-89 and t-90 green, all Matches tests green.
+  - The one failure, `required-omissions-do-not-post-a-ride`, is known problem 4 (replay skips a value-storing step, so "the starting requested-rides count was missing"). It's a flake: it passed in 049, 051 and 052. Its heal alone took 440 s, which is most of this run's extra time and cost.
+- **Contrast with 051:** the same tool on the same page. A *static* wrong state is caught and attributed perfectly (0.99). A *mutate-then-compare* wrong state was misattributed 4/4. The difference is entirely whether the test consumed state before the failing check.

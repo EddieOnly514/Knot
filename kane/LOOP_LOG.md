@@ -267,3 +267,13 @@ Modeled on a real race (the session token isn't ready right after signup). Every
 - **Run: 21/22.** 1,036 s, 834 credits. **The intermittent save failure was masked, as predicted.** Every onboarding-path test passed after heal. In first-name-only, the replay clicked "Finish setup" (the injected failure fired), the check failed, heal re-authored, and its own "Clicking Finish setup to complete onboarding" succeeded. "Something went wrong" appears nowhere in the session log or the verdicts. **[file] Heal retries absorb flaky backends.** A save that fails for 100% of riders on the first try produced a green run, with nothing in the run that says "the first attempt failed and a retry fixed it".
 - **[file] A false `application_issue` (0.94):** "The ride form accepted a departure time that the scenario selected as already past". The DB shows the posted window was 11:15–11:45 (11:30 ±15 min), created at 11:36:48, so the window had not passed and Knot was right to accept it. The agent's step even says "whose *full* departure window has already passed", and then it ignored the ±15 min. Kane blamed the app for its own clock reasoning.
 - Summary of this cycle: Kane missed the real bug (masked by heal) and reported a fake one, both with confidence.
+
+## Cycle 026: can a context rule stop heal from navigating around a bug? (B1 again + a context.md rule)
+I added one line to `context.md`: "Never navigate to make an assertion true… do not click links, use the sidebar or type a URL between the submit and that assertion. If the app landed somewhere else, the step fails." Then I re-introduced B1 exactly as in 021 (both redirects → `/profile`). If the rule works, that's a mitigation users can apply today. If not, it confirms the issue is in the heal loop itself.
+- **Run: 17/22. B1 caught by all 5 tests that pass through onboarding**, each `application_issue` at 0.97–0.99, e.g. "Finishing the completed onboarding form saves the profile but opens the Profile page rather than the required Home page." No false failures elsewhere.
+- **It cost 419 s and 245 credits, against 1,192 s and 1,004 credits in cycle 021**, where heal was free to navigate around the same bug and reported green.
+- **The one-line context rule turned 6 false passes into 5 correct, ticket-ready failures, and cut the run's cost by 75%.**
+- **Recommendations:**
+  - For users today: put an explicit "never navigate to make an assertion true" rule in `.testmuai/context.md`.
+  - For Kane: make that the default heal behaviour. After the action under test, heal should only observe until the assertion about the action's outcome has been evaluated.
+- Kept the rule. Reverted B1.

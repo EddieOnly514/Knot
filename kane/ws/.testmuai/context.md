@@ -10,3 +10,4 @@
 - Toast messages appear at the top of the page and fade after a few seconds. Check them right after the action.
 - NEVER use the yellow developer panel on /login or /signup ("Seed test data", "Sign in as Casey/David/Maya", mock login buttons). It reseeds the shared database and breaks other tests running at the same time. Always sign in by typing the email and password into the normal form.
 - `knot-test.dev` is ONLY the email domain of test riders. It is not a website: never open or navigate to knot-test.dev. The app is always at `{{start_url}}`.
+- **Never navigate to make an assertion true.** When a step submits something and then asserts where the app lands (a URL or page), observe where the app went on its own. Do not click links, use the sidebar or type a URL between the submit and that assertion. If the app landed somewhere else, the step fails.

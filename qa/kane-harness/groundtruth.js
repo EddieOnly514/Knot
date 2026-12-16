@@ -241,6 +241,37 @@ const checks = {
     const to = await p.getByPlaceholder(/heading/i).inputValue().catch(() => '');
     return { pass: from === 'UCLA' && to === 'LAX', observed: `after_submit=${mid} back_url=${p.url()} from="${from}" to="${to}"` };
   },
+  async login_forgot_password(p) {
+    await p.goto(BASE + '/login', { waitUntil: 'networkidle' });
+    const n = await p.getByText(/forgot|reset (your )?password/i).count();
+    return { pass: n > 0, observed: `forgot_or_reset_elements=${n}` };
+  },
+  async emoji_rtl_input(p) {
+    await p.goto(BASE, { waitUntil: 'networkidle' });
+    const F = '🚗 جامعة UCLA', T = 'LAX ✈️';
+    await p.locator('#landing-from').fill(F); await p.keyboard.press('Escape');
+    await p.locator('#landing-to').fill(T); await p.keyboard.press('Escape');
+    await p.getByRole('button', { name: /post a ride/i }).first().click();
+    await p.waitForURL(/post-ride/, { timeout: 10000 }).catch(() => {});
+    await settle(p, 1500);
+    const from = await p.getByPlaceholder(/leaving from/i).inputValue().catch(() => '');
+    const to = await p.getByPlaceholder(/heading/i).inputValue().catch(() => '');
+    return { pass: from === F && to === T, observed: `url=${p.url()} from=${JSON.stringify(from)} to=${JSON.stringify(to)}` };
+  },
+  async keyboard_login(p) {
+    await p.goto(BASE + '/login', { waitUntil: 'networkidle' });
+    const order = [];
+    let tabs = 0;
+    const active = () => p.evaluate(() => { const e = document.activeElement; return `${e.tagName}:${e.getAttribute('type') || ''}:${(e.innerText || e.getAttribute('placeholder') || '').trim().slice(0, 25)}`; });
+    while (tabs < 15 && !/INPUT:email/.test(await active())) { await p.keyboard.press('Tab'); tabs++; order.push(await active()); }
+    await p.keyboard.type('kane.harness@example.com');
+    await p.keyboard.press('Tab'); await p.keyboard.type('Password123!');
+    const pw = await p.locator('input[type=password]').inputValue();
+    await p.keyboard.press('Tab');
+    const after = await active();
+    const enabled = await p.getByRole('button', { name: /^sign in$/i }).first().isEnabled();
+    return { pass: pw === 'Password123!' && enabled && /BUTTON:.*Sign in/i.test(after), observed: `tabs_to_email=${tabs} pw_filled=${pw === 'Password123!'} next_focus=${after} enabled=${enabled}` };
+  },
 };
 
 async function groundTruth(id) {

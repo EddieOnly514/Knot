@@ -126,5 +126,23 @@
   "feature": "Post ride (public)",
   "url": "https://www.knotride.com/post-ride",
   "objective": "Fill From 'UCLA' and To 'LAX', pick any future date and any departure time, and submit. When the sign-up page appears, use the browser Back button. Verify the post-ride form still shows UCLA and LAX so the user does not have to retype them."
+ },
+ {
+  "id": "login_forgot_password",
+  "feature": "Auth / login",
+  "url": "https://www.knotride.com/login",
+  "objective": "Verify the login page offers a way for a user who forgot their password to reset it (a 'Forgot password' link or similar)."
+ },
+ {
+  "id": "emoji_rtl_input",
+  "feature": "Landing / quick post",
+  "url": "https://www.knotride.com",
+  "objective": "In the hero form type '\ud83d\ude97 \u062c\u0627\u0645\u0639\u0629 UCLA' in From and 'LAX \u2708\ufe0f' in To (dismiss any suggestion list without choosing an option), then click 'Post a ride'. Verify the next page shows exactly those two values in the From and To fields."
+ },
+ {
+  "id": "keyboard_login",
+  "feature": "Auth / login",
+  "url": "https://www.knotride.com/login",
+  "objective": "Using only the keyboard (Tab and typing, no mouse clicks), move focus to the email field, type 'kane.harness@example.com', Tab to the password field and type 'Password123!'. Verify the email Sign in button is now enabled and can be reached with Tab."
  }
 ]

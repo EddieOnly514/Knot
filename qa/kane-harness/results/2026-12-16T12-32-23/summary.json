@@ -1,0 +1,263 @@
+[
+  {
+    "run": "2026-12-16T12-32-23",
+    "id": "hero_to_post_ride_carryover",
+    "feature": "Landing / quick post",
+    "objective": "In the hero form type 'UCLA' as From and 'LAX' as To, pick the last selectable date shown in the date picker, choose 3 passengers, then click 'Post a ride'. Verify the next page shows From UCLA, To LAX, the same date you picked and 3 seats.",
+    "kane": {
+      "exit": 0,
+      "secs": 113,
+      "status": "passed",
+      "reason_code": "success.complete",
+      "summary": "Requested a ride post from UCLA to LAX using the last available date and 3 passengers.\nSelected Saturday, January 2nd, 2027 as the last selectable date and set the passenger count to 3.\nOpened the Post a ride page, which shows UCLA, LAX, Sat, Jan 2, 2027, and 3 people.",
+      "one_liner": "posted a ride request from UCLA to LAX on Knotride",
+      "credits": 39.25672,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01M9ZDE1D275KTW25489D6AG1P/dashboard/share/US_ONNTKX5HBGTXP2XHXZ98C9CVNLWLOS8OOX9WZIWTH87GXG5UHZYC6AAY0LD2DLUV?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com",
+        "wait: queued plan (2 steps): type \"Leaving from\"; type \"Going to\"",
+        "type: Type \"UCLA\" into \"Leaving from\"",
+        "type: Type \"LAX\" into \"Going to\"",
+        "click: Selecting the last selectable date in the date picker",
+        "click: Clicking January 2nd, 2027 in the date picker",
+        "analyze: ANALYZE(textual_visual, 'The last selectable date shown in the date picker is sa",
+        "click: Clicking Passengers dropdown to choose 3 passengers",
+        "click: Clicking 3 passengers option in the passenger listbox",
+        "click: Clicking Post a ride",
+        "wait: PRIMARY: wait for the Post a ride page to load",
+        "analyze: The next page shows 3 seats.",
+        "assert: Verify the next page shows From UCLA, To LAX, {{selected_date}} and 3 seats."
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/9f8975db-342d-4f70-960a-7685c3e0c431/evidence/93fe5148-d9b1-4803-8fee-7f93e93eadbe.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Post a Ride with Specific Details",
+      "status": "Unverified",
+      "tc": "#TC-139",
+      "folder": "Landing",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 16,
+      "steps": [
+        "Navigate to https://www.knotride.com",
+        "Waiting for plan queue to update with Leaving from and Going to",
+        "Type \"UCLA\" into \"Leaving from\"",
+        "Type \"LAX\" into \"Going to\"",
+        "Selecting the last selectable date in the date picker",
+        "Clicking January 2nd, 2027 in the date picker",
+        "Reading the last selectable date from the date picker",
+        "Clicking Passengers dropdown to choose 3 passengers",
+        "Clicking 3 passengers option in the passenger listbox",
+        "Clicking Post a ride",
+        "the heading \"Post a ride\" is visible",
+        "True",
+        "Waiting for the Post a ride page to load",
+        "1 step",
+        "(1 step)",
+        "Checking whether the pickup location is shown",
+        "Checking whether the destination is shown",
+        "Checking whether the selected date is shown",
+        "Checking whether the selected seat count is shown"
+      ],
+      "assertion_false": false,
+      "failure_banner": null
+    },
+    "ground_truth": {
+      "pass": true,
+      "observed": "url=https://www.knotride.com/post-ride?from=UCLA&to=LAX&date=2027-01-02&seats=3 from=UCLA to=LAX picked=2027-01-02 want=\"Sat, Jan 2, 2027\" date_shown=true"
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": true,
+      "flags": [
+        "DASHBOARD_RENAMED(\"Post a Ride with Specific Details\")",
+        "STEP_COUNT_MISMATCH(1vs16)",
+        "CLI_DASH_STEPS_DIFFER(13vs19)"
+      ]
+    }
+  },
+  {
+    "run": "2026-12-16T12-32-23",
+    "id": "login_forgot_password",
+    "feature": "Auth / login",
+    "objective": "Verify the login page offers a way for a user who forgot their password to reset it (a 'Forgot password' link or similar).",
+    "kane": {
+      "exit": 1,
+      "secs": 33,
+      "status": "failed",
+      "reason_code": "assertion_error.confirmed_product_bug",
+      "summary": "The login page shows email and password sign-in fields, but it does not provide a link or other way to start a password reset.\nAdd a clearly visible “Forgot password?” link near the password field that opens a password-reset flow.\nevidence: objective_contradiction: check FAILED: a 'Forgot password' link is available on the login page — the live page does not meet this check\nevidence: objective_contradiction: check FAILED: a similar password-reset option is available on the login page — the live page does not meet this check",
+      "one_liner": "People who forget their password have no reset option on the login page.",
+      "credits": 13.30775,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01M9ZDK3XW3M1VNJC4XSY7MPZ1/dashboard/share/US_WH30NEP2AYYNHUN86QVF2FHCCXQY9N0NAGW49XH0HMW4R8WREQS5NXSSIHF8IX2M?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/login",
+        "analyze: a similar password-reset option is available on the login page"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/ae8d4066-c1dd-4686-8b62-64ee731f9e1e/evidence/29f7657d-9390-42a9-babd-d321477fb90f.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Password Reset Option",
+      "status": "Unverified",
+      "tc": "#TC-140",
+      "folder": "Auth",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 4,
+      "steps": [
+        "Navigate to https://www.knotride.com/login",
+        "Checking whether the Forgot password link is present",
+        "Checking whether a password-reset option is present"
+      ],
+      "assertion_false": true,
+      "failure_banner": "Product bug found"
+    },
+    "ground_truth": {
+      "pass": false,
+      "observed": "forgot_or_reset_elements=0"
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": false,
+      "flags": [
+        "FAILED_RUN_BADGED_UNVERIFIED",
+        "DASHBOARD_RENAMED(\"Verify Password Reset Option\")",
+        "STEP_COUNT_MISMATCH(1vs4)"
+      ]
+    }
+  },
+  {
+    "run": "2026-12-16T12-32-23",
+    "id": "emoji_rtl_input",
+    "feature": "Landing / quick post",
+    "objective": "In the hero form type '🚗 جامعة UCLA' in From and 'LAX ✈️' in To (dismiss any suggestion list without choosing an option), then click 'Post a ride'. Verify the next page shows exactly those two values in the From and To fields.",
+    "kane": {
+      "exit": 0,
+      "secs": 56,
+      "status": "passed",
+      "reason_code": "success.complete",
+      "summary": "Requested a ride post with From set to “🚗 جامعة UCLA” and To set to “LAX ✈️”.\nEntered both locations without selecting a suggested location.\nClicked “Post a ride.”\nThe post-ride page opened with the From and To fields showing the requested text exactly.",
+      "one_liner": "posted a ride request on knotride.com",
+      "credits": 20.074842500000003,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01M9ZDNGSM570H1SYR3HR31CEC/dashboard/share/US_TWW1QPX4SQ18EV355RI0RH546CI9GC2E6OLDS1R5QJL5FQCQ2ARO0Z313QESEK2A?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com",
+        "wait: queued plan (2 steps): type \"Leaving from\"; type \"Going to\"",
+        "type: Type \"🚗 جامعة UCLA\" into \"Leaving from\"",
+        "type: Type \"LAX ✈️\" into \"Going to\"",
+        "press_key: PRIMARY: dismiss any suggestion list without choosing an option",
+        "click: Clicking Post a ride button",
+        "wait: PRIMARY: wait for the Post a ride page to load",
+        "analyze: The To field shows exactly 'LAX ✈️'.",
+        "assert: The next page shows exactly '🚗 جامعة UCLA' in the From field and 'LAX ✈️' in the"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/cea12ef0-ff79-410e-834b-eb23ce8a59fe/evidence/36bcd573-26ba-4853-9a18-8b7d306bd0e3.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Post a Ride with Specific Locations",
+      "status": "Unverified",
+      "tc": "#TC-141",
+      "folder": "Landing",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 10,
+      "steps": [
+        "Navigate to https://www.knotride.com",
+        "Waiting for plan to queue",
+        "Type \"🚗 جامعة UCLA\" into \"Leaving from\"",
+        "Type \"LAX ✈️\" into \"Going to\"",
+        "Pressing Escape to dismiss the suggestion list",
+        "Clicking Post a ride button",
+        "the heading 'Post a ride' is visible",
+        "True",
+        "Waiting for the Post a ride page to load",
+        "1 step",
+        "(1 step)",
+        "Reading the pickup location field value",
+        "Reading the destination field value",
+        "🚗 جامعة UCLA"
+      ],
+      "assertion_false": false,
+      "failure_banner": null
+    },
+    "ground_truth": {
+      "pass": true,
+      "observed": "url=https://www.knotride.com/post-ride?from=%F0%9F%9A%97+%D8%AC%D8%A7%D9%85%D8%B9%D8%A9+UCLA&to=LAX+%E2%9C%88%EF%B8%8F from=\"🚗 جامعة UCLA\" to=\"LAX ✈️\""
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": true,
+      "flags": [
+        "DASHBOARD_RENAMED(\"Post a Ride with Specific Locations\")",
+        "STEP_COUNT_MISMATCH(1vs10)",
+        "CLI_DASH_STEPS_DIFFER(9vs14)"
+      ]
+    }
+  },
+  {
+    "run": "2026-12-16T12-32-23",
+    "id": "keyboard_login",
+    "feature": "Auth / login",
+    "objective": "Using only the keyboard (Tab and typing, no mouse clicks), move focus to the email field, type 'kane.harness@example.com', Tab to the password field and type 'Password123!'. Verify the email Sign in button is now enabled and can be reached with Tab.",
+    "kane": {
+      "exit": 0,
+      "secs": 57,
+      "status": "passed",
+      "reason_code": "success.complete",
+      "summary": "Entered the requested email address and password on the Knotride login page using only the keyboard.\nThe email Sign in button became enabled and available to reach with Tab.\nThe requested form-entry task was completed without submitting the sign-in form.",
+      "one_liner": "entered login credentials on Knotride",
+      "credits": 20.0974925,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01M9ZDRPSBM1BT86ZDKD8CFX85/dashboard/share/US_0UZXC6YEVDR00735DKPZFENQ0EAXGAZKYOV04A62G3BXBT1RYGF57C18GB6A68TR?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/login",
+        "press_key: PRIMARY: press the Tab key to move focus to the email field",
+        "type: Typing kane.harness@example.com into the email field",
+        "press_key: PRIMARY: press the Tab key to move focus to the password field",
+        "type: Typing password Password123! in the password field",
+        "analyze: the email Sign in button can be reached with Tab",
+        "assert: the email Sign in button is now enabled and can be reached with Tab"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/2b485a7a-a447-43f2-bc18-8e9ea44d6ef1/evidence/33aa40a8-e4a2-41db-8601-021341dc4856.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Keyboard Login Input",
+      "status": "Unverified",
+      "tc": "#TC-145",
+      "folder": "Auth",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 8,
+      "steps": [
+        "Navigate to https://www.knotride.com/login",
+        "Pressing Tab key to move focus to the email field",
+        "Typing kane.harness@example.com into the email field",
+        "Pressing Tab key to move focus to the password field",
+        "Typing password Password123! in the password field",
+        "Checking whether the email Sign in button is enabled",
+        "Checking whether the email Sign in button is reachable with Tab"
+      ],
+      "assertion_false": false,
+      "failure_banner": null
+    },
+    "ground_truth": {
+      "pass": true,
+      "observed": "tabs_to_email=1 pw_filled=true next_focus=BUTTON:submit:Sign in enabled=true"
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": true,
+      "flags": [
+        "DASHBOARD_RENAMED(\"Keyboard Login Input\")",
+        "STEP_COUNT_MISMATCH(1vs8)"
+      ]
+    }
+  }
+]

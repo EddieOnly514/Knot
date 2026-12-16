@@ -1,0 +1,49 @@
+{
+  "kind": "click",
+  "status": "passed",
+  "summary": "click: Clicking Sign up in the top navigation",
+  "duration_ms": 2450.7,
+  "url": "http://localhost:3000/",
+  "stability_outcome": {
+    "readiness": [
+      {
+        "kind": "url",
+        "budget_ms": 5000,
+        "outcome": "resolved",
+        "waited_ms": 0.2
+      },
+      {
+        "kind": "region_settled",
+        "budget_ms": 1703,
+        "outcome": "resolved",
+        "waited_ms": 181.5
+      },
+      {
+        "kind": "element",
+        "budget_ms": 2000,
+        "outcome": "resolved",
+        "waited_ms": 71.6
+      },
+      {
+        "kind": "element_fresh",
+        "budget_ms": 2000,
+        "outcome": "resolved",
+        "waited_ms": 188.8
+      }
+    ],
+    "timeout_ms": null
+  },
+  "action_id": "5743672a-eae2-48b8-b57c-bf5e9d4c1eda",
+  "coordinates": {
+    "x": 1523,
+    "y": 34
+  },
+  "element_rect": {
+    "x": 1478,
+    "y": 16,
+    "width": 90,
+    "height": 36
+  },
+  "ordinal": 2,
+  "id": "0-2"
+}

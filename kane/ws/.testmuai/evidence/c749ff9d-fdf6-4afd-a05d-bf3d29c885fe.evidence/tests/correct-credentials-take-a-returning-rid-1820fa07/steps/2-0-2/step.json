@@ -1,0 +1,10 @@
+{
+  "kind": "navigate",
+  "status": "passed",
+  "summary": "navigate: Navigating to the login page",
+  "duration_ms": 1752.3,
+  "url": "http://localhost:3000/",
+  "action_id": "c0908691-abbd-411a-9b3a-13709e2c5de1",
+  "ordinal": 2,
+  "id": "0-2"
+}

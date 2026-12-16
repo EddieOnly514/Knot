@@ -1,0 +1,43 @@
+{"type":"evolve_target","v":1,"verb":"evolve","ref":"uc-2","use_case":"uc-2","pairs":2,"because":"Baseline runs show toast messages (sonner) disappear about 4 seconds after they appear, and replayed checks keep missing them. Assert a toast in the same step as the action that triggers it, immediately after the click, never in a later step or after a navigation. Where the spec also describes a lasting outcome (URL, page content, account not created), assert that lasting outcome as well. Note: the signup email field is type=email, so the browser blocks malformed addresses before the app's own toast; an invalid-email test must use an address the browser accepts but the app rejects, or assert the browser's validation instead."}
+{"type":"child_start","v":1,"verb":"evolve","child":"design","subject":"uc-2"}
+{"type":"run_start","v":1,"verb":"design","mode":"agent","trace":"/root/.testmuai/kaneai/assurance/ctx-06290e4951b5/logs/design-as-20261216T0642-537v6n8b.log","use_case":"uc-2","session":"as-20261216T0642-537v6n8b"}
+{"type":"message_sent","v":1,"verb":"design","sid":"design-20261216T064209-ccc7516d","chars":876}
+{"type":"agent_activity","v":1,"verb":"design","kind":"thinking_done","label":"thought for 1.1s"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read source…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read source…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read an item…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read an item…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ list sources…"}
+{"type":"usage","v":1,"verb":"design","credits":3.6,"total_credits":3.6}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what the source says"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what the source says"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what's already there"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read an item"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what's already there"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read an item"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking which sources there are"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ list sources"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"thinking_done","label":"thought for 3.4s"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read source…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ search source…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read history…"}
+{"type":"usage","v":1,"verb":"design","credits":1.79,"total_credits":5.39}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what the source says"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"searching the source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ search source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking an item's past versions"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read history"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"thinking_done","label":"thought for 1.7s"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ propose design…"}
+{"type":"usage","v":1,"verb":"design","credits":2.46,"total_credits":7.85}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"putting the result together"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ propose design"}
+{"type":"commit","v":1,"verb":"design","acs":0,"scenarios":0,"tests":2,"gaps":0,"warnings":10,"awaiting_approval":[{"test":"t-26","criterion":"ac-15"},{"test":"t-26","criterion":"ac-16"},{"test":"t-26","criterion":"ac-17"},{"test":"t-26","criterion":"ac-18"},{"test":"t-26","criterion":"ac-19"},{"test":"t-26","criterion":"ac-20"},{"test":"Correct credentials take a returning rider home","criterion":"ac-15"},{"test":"Correct credentials take a returning rider home","criterion":"ac-16"},{"test":"Correct credentials take a returning rider home","criterion":"ac-17"},{"test":"Correct credentials take a returning rider home","criterion":"ac-21"}],"minted":[{"temp_ref":"t1","cid":"sha256:c661c986ed23f0a507af7185971758e7051c1ba2d993a9469b6e308de4fc4ec4","logical_id":"t-26"},{"temp_ref":"t2","cid":"sha256:f6db05c8aa72f7f67815835909158a893e089c2e9a1604966e051cf24e2970c3"}]}
+{"type":"receipt","v":1,"verb":"design","commit_n":1,"phase":"tests","committed":[{"temp_ref":"t1","cid":"sha256:c661c986ed23f0a507af7185971758e7051c1ba2d993a9469b6e308de4fc4ec4","logical_id":"t-26"},{"temp_ref":"t2","cid":"sha256:f6db05c8aa72f7f67815835909158a893e089c2e9a1604966e051cf24e2970c3"}],"reused":0,"rejected":[],"warnings":["T-26 checks AC-15, a criterion not approved yet","T-26 checks AC-16, a criterion not approved yet","T-26 checks AC-17, a criterion not approved yet","T-26 checks AC-18, a criterion not approved yet","T-26 checks AC-19, a criterion not approved yet","T-26 checks AC-20, a criterion not approved yet","\"Correct credentials take a returning rider home\" checks AC-15, a criterion not approved yet","\"Correct credentials take a returning rider home\" checks AC-16, a criterion not approved yet","\"Correct credentials take a returning rider home\" checks AC-17, a criterion not approved yet","\"Correct credentials take a returning rider home\" checks AC-21, a criterion not approved yet"],"parity":{"live_scenarios":2,"live_tests":2,"missing":[],"blocked":[],"unresolved_blockers":[]}}
+{"type":"session_complete","v":1,"verb":"design","sid":"design-20261216T064209-ccc7516d"}
+{"type":"child_end","v":1,"verb":"evolve","ok":true,"dur_s":25,"exit_code":0}
+{"type":"evolve_diff","v":1,"verb":"evolve","use_case":"uc-2","generation":{"before":27,"after":46},"superseded":[{"scenario":"sc-5","test":"t-19"}],"minted":[{"scenario":"sc-5","test":"t-26"}],"retained":[{"scenario":"sc-6","test":"t-20"}],"moves":[{"ac":"ac-15","before":["t-19","t-20"],"after":["t-26","t-20"]},{"ac":"ac-16","before":["t-19","t-20"],"after":["t-26","t-20"]},{"ac":"ac-17","before":["t-19","t-20"],"after":["t-26","t-20"]},{"ac":"ac-18","before":["t-19"],"after":["t-26"]},{"ac":"ac-19","before":["t-19"],"after":["t-26"]},{"ac":"ac-20","before":["t-19"],"after":["t-26"]}]}
+{"type":"done","v":1,"verb":"evolve","status":"complete","exit_code":0}

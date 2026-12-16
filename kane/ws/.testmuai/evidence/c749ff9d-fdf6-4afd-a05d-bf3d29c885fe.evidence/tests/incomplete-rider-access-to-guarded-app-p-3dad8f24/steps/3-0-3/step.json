@@ -1,0 +1,21 @@
+{
+  "kind": "wait",
+  "status": "passed",
+  "summary": "wait: Waiting for email and password fields to be filled",
+  "duration_ms": 1087.9,
+  "url": "http://localhost:3000/signup",
+  "stability_outcome": {
+    "readiness": [
+      {
+        "kind": "url",
+        "budget_ms": 5000,
+        "outcome": "resolved",
+        "waited_ms": 0.2
+      }
+    ],
+    "timeout_ms": null
+  },
+  "action_id": "7c5b6c7c-4cc4-43c4-827b-e48a92356417",
+  "ordinal": 3,
+  "id": "0-3"
+}

@@ -1,0 +1,54 @@
+{"type":"evolve_target","v":1,"verb":"evolve","ref":"uc-4","use_case":"uc-4","pairs":4,"because":"Baseline runs show toast messages (sonner) disappear about 4 seconds after they appear, and replayed checks keep missing them. Assert a toast in the same step as the action that triggers it, immediately after the click, never in a later step or after a navigation. Where the spec also describes a lasting outcome (URL, page content, account not created), assert that lasting outcome as well. Note: the signup email field is type=email, so the browser blocks malformed addresses before the app's own toast; an invalid-email test must use an address the browser accepts but the app rejects, or assert the browser's validation instead."}
+{"type":"child_start","v":1,"verb":"evolve","child":"design","subject":"uc-4"}
+{"type":"run_start","v":1,"verb":"design","mode":"agent","trace":"/root/.testmuai/kaneai/assurance/ctx-06290e4951b5/logs/design-as-20261216T0642-qsxp6020.log","use_case":"uc-4","session":"as-20261216T0642-qsxp6020"}
+{"type":"message_sent","v":1,"verb":"design","sid":"design-20261216T064238-03e06030","chars":870}
+{"type":"agent_activity","v":1,"verb":"design","kind":"thinking_done","label":"thought for 1.4s"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read source…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ list sources…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read an item…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read an item…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ find similar items…"}
+{"type":"usage","v":1,"verb":"design","credits":5.66,"total_credits":5.66}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what the source says"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking which sources there are"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ list sources"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what's already there"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read an item"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what's already there"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read an item"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking a possible duplicate"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ find similar items"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ find similar items…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ find similar items…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ search source…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read history…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read history…"}
+{"type":"usage","v":1,"verb":"design","credits":2.18,"total_credits":7.84}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking a possible duplicate"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ find similar items"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking a possible duplicate"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ find similar items"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"searching the source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ search source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking an item's past versions"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read history"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking an item's past versions"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read history"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read an item…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read an item…"}
+{"type":"usage","v":1,"verb":"design","credits":1.37,"total_credits":9.2}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what's already there"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read an item"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what's already there"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read an item"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ propose design…"}
+{"type":"usage","v":1,"verb":"design","credits":3.21,"total_credits":12.41}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"putting the result together"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ propose design"}
+{"type":"commit","v":1,"verb":"design","acs":0,"scenarios":0,"tests":4,"gaps":0,"warnings":20,"awaiting_approval":[{"test":"t-27","criterion":"ac-42"},{"test":"t-27","criterion":"ac-43"},{"test":"t-27","criterion":"ac-25"},{"test":"t-28","criterion":"ac-45"},{"test":"t-28","criterion":"ac-46"},{"test":"t-28","criterion":"ac-47"},{"test":"t-28","criterion":"ac-48"},{"test":"t-28","criterion":"ac-49"},{"test":"t-28","criterion":"ac-50"},{"test":"t-28","criterion":"ac-51"},{"test":"t-28","criterion":"ac-52"},{"test":"t-28","criterion":"ac-53"},{"test":"t-29","criterion":"ac-28"},{"test":"t-29","criterion":"ac-29"},{"test":"t-29","criterion":"ac-30"},{"test":"t-29","criterion":"ac-45"},{"test":"t-29","criterion":"ac-46"},{"test":"t-29","criterion":"ac-47"},{"test":"Bio overflow is ignored at the 240-character cap","criterion":"ac-26"},{"test":"Bio overflow is ignored at the 240-character cap","criterion":"ac-27"}],"minted":[{"temp_ref":"t1","cid":"sha256:72d1001bcd80570d45ba6dc50251362067b64a1a603fd678ebe71d03e9521470","logical_id":"t-27"},{"temp_ref":"t2","cid":"sha256:6d910577f5233d57410886a69fadb30481a657a4920921b1396c88c6e675a2f9","logical_id":"t-28"},{"temp_ref":"t3","cid":"sha256:440b6168bc4c1287af4df20e06b034d90756c5b6302e1bb1d91131411ebf6708","logical_id":"t-29"},{"temp_ref":"t4","cid":"sha256:a2438833e02474aa885d6f545bf4af124fddd03db5fd07df53af7f906b6af537"}]}
+{"type":"receipt","v":1,"verb":"design","commit_n":1,"phase":"tests","committed":[{"temp_ref":"t1","cid":"sha256:72d1001bcd80570d45ba6dc50251362067b64a1a603fd678ebe71d03e9521470","logical_id":"t-27"},{"temp_ref":"t2","cid":"sha256:6d910577f5233d57410886a69fadb30481a657a4920921b1396c88c6e675a2f9","logical_id":"t-28"},{"temp_ref":"t3","cid":"sha256:440b6168bc4c1287af4df20e06b034d90756c5b6302e1bb1d91131411ebf6708","logical_id":"t-29"},{"temp_ref":"t4","cid":"sha256:a2438833e02474aa885d6f545bf4af124fddd03db5fd07df53af7f906b6af537"}],"reused":0,"rejected":[],"warnings":["T-27 checks AC-42, a criterion not approved yet","T-27 checks AC-43, a criterion not approved yet","T-27 checks AC-25, a criterion not approved yet","T-28 checks AC-45, a criterion not approved yet","T-28 checks AC-46, a criterion not approved yet","T-28 checks AC-47, a criterion not approved yet","T-28 checks AC-48, a criterion not approved yet","T-28 checks AC-49, a criterion not approved yet","T-28 checks AC-50, a criterion not approved yet","T-28 checks AC-51, a criterion not approved yet","T-28 checks AC-52, a criterion not approved yet","T-28 checks AC-53, a criterion not approved yet","T-29 checks AC-28, a criterion not approved yet","T-29 checks AC-29, a criterion not approved yet","T-29 checks AC-30, a criterion not approved yet","T-29 checks AC-45, a criterion not approved yet","T-29 checks AC-46, a criterion not approved yet","T-29 checks AC-47, a criterion not approved yet","\"Bio overflow is ignored at the 240-character cap\" checks AC-26, a criterion not approved yet","\"Bio overflow is ignored at the 240-character cap\" checks AC-27, a criterion not approved yet"],"parity":{"live_scenarios":4,"live_tests":4,"missing":[],"blocked":[],"unresolved_blockers":[]}}
+{"type":"session_complete","v":1,"verb":"design","sid":"design-20261216T064238-03e06030"}
+{"type":"child_end","v":1,"verb":"evolve","ok":true,"dur_s":27,"exit_code":0}
+{"type":"evolve_diff","v":1,"verb":"evolve","use_case":"uc-4","generation":{"before":19,"after":48},"superseded":[{"scenario":"sc-10","test":"t-10"},{"scenario":"sc-11","test":"t-11"},{"scenario":"sc-13","test":"t-13"}],"minted":[{"scenario":"sc-10","test":"t-27"},{"scenario":"sc-11","test":"t-28"},{"scenario":"sc-13","test":"t-29"}],"retained":[{"scenario":"sc-12","test":"t-12"}],"moves":[{"ac":"ac-25","before":["t-10"],"after":["t-27"]},{"ac":"ac-28","before":["t-13"],"after":["t-29"]},{"ac":"ac-29","before":["t-13"],"after":["t-29"]},{"ac":"ac-30","before":["t-13"],"after":["t-29"]},{"ac":"ac-42","before":["t-10"],"after":["t-27"]},{"ac":"ac-43","before":["t-10"],"after":["t-27"]},{"ac":"ac-45","before":["t-13","t-11"],"after":["t-29","t-28"]},{"ac":"ac-46","before":["t-13","t-11"],"after":["t-29","t-28"]},{"ac":"ac-47","before":["t-13","t-11"],"after":["t-29","t-28"]},{"ac":"ac-48","before":["t-11"],"after":["t-28"]},{"ac":"ac-49","before":["t-11"],"after":["t-28"]},{"ac":"ac-50","before":["t-11"],"after":["t-28"]},{"ac":"ac-51","before":["t-11"],"after":["t-28"]},{"ac":"ac-52","before":["t-11"],"after":["t-28"]},{"ac":"ac-53","before":["t-11"],"after":["t-28"]}]}
+{"type":"done","v":1,"verb":"evolve","status":"complete","exit_code":0}

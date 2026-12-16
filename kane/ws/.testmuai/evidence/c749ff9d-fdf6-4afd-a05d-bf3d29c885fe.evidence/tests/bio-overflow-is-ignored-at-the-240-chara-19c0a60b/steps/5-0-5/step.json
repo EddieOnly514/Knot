@@ -1,0 +1,37 @@
+{
+  "kind": "fill",
+  "status": "passed",
+  "summary": "fill: Type \"{{global.knot_test_password}}\" into \"Enter password\"",
+  "duration_ms": 266.4,
+  "url": "http://localhost:3000/signup",
+  "stability_outcome": {
+    "readiness": [
+      {
+        "kind": "element_quiet",
+        "budget_ms": 17288,
+        "outcome": "resolved",
+        "waited_ms": 18.0
+      },
+      {
+        "kind": "element",
+        "budget_ms": 15605,
+        "outcome": "resolved",
+        "waited_ms": 11.6
+      }
+    ],
+    "timeout_ms": 17672
+  },
+  "action_id": "8f68224a-7524-4f31-8598-7438ec992c72",
+  "coordinates": {
+    "x": 960,
+    "y": 537
+  },
+  "element_rect": {
+    "x": 761,
+    "y": 513,
+    "width": 398,
+    "height": 48
+  },
+  "ordinal": 5,
+  "id": "0-5"
+}

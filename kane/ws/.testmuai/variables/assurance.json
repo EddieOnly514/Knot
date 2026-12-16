@@ -33,5 +33,10 @@
     "value": "Grad student, usually flying out of LAX on Fridays.",
     "secret": false,
     "description": "Optional bio of no more than 240 characters for the complete-profile readback test."
+  },
+  "app_invalid_email": {
+    "value": "",
+    "secret": false,
+    "description": "A test address accepted by browser type=email validation but rejected by Knot's application email validation; must not belong to an existing account."
   }
 }

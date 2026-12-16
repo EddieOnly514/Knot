@@ -51,3 +51,35 @@ Moved to an unlinked local store (`kane/ws/`, `context ingest --local`). Review,
 - **[file] `reconcile --mode override --json` writes non-JSON lines** (`trace: …`, `designing: uc-1`, prose paragraphs) into stdout. The automation doc promises a strict NDJSON stream.
 - **`maintain evolve <uc> --because "…"` did the job:** pause (exit 3), then `--answer evolve:uc-1=1`, then new tests in about 20 s for 6–9 credits per use-case, all on `{{start_url}}` and relative paths. The `evolve_diff` event is excellent: superseded and minted pairs, and which criteria moved.
 - **[file] Superseded tests stay on disk.** Replacements are written as `…-2_test.md` next to the old files, so `testrun run` with no selector runs both generations, including the old ones that point at production. The loop selects live tests with `--from-context`.
+
+### Baseline 1 (dev server): 4/14 passed, 642 s, 735 credits
+
+| Cause | Tests | Whose problem |
+|---|---|---|
+| Brief toast messages fade before Kane checks them | 6 | Kane |
+| A parallel test clicked Knot's dev-only "Seed test data" button mid-run, deleting other tests' riders | 1 | Kane |
+| The agent switched to "Sign up with Google" (not in the test) and got stuck | 1 | Kane |
+| Invalid email: the field is `type=email`, so the browser blocks submit and Knot's own error toast can never show | 1 | Knot/spec mismatch |
+| The signed-out redirect is disabled in dev mode | 1 | environment |
+
+- **[file] The agent improvises outside the test's steps.** In "Correct credentials take a returning rider home", Kane clicked "Sign in as Casey", then "Seed test data", then a "mock login" button, none of which are in the test. The reseed deleted every `@knot-test.dev` account while three other tests were running. In a second test it switched to Google sign-up.
+- **[file] The bug classifier blamed the app with confidence for both of those.** It said `application_issue` (0.98) "app cannot save the user profile", when the profile was deleted by the other test's reseed. It said `application_issue` (0.9) "account-created message not shown", but the message is shown (screenshot from cycle 000). Two of the two "application issues" it reported were wrong.
+- **[file] Toast-based checks are the biggest source of false failures.** 6 of 14 tests failed because sonner toasts disappear after about 4 s and the check ran later, often after a navigation. The classifier recognises this correctly (`automation_bug`, 0.93–0.97), but design keeps writing tests that check toasts in a separate later step.
+
+**Knot findings**
+- **The middleware skips the signed-out → /login redirect when `NODE_ENV=development`** (`src/lib/supabase/middleware.ts`). Testing against `next dev` therefore can't verify R3.3. The loop now tests a production build (`next build && next start`) and uses a dev-mode copy on :3001 only for the seed endpoint.
+- **`/api/seed-matches` creates every seeded rider with a blank first name.** It assumes the signup trigger copies `first_name` from user metadata, and it doesn't. In production mode every seeded rider is sent to /onboarding. Dev mode hid this. Fixed in the seed.
+- **The font is never applied.** `--font-sans: var(--font-geist-sans)` points at a variable that doesn't exist, so the Inter font Knot loads is never used.
+
+## Cycle 002: production build, self-repair (2026-12-16)
+
+### Baseline 2 (production build, unchanged tests): 3/14 passed
+- **Replay works and is fast.** Tests with recorded steps replayed in 17–27 s against 65–184 s when authoring them (3–7× faster), with no model calls for the replayed steps.
+- **[file] `--override-start-url` replaces the whole first URL, path included.** The test says "open `{{start_url}}/home`, assert /login"; with `--override-start-url http://localhost:3000` it opened `/` and failed (0.99 automation_bug). The help text says it "retargets the start", but it drops the path. The loop no longer passes it, because the tests use `{{start_url}}`.
+- The Casey failure was real data: the seed bug above. Kane's verdict ("the supplied test account is still required to finish onboarding") was exactly right.
+
+### Self-repair with `maintain evolve --because`
+I explained the toast timing and the `type=email` behaviour once, in plain English, and evolved uc-1, uc-2 and uc-4: 92 s and 34 credits in total. Superseded test files are now pruned by `loop/live_tests.py`, which reads Kane's own `evolve_diff` events.
+
+### Sumo
+Kane CLI spend shows up in `_sourceCategory=prod_credit_transactions`, one row per model call. 05:40–06:40 UTC: **1,068 credits, 910 calls**, which matches the per-stage balance changes recorded locally (about 1,065). **[note]** Every row has `entity_type=test`, including extraction, design, evolve and reconcile, so the ledger can't separate test design from test runs. Queries are in `loop/sumo-queries.md`.

@@ -338,6 +338,10 @@ async function createTestUsers(supabase: Supabase) {
             update: (p: unknown) => { eq: (col: string, val: string) => Promise<{ error: { message: string } | null }> };
         };
         const { error } = await table.update({
+            // The signup trigger does not copy first/last name from user metadata, so set them here;
+            // without a first name every seeded rider is sent back to /onboarding.
+            first_name: u.firstName,
+            last_name: u.lastName,
             school: u.school,
             bio: u.bio,
             rating: u.rating,

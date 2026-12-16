@@ -1,0 +1,37 @@
+{
+  "kind": "fill",
+  "status": "passed",
+  "summary": "fill: Type \"new-202612160615@knot-test.dev\" into \"Enter email\"",
+  "duration_ms": 423.5,
+  "url": "http://localhost:3000/signup",
+  "stability_outcome": {
+    "readiness": [
+      {
+        "kind": "element_quiet",
+        "budget_ms": 17288,
+        "outcome": "resolved",
+        "waited_ms": 43.8
+      },
+      {
+        "kind": "element",
+        "budget_ms": 15605,
+        "outcome": "resolved",
+        "waited_ms": 20.6
+      }
+    ],
+    "timeout_ms": 17753
+  },
+  "action_id": "de304481-6224-4d4f-8565-bd2e000ade81",
+  "coordinates": {
+    "x": 960,
+    "y": 477
+  },
+  "element_rect": {
+    "x": 761,
+    "y": 453,
+    "width": 398,
+    "height": 48
+  },
+  "ordinal": 4,
+  "id": "0-4"
+}

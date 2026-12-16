@@ -61,13 +61,44 @@ NEXT_PUBLIC_APP_URL=$APP_URL
 EOF
 }
 
-app_up() {
-  if curl -s -o /dev/null -m 5 "$APP_URL/"; then return; fi
+# The app under test runs as a production build (next build + next start), so it behaves like
+# knotride.com: the signed-out redirect is on and the dev-only test panel is gone.
+# A dev-mode copy of web/ on :3001 exists only to serve /api/seed-matches (dev-only endpoint).
+SEED_URL="http://localhost:3001"
+SEEDER="$LOGS/seeder"
+
+seeder_up() {
+  if curl -s -o /dev/null -m 5 "$SEED_URL/"; then return; fi
+  mkdir -p "$SEEDER"
+  rm -rf "$SEEDER"; mkdir -p "$SEEDER"
+  (cd "$ROOT/web" && tar --exclude=node_modules --exclude=.next -cf - .) | (cd "$SEEDER" && tar -xf -)
+  cp -al "$ROOT/web/node_modules" "$SEEDER/node_modules" 2>/dev/null || cp -a "$ROOT/web/node_modules" "$SEEDER/node_modules"
+  (cd "$SEEDER" && nohup npx next dev --turbopack -p 3001 >"$LOGS/seeder.log" 2>&1 &)
+  for _ in $(seq 60); do curl -s -o /dev/null -m 5 "$SEED_URL/" && return; sleep 2; done
+  echo "seeder did not come up; see $LOGS/seeder.log" >&2; exit 1
+}
+
+app_stop() {
+  pkill -f "next start -p 3000" 2>/dev/null || true
+  pkill -f "next-server.*3000" 2>/dev/null || true
+  pkill -f "next dev --turbopack -p 3000" 2>/dev/null || true
+  for _ in $(seq 20); do curl -s -o /dev/null -m 2 "$APP_URL/" || return 0; sleep 1; done
+}
+
+# Build and (re)start the app under test. Call after every code change.
+app_rebuild() {
   write_env
   [ -d "$ROOT/web/node_modules" ] || (cd "$ROOT/web" && npm ci >"$LOGS/npm.log" 2>&1)
-  (cd "$ROOT/web" && nohup npx next dev --turbopack -p 3000 >"$LOGS/next.log" 2>&1 &)
-  for _ in $(seq 60); do curl -s -o /dev/null -m 5 "$APP_URL/" && return; sleep 2; done
-  echo "Next dev did not come up; see $LOGS/next.log" >&2; exit 1
+  (cd "$ROOT/web" && npx next build >"$LOGS/build.log" 2>&1) || { echo "next build failed; see $LOGS/build.log" >&2; tail -20 "$LOGS/build.log" >&2; exit 1; }
+  app_stop
+  (cd "$ROOT/web" && nohup npx next start -p 3000 >"$LOGS/next.log" 2>&1 &)
+  for _ in $(seq 60); do curl -s -o /dev/null -m 5 "$APP_URL/" && return; sleep 1; done
+  echo "next start did not come up; see $LOGS/next.log" >&2; exit 1
+}
+
+app_up() {
+  curl -s -o /dev/null -m 5 "$APP_URL/" && return
+  app_rebuild
 }
 
 # Warm the pages the tests visit so Kane does not time out on first compile.
@@ -81,20 +112,22 @@ warm() {
 seed() {
   # POST first deletes every @knot-test.dev user (including riders that signup tests created),
   # then recreates the seeded riders, rides, groups and messages.
-  curl -sf -X POST "$APP_URL/api/seed-matches" >"$LOGS/seed.json"
+  curl -sf -X POST "$SEED_URL/api/seed-matches" >"$LOGS/seed.json"
 }
 
 case "${1:-up}" in
   up)
     docker_up; supabase_up
     psql "$PGURL" -tAc "SELECT to_regclass('public.rides')" | grep -q rides || reset_db
-    app_up; seed; warm; echo "stack ready at $APP_URL" ;;
+    seeder_up; app_up; seed; echo "stack ready at $APP_URL" ;;
+  rebuild) app_rebuild; echo "rebuilt and restarted $APP_URL" ;;
   reset-db) reset_db; echo "database rebuilt from web/supabase" ;;
   seed) seed; echo "seeded" ;;
   warm) warm ;;
   status)
     docker info >/dev/null 2>&1 && echo "docker: up" || echo "docker: down"
     pg_isready -h 127.0.0.1 -p 54322 >/dev/null 2>&1 && echo "postgres: up" || echo "postgres: down"
-    curl -s -o /dev/null -m 5 "$APP_URL/" && echo "app: up ($APP_URL)" || echo "app: down" ;;
-  *) echo "usage: $0 up|reset-db|seed|warm|status" >&2; exit 2 ;;
+    curl -s -o /dev/null -m 5 "$APP_URL/" && echo "app: up ($APP_URL)" || echo "app: down"
+    curl -s -o /dev/null -m 5 "$SEED_URL/" && echo "seeder: up ($SEED_URL)" || echo "seeder: down" ;;
+  *) echo "usage: $0 up|rebuild|reset-db|seed|warm|status" >&2; exit 2 ;;
 esac

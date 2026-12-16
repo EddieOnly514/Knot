@@ -1,2 +1,31 @@
 Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
 
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+
+coverage: 35% across this folder's 5 use-cases, from this run's tests
+  this run reached 5 use-cases: 15 criteria passed, 22 failed
+
+Evidence — view locally:
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/ad44e14b-0d0f-43e1-b1a7-e370eafe81b2.evidence   # execution
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/ad44e14b-0d0f-43e1-b1a7-e370eafe81b2.evidence   # .testmuai/tests/bio-overflow-is-ignored-at-the-240-character-cap_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/ad44e14b-0d0f-43e1-b1a7-e370eafe81b2.evidence   # .testmuai/tests/complete-profile-choices-persist-on-the-rider-profile_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/ad44e14b-0d0f-43e1-b1a7-e370eafe81b2.evidence   # .testmuai/tests/first-name-only-setup-uses-defaults-and-reaches-home_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/ad44e14b-0d0f-43e1-b1a7-e370eafe81b2.evidence   # .testmuai/tests/correct-credentials-take-a-returning-rider-home-2_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/ad44e14b-0d0f-43e1-b1a7-e370eafe81b2.evidence   # .testmuai/tests/five-character-password-signup-is-refused-2_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/ad44e14b-0d0f-43e1-b1a7-e370eafe81b2.evidence   # .testmuai/tests/fresh-rider-signup-reaches-onboarding-2_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/ad44e14b-0d0f-43e1-b1a7-e370eafe81b2.evidence   # .testmuai/tests/incomplete-rider-access-to-guarded-app-pages-reaches_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/ad44e14b-0d0f-43e1-b1a7-e370eafe81b2.evidence   # .testmuai/tests/invalid-email-signup-shows-the-prescribed-error-2_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/ad44e14b-0d0f-43e1-b1a7-e370eafe81b2.evidence   # .testmuai/tests/missing-first-name-rejects-profile-setup_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/ad44e14b-0d0f-43e1-b1a7-e370eafe81b2.evidence   # .testmuai/tests/new-rider-sees-first-dashboard-guidance-after-onboarding-2_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/ad44e14b-0d0f-43e1-b1a7-e370eafe81b2.evidence   # .testmuai/tests/signed-out-access-to-guarded-app-pages-reaches-login_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/ad44e14b-0d0f-43e1-b1a7-e370eafe81b2.evidence   # .testmuai/tests/returning-completed-rider-avoids-onboarding-at-later-sign-in_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/ad44e14b-0d0f-43e1-b1a7-e370eafe81b2.evidence   # .testmuai/tests/registered-email-signup-shows-an-error-2_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/ad44e14b-0d0f-43e1-b1a7-e370eafe81b2.evidence   # .testmuai/tests/wrong-password-keeps-a-returning-rider-signed-out-2_test.md (authored)

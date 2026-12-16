@@ -560,3 +560,15 @@ Spec v7 adds R8.1: Suggested Matches never offers the rider's own ride or the gr
 - **Full run on the fix: 29/30** (758 s, 488 credits). t-89 and t-90 green, all Matches tests green.
   - The one failure, `required-omissions-do-not-post-a-ride`, is known problem 4 (replay skips a value-storing step, so "the starting requested-rides count was missing"). It's a flake: it passed in 049, 051 and 052. Its heal alone took 440 s, which is most of this run's extra time and cost.
 - **Contrast with 051:** the same tool on the same page. A *static* wrong state is caught and attributed perfectly (0.99). A *mutate-then-compare* wrong state was misattributed 4/4. The difference is entirely whether the test consumed state before the failing check.
+
+## Cycle 054: developer fix for the 052 overflow: icon-only top nav below 1024 px (suite at 820×1180)
+Below `lg` the top-nav tabs show only their icon (the label kept as `aria-label` + `title`), and the profile link shows only the avatar (`aria-label="Your profile"`). At 1920 nothing changes. At 820 the nav now fits (`runs/054/nav-820-icon-only.png`). The suite ran at 820×1180 again; window restored afterwards.
+- **Prediction:** recorded "click Matches / Messages in the top navigation" still resolves through the accessible name; risk on anything that reads the visible "Messages 2" badge text.
+- **Run: 29/30.** 1,163 s, **801 credits** (vs 457 s and 280 credits at the same viewport in 052).
+  - **The nav change cost nothing:** zero failed navigation actions across 30 sessions. Every "Clicking Matches in the top navigation" replayed against an icon-only link via its `aria-label`. Text-free UI is fine as long as accessible names are kept. (The reverse experiment, dropping the `aria-label`, would show whether Kane falls back to visual icon recognition.)
+  - **The extra cost was unrelated flakiness:**
+    - `required-omissions-do-not-post-a-ride` re-authored 13 steps (790 s): the value-storing replay gap again (053 failed on it; here heal pushed through).
+    - An onboarding guidance test healed for 440 s.
+    - The past-date calendar test healed a recorded "Tuesday, December 15th" click.
+    - **Run cost varies 3× with no product change**: 280 → 488 → 801 credits for essentially the same suite, driven by which flaky tests decide to heal.
+  - **t-88 failed again on the replay/heal variable-scope bug:** "the saved list of pending requesters was missing". Once a heal happens mid-test, variables stored by earlier *replayed* steps are gone. This is the second time (051). t-88 is green only when the whole run replays cleanly.

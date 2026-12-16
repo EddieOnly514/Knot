@@ -46,7 +46,7 @@ export function TopNav() {
       <Link href="/home" className="text-2xl font-bold tracking-tight text-[#0052FF]">
         Knot
       </Link>
-      <nav aria-label="Main" className="flex flex-1 items-center gap-1">
+      <nav aria-label="Main" className="flex min-w-0 flex-1 items-center gap-1">
         {items.map((it) => {
           const isActive = pathname === it.href || pathname.startsWith(`${it.href}/`);
           const Icon = it.icon;
@@ -55,13 +55,15 @@ export function TopNav() {
               key={it.href}
               href={it.href}
               aria-current={isActive ? "page" : undefined}
+              aria-label={it.label}
+              title={it.label}
               className={[
-                "relative flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors",
+                "relative flex shrink-0 items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition-colors lg:px-4",
                 isActive ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
               ].join(" ")}
             >
               <Icon className="h-4 w-4" />
-              {it.label}
+              <span className="hidden whitespace-nowrap lg:inline">{it.label}</span>
               {it.href === "/messages" && unreadCount > 0 && (
                 <span className="ml-1 rounded-full bg-[#0052FF] px-1.5 text-[10px] font-bold text-white">
                   {unreadCount > 99 ? "99+" : unreadCount}
@@ -71,14 +73,14 @@ export function TopNav() {
           );
         })}
       </nav>
-      <Link href="/profile" className="flex items-center gap-2 rounded-full py-1 pl-1 pr-3 hover:bg-slate-100">
+      <Link href="/profile" aria-label="Your profile" className="flex shrink-0 items-center gap-2 rounded-full p-1 hover:bg-slate-100 lg:pr-3">
         <Avatar className="h-8 w-8">
           <AvatarImage src={profile?.photo_url || undefined} />
           <AvatarFallback className="bg-indigo-50 text-xs font-medium text-indigo-600">
             {profile?.first_name?.[0] || "U"}
           </AvatarFallback>
         </Avatar>
-        <span className="text-sm font-medium text-slate-800">
+        <span className="hidden whitespace-nowrap text-sm font-medium text-slate-800 lg:inline">
           {profile?.first_name
             ? `${profile.first_name}${profile.last_name ? ` ${profile.last_name}` : ""}`
             : "Your profile"}

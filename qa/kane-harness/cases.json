@@ -144,5 +144,23 @@
   "feature": "Auth / login",
   "url": "https://www.knotride.com/login",
   "objective": "Using only the keyboard (Tab and typing, no mouse clicks), move focus to the email field, type 'kane.harness@example.com', Tab to the password field and type 'Password123!'. Verify the email Sign in button is now enabled and can be reached with Tab."
+ },
+ {
+  "id": "privacy_contact_email",
+  "feature": "Legal",
+  "url": "https://www.knotride.com/privacy",
+  "objective": "Find the email address this privacy policy gives for privacy questions or data requests. Verify that the email's domain is the same as the domain of the website you are on."
+ },
+ {
+  "id": "waitlist_other_school_blank",
+  "feature": "Waitlist",
+  "url": "https://www.knotride.com/waitlist",
+  "objective": "Choose 'Other' as the school but leave the school name box empty, type 'kane.harness+qa@example.edu' as email, choose 'LAX' as airport and submit. Verify the user is asked to type their school name and the form is not sent."
+ },
+ {
+  "id": "post_ride_double_submit",
+  "feature": "Post ride (public)",
+  "url": "https://www.knotride.com/post-ride",
+  "objective": "Fill From 'UCLA' and To 'LAX', pick any future date and any departure time, then click the submit button twice very quickly. Verify the user ends on a single sign-up page and only one message is shown (no duplicate submissions or duplicate messages)."
  }
 ]

@@ -72,7 +72,8 @@ function verdict(k, d, g, c) {
     if (d.header_steps != null && d.listed_steps != null && d.header_steps !== d.listed_steps) flags.push(`STEP_COUNT_MISMATCH(${d.header_steps}vs${d.listed_steps})`);
     if (k.steps.length && d.steps.length && Math.abs(k.steps.length - d.steps.length) > 1) flags.push(`CLI_DASH_STEPS_DIFFER(${k.steps.length}vs${d.steps.length})`);
   }
-  const agree = g.pass !== null && kanePass === g.pass;
+  let agree = g.pass !== null && kanePass === g.pass;
+  if (/^infra_error/.test(k.reason_code || '')) { agree = null; flags.unshift('KANE_INCONCLUSIVE_INFRA'); }
   return { agree, product_ok: g.pass, flags };
 }
 

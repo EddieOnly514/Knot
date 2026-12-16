@@ -1,0 +1,54 @@
+[
+  {
+    "run": "2026-12-16T14-39-59",
+    "id": "privacy_contact_email",
+    "feature": "Legal",
+    "objective": "Find the email address this privacy policy gives for privacy questions or data requests. Verify that the email's domain is the same as the domain of the website you are on.",
+    "kane": {
+      "exit": 1,
+      "secs": 49,
+      "status": "failed",
+      "reason_code": "assertion_error.confirmed_product_bug",
+      "summary": "The contact email published for privacy questions or data requests has a different domain from knotride.com.\nUpdate the privacy policy to list a privacy contact address on the website's domain, or revise the policy and verification requirement if an external-domain address is intentional.\nevidence: objective_contradiction: check FAILED: the email's domain is the same as the domain of the website you are on — the live page does not meet this ",
+      "one_liner": "The privacy-policy email does not use the same domain as the website.",
+      "credits": 19.987645,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01M9ZMQNB9KCE60R5BRXBTA8KM/dashboard/share/US_BFG2EXX7FME9TNOLCJQ6OEEKQZ1Q839B4EPO4667C4FL1CM8QUNIP33B9CZ32B4V?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/privacy",
+        "analyze: ANALYZE(textual_visual, 'the email address for privacy questions or data request"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/50dcf820-f4fa-45bb-8310-61cc2223bd39/evidence/74b61557-b7ec-4cd6-a72b-37a7bf72a910.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Privacy Policy Contact Email",
+      "status": "Unverified",
+      "tc": "#TC-155",
+      "folder": "Legal",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 4,
+      "steps": [
+        "Navigate to https://www.knotride.com/privacy",
+        "Checking whether the privacy email domain matches the website domain",
+        "Extracting the privacy questions email address"
+      ],
+      "assertion_false": true,
+      "failure_banner": "Product bug found"
+    },
+    "ground_truth": {
+      "pass": false,
+      "observed": "emails=[\"support@knotapp.com\"]"
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": false,
+      "flags": [
+        "FAILED_RUN_BADGED_UNVERIFIED",
+        "DASHBOARD_RENAMED(\"Verify Privacy Policy Contact Email\")",
+        "STEP_COUNT_MISMATCH(1vs4)"
+      ]
+    }
+  }
+]

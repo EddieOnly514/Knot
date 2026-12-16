@@ -272,6 +272,42 @@ const checks = {
     const enabled = await p.getByRole('button', { name: /^sign in$/i }).first().isEnabled();
     return { pass: pw === 'Password123!' && enabled && /BUTTON:.*Sign in/i.test(after), observed: `tabs_to_email=${tabs} pw_filled=${pw === 'Password123!'} next_focus=${after} enabled=${enabled}` };
   },
+  async privacy_contact_email(p) {
+    await p.goto(BASE + '/privacy', { waitUntil: 'networkidle' });
+    const mails = [...new Set(((await text(p)).match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g) || []))];
+    const ok = mails.length > 0 && mails.every((m) => /@knotride\.com$/i.test(m));
+    return { pass: ok, observed: `emails=${JSON.stringify(mails)}` };
+  },
+  async waitlist_other_school_blank(p) {
+    await p.goto(BASE + '/waitlist', { waitUntil: 'networkidle' });
+    let posted = 0;
+    p.on('request', (r) => { if (r.url().endsWith('/api/waitlist') && r.method() === 'POST') posted++; });
+    await p.locator('#school').click(); await p.getByRole('option', { name: 'Other' }).click();
+    await p.locator('#email').fill('kane.harness+qa@example.edu');
+    await p.locator('#airport').click(); await p.getByRole('option', { name: 'LAX' }).click();
+    await p.locator('form button[type=submit]').first().click();
+    const toast = await toastsDuring(p, 3000);
+    const native = await p.$$eval('input', (els) => els.map((e) => e.validationMessage).filter(Boolean));
+    const asked = toast.some((t) => /school name/i.test(t)) || native.length > 0;
+    return { pass: asked && posted === 0, observed: `posted=${posted} toasts=${JSON.stringify(toast)} native=${JSON.stringify(native)}` };
+  },
+  async post_ride_double_submit(p) {
+    await p.goto(BASE + '/post-ride', { waitUntil: 'networkidle' });
+    for (const [ph, v] of [[/leaving from/i, 'UCLA'], [/heading/i, 'LAX']]) { await p.getByPlaceholder(ph).fill(v); await p.keyboard.press('Escape'); }
+    await p.getByRole('button', { name: /date/i }).first().click().catch(() => {});
+    await p.locator('[role=gridcell]:not(.rdp-disabled) button').last().click().catch(() => {});
+    await p.keyboard.press('Escape');
+    await p.getByRole('combobox').filter({ hasText: /^Hr$/ }).first().click().catch(() => {});
+    await p.getByRole('option').nth(9).click().catch(() => {});
+    const h0 = await p.evaluate(() => history.length);
+    await p.locator('form button[type=submit]').first().dblclick();
+    const seen = [];
+    for (let t = 0; t < 4000; t += 200) { seen.push(...(await p.locator('[data-sonner-toast]').allInnerTexts().catch(() => []))); await p.waitForTimeout(200); }
+    const maxSame = Math.max(0, ...Object.values(seen.reduce((a, x) => ((a[x] = (a[x] || 0)), a), {})));
+    const visibleNow = await p.locator('[data-sonner-toast]').count();
+    const h1 = await p.evaluate(() => history.length);
+    return { pass: /signup/.test(p.url()) && visibleNow <= 1 && h1 - h0 <= 1, observed: `url=${p.url()} history_added=${h1 - h0} toasts_visible=${visibleNow} distinct=${JSON.stringify([...new Set(seen)])}` };
+  },
 };
 
 async function groundTruth(id) {

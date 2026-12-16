@@ -1,0 +1,21 @@
+Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
+
+[lock] run not committed (failed); discarding playground lock
+warn: discardLock failed: other (HTTP 409): Playground session has expired — call /playground to start a new session
+[lock] run not committed (commit did not land); discarding playground lock
+warn: discardLock failed: other (HTTP 409): Playground session has expired — call /playground to start a new session
+[lock] run not committed (commit did not land); discarding playground lock
+warn: discardLock failed: other (HTTP 409): Playground session has expired — call /playground to start a new session
+[lock] run not committed (failed); discarding playground lock
+warn: discardLock failed: other (HTTP 409): Playground session has expired — call /playground to start a new session
+[lock] run not committed (commit did not land); discarding playground lock
+warn: discardLock failed: other (HTTP 409): Playground session has expired — call /playground to start a new session
+
+coverage: 83% across this folder's 6 use-cases, from this run's tests
+  this run reached 6 use-cases: 89 criteria passed, 15 failed
+
+Evidence — view locally:
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/85b72d48-1e58-4ae1-85cd-50a2da47bc28.evidence   # execution
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/85b72d48-1e58-4ae1-85cd-50a2da47bc28.evidence   # .testmuai/tests/seats-needed-choices-through-four_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/85b72d48-1e58-4ae1-85cd-50a2da47bc28.evidence   # .testmuai/tests/special-notes-cap-and-counter_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/85b72d48-1e58-4ae1-85cd-50a2da47bc28.evidence   # .testmuai/tests/past-date-choices-in-the-posting-calendar_test.md (authored)

@@ -289,3 +289,8 @@ Two more rules in `context.md`: "check what you created, not something similar" 
 - **B7 scorecard: 0 clean catches in 4 attempts** (016 false pass, 017 false pass, 027 replay false pass, 027 fresh run failed for the wrong reason).
 - The fresh-signup failure ("email already in use") is the frozen-email replay issue again.
 - Kept the rules. Reverted B7 and the flaky save.
+
+## Cycle 028: clean baseline (all bugs reverted, 3 context rules on, new post-ride tests t-67…70) + post page restyle (blue → indigo, pill submit button)
+- **Run: 20/22.** 1,243 s, 1,080 credits (4 new post-ride tests authored, plus heals on the tests recorded against bugs in 025–027). The post page restyle was ignored. The new PM test (t-67) passes on the fixed build.
+- Failures, both Kane-side and both known: a frozen "unique" signup email replayed into "already registered" (`automation_bug` 0.97), and future-ride's "the matches page showed the requested route, but the final automated check still failed" (0.91), which is too vague to act on.
+- **Cost pattern:** recordings made against a buggy build make the next clean run expensive (heal again). Over cycles 021–028 the post-bug "recovery" runs cost 767–1,080 credits each, against 240–350 for a settled replay run.

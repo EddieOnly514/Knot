@@ -302,7 +302,7 @@ export default function PostRidePage() {
 
       {loadingEdit && editRideId ? (
         <div className="flex justify-center py-12">
-          <Loader2 className="h-6 w-6 animate-spin text-blue-500" />
+          <Loader2 className="h-6 w-6 animate-spin text-indigo-500" />
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -310,7 +310,7 @@ export default function PostRidePage() {
           <Card className="border-zinc-200">
             <CardHeader className="pb-0">
               <CardTitle className="flex items-center gap-2 text-sm font-semibold text-zinc-900">
-                <MapPin className="h-4 w-4 text-blue-600" />
+                <MapPin className="h-4 w-4 text-indigo-600" />
                 Route
               </CardTitle>
               <p className="mt-0.5 text-[11px] font-medium text-zinc-500">
@@ -367,7 +367,7 @@ export default function PostRidePage() {
           <Card className="border-zinc-200">
             <CardHeader className="pb-1">
               <CardTitle className="flex items-center gap-2 text-sm font-semibold text-zinc-900">
-                <Clock className="h-4 w-4 text-blue-600" />
+                <Clock className="h-4 w-4 text-indigo-600" />
                 When
               </CardTitle>
             </CardHeader>
@@ -483,7 +483,7 @@ export default function PostRidePage() {
           <Card className="border-zinc-200">
             <CardHeader className="pb-1">
               <CardTitle className="flex items-center gap-2 text-sm font-semibold text-zinc-900">
-                <Users className="h-4 w-4 text-blue-600" />
+                <Users className="h-4 w-4 text-indigo-600" />
                 Travel details
               </CardTitle>
             </CardHeader>
@@ -519,7 +519,7 @@ export default function PostRidePage() {
                       className={[
                         "h-auto justify-start py-3 text-left text-xs",
                         spaceCapacity === opt.value
-                          ? "bg-blue-600 text-white"
+                          ? "bg-indigo-600 text-white"
                           : "bg-white text-zinc-700",
                       ].join(" ")}
                       onClick={() => setSpaceCapacity(opt.value)}
@@ -536,7 +536,7 @@ export default function PostRidePage() {
           <Card className="border-zinc-200">
             <CardHeader className="pb-1">
               <CardTitle className="flex items-center gap-2 text-sm font-semibold text-zinc-900">
-                <CheckCircle className="h-4 w-4 text-blue-600" />
+                <CheckCircle className="h-4 w-4 text-indigo-600" />
                 Ride preferences
               </CardTitle>
             </CardHeader>
@@ -547,7 +547,7 @@ export default function PostRidePage() {
                   variant={quietRide ? "default" : "outline"}
                   className={[
                     "h-14 flex-col gap-1 text-xs",
-                    quietRide ? "bg-blue-600 text-white" : "bg-white text-zinc-700",
+                    quietRide ? "bg-indigo-600 text-white" : "bg-white text-zinc-700",
                   ].join(" ")}
                   onClick={() => setQuietRide(!quietRide)}
                 >
@@ -563,7 +563,7 @@ export default function PostRidePage() {
                   variant={musicOk ? "default" : "outline"}
                   className={[
                     "h-14 flex-col gap-1 text-xs",
-                    musicOk ? "bg-blue-600 text-white" : "bg-white text-zinc-700",
+                    musicOk ? "bg-indigo-600 text-white" : "bg-white text-zinc-700",
                   ].join(" ")}
                   onClick={() => setMusicOk(!musicOk)}
                 >
@@ -576,7 +576,7 @@ export default function PostRidePage() {
                   className={[
                     "h-14 flex-col gap-1 text-xs",
                     genderPref !== "any"
-                      ? "bg-blue-600 text-white"
+                      ? "bg-indigo-600 text-white"
                       : "bg-white text-zinc-700",
                   ].join(" ")}
                   onClick={() => {
@@ -609,7 +609,7 @@ export default function PostRidePage() {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Anything helpful for your ride buddy (e.g. large suitcase, meet at Terminal 3, etc.)"
-                className="h-24 w-full resize-none rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-0"
+                className="h-24 w-full resize-none rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-0"
                 maxLength={300}
               />
               <p className="text-right text-xs text-zinc-400">
@@ -627,7 +627,7 @@ export default function PostRidePage() {
           <Button
             type="submit"
             size="lg"
-            className="mt-2 h-12 w-full rounded-xl bg-blue-600 text-sm font-semibold text-white hover:bg-blue-700"
+            className="mt-2 h-12 w-full rounded-full bg-indigo-600 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 hover:bg-indigo-700"
             disabled={isSubmitting}
           >
             {isSubmitting ? (

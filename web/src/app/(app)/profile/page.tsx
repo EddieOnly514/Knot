@@ -528,8 +528,8 @@ export default function ProfilePage() {
                   Music
                 </span>
                 <span className="text-sm font-medium text-zinc-900">
-                  {profile?.music_pref === "yes" && "Yes"}
-                  {profile?.music_pref === "no" && "No"}
+                  {profile?.music_pref === "yes" && "Yes please"}
+                  {profile?.music_pref === "no" && "No thanks"}
                   {profile?.music_pref === "no_preference" && "Any music"}
                   {!profile?.music_pref && "Any music"}
                 </span>

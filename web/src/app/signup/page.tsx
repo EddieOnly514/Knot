@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { toast } from "sonner";
-import { Loader2, Mail, Chrome, Lock, MailCheck } from "lucide-react";
+import { ArrowRight, Loader2, Mail, Chrome, Lock, MailCheck } from "lucide-react";
 
 function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
@@ -30,6 +30,7 @@ function SignupForm() {
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const [step, setStep] = useState<"email" | "password">("email");
   const [resendLoading, setResendLoading] = useState(false);
   const [needsEmailConfirmation] = useState(false);
 
@@ -46,11 +47,23 @@ function SignupForm() {
     }
   };
 
+  const handleContinue = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email) return;
+    setFormError(null);
+    if (!isValidEmail(email)) {
+      setFormError("Please enter a valid email address.");
+      return;
+    }
+    setStep("password");
+  };
+
   const handleEmailSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || !password) return;
     setFormError(null);
     if (!isValidEmail(email)) {
+      setStep("email");
       setFormError("Please enter a valid email address.");
       return;
     }
@@ -103,34 +116,20 @@ function SignupForm() {
           </div>
         )}
 
-        <form onSubmit={handleEmailSignUp} noValidate className="space-y-6">
-          <div className="space-y-5">
-            <div className="relative">
-              <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-zinc-400">
-                <Mail className="w-4 h-4" />
-              </span>
-              <Input
-                type="email"
-                placeholder="Enter email"
-                value={email}
-                onChange={(e) => { setEmail(e.target.value); setFormError(null); }}
-                className="h-12 w-full rounded-full bg-white border-zinc-200 pl-10 pr-4 text-base text-zinc-900 placeholder:text-zinc-400 md:text-sm"
-                disabled={isLoading}
-              />
-            </div>
-            <div className="relative">
-              <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-zinc-400">
-                <Lock className="w-4 h-4" />
-              </span>
-              <Input
-                type="password"
-                placeholder="Enter password"
-                value={password}
-                onChange={(e) => { setPassword(e.target.value); setFormError(null); }}
-                className="h-12 w-full rounded-full bg-white border-zinc-200 pl-10 pr-4 text-base text-zinc-900 placeholder:text-zinc-400 md:text-sm"
-                disabled={isLoading}
-              />
-            </div>
+        {step === "email" ? (
+        <form onSubmit={handleContinue} noValidate className="space-y-6">
+          <div className="relative">
+            <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-zinc-400">
+              <Mail className="w-4 h-4" />
+            </span>
+            <Input
+              type="email"
+              placeholder="Enter email"
+              value={email}
+              autoFocus
+              onChange={(e) => { setEmail(e.target.value); setFormError(null); }}
+              className="h-12 w-full rounded-full bg-white border-zinc-200 pl-10 pr-4 text-base text-zinc-900 placeholder:text-zinc-400 md:text-sm"
+            />
           </div>
 
           {formError ? (
@@ -139,18 +138,54 @@ function SignupForm() {
             </p>
           ) : null}
 
-          <Button
-            type="submit"
-            size="lg"
-            className="w-full h-12 rounded-full bg-[#0052FF] hover:bg-[#0042CC] text-white text-sm font-semibold shadow-[0_14px_30px_rgba(0,82,255,0.28)]"
-          disabled={isLoading || !email || !password}
-          >
+          <Button type="submit" size="lg" className="w-full h-12 rounded-full bg-[#0052FF] hover:bg-[#0042CC] text-white text-sm font-semibold shadow-[0_14px_30px_rgba(0,82,255,0.28)]" disabled={!email}>
+            Continue
+            <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+          </Button>
+        </form>
+        ) : (
+        <form onSubmit={handleEmailSignUp} noValidate className="space-y-6">
+          <div className="flex items-center justify-between rounded-full border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm">
+            <span className="truncate text-zinc-700">{email}</span>
+            <button
+              type="button"
+              className="ml-3 shrink-0 font-semibold text-[#0052FF] hover:underline"
+              onClick={() => { setStep("email"); setPassword(""); setFormError(null); }}
+              disabled={isLoading}
+            >
+              Change
+            </button>
+          </div>
+          <div className="relative">
+            <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-zinc-400">
+              <Lock className="w-4 h-4" />
+            </span>
+            <Input
+              type="password"
+              placeholder="Enter password"
+              value={password}
+              autoFocus
+              onChange={(e) => { setPassword(e.target.value); setFormError(null); }}
+              className="h-12 w-full rounded-full bg-white border-zinc-200 pl-10 pr-4 text-base text-zinc-900 placeholder:text-zinc-400 md:text-sm"
+              disabled={isLoading}
+            />
+          </div>
+
+          {formError ? (
+            <p role="alert" className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              {formError}
+            </p>
+          ) : null}
+
+          <Button type="submit" size="lg" className="w-full h-12 rounded-full bg-[#0052FF] hover:bg-[#0042CC] text-white text-sm font-semibold shadow-[0_14px_30px_rgba(0,82,255,0.28)]" disabled={isLoading || !password}>
             {isLoading ? (
               <Loader2 className="w-5 h-5 animate-spin mr-2" />
             ) : null}
             Sign up
+            <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
           </Button>
         </form>
+        )}
 
         <div className="relative">
           <Separator className="bg-zinc-100" />

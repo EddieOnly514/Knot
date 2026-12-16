@@ -1,0 +1,11 @@
+Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
+
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+
+coverage: 86% across this folder's 5 use-cases, from this run's tests
+  this run reached 5 use-cases: 54 criteria passed, 9 failed
+
+Evidence — view locally:
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/ec877a90-d4a2-425b-9106-75d0b38f9557.evidence   # execution
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/ec877a90-d4a2-425b-9106-75d0b38f9557.evidence   # .testmuai/tests/complete-profile-choices-persist-after-setup_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/ec877a90-d4a2-425b-9106-75d0b38f9557.evidence   # .testmuai/tests/fresh-rider-signup-reaches-onboarding_test.md (authored)

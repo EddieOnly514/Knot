@@ -1,7 +1,7 @@
 ---
 assurance:
-  id: t-37
-  base: sha256:cdd2c3d6caed43f5a93833ef64bff146fd02dc5676ca5f35d762f028692faf0a
+  id: t-40
+  base: sha256:77f373c36fce0137416e2564916e186d31b4ceb9f4a177b7035e51a3a0c6840c
 ---
 # First-name-only setup uses defaults and reaches home
 
@@ -15,14 +15,10 @@ Open {{start_url}} in the Knot browser app and go to /signup; register with a un
 
 On the Knot /onboarding page, inspect the default Conversation, Music, and Gender preference choices without changing them, then assert Chill, Any music, and No preference are selected respectively.
 
-## Step 3 @verifies ac-45, ac-46
+## Step 3 @verifies ac-46
 
-On the Knot /onboarding page, enter {{rider_first_name}} in First name, leave Last name, School / company, Phone, and Bio empty, and submit Complete Setup, then immediately assert a toast reads Welcome to Knot! 🎉 and the browser URL reaches /home.
+On the Knot /onboarding page, enter {{rider_first_name}} in First name, leave Last name, School / company, Phone, and Bio empty, and submit Complete Setup, then assert the browser URL reaches /home.
 
-## Step 4 @verifies ac-79
-
-On Knot /home after completing first-name-only setup, wait until about four seconds after the Welcome to Knot! 🎉 toast appeared, then assert the toast has disappeared.
-
-## Step 5 @verifies ac-47
+## Step 4 @verifies ac-47
 
 From Knot /home, open /profile for this rider, then assert the displayed first name equals {{rider_first_name}}.

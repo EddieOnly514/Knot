@@ -23,6 +23,7 @@ import {
     GraduationCap,
     Phone,
     Camera,
+    ArrowRight,
 } from "lucide-react";
 import { getSupabaseClientOrThrow } from "@/lib/supabase/client";
 
@@ -364,7 +365,7 @@ function OnboardingContent() {
                 {/* Submit */}
                 <Button
                     size="lg"
-                    className="w-full h-12 bg-indigo-600 hover:bg-indigo-700 text-sm font-semibold shadow"
+                    className="w-full h-12 rounded-full bg-indigo-600 hover:bg-indigo-700 text-sm font-semibold shadow-lg shadow-indigo-600/25"
                     onClick={handleComplete}
                     disabled={saving}
                 >
@@ -374,7 +375,10 @@ function OnboardingContent() {
                             Setting up...
                         </>
                     ) : (
-                        "Complete Setup"
+                        <>
+                            Complete Setup
+                            <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                        </>
                     )}
                 </Button>
 

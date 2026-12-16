@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { toast } from "sonner";
-import { Loader2, Mail, Chrome, Lock } from "lucide-react";
+import { ArrowRight, Loader2, Mail, Chrome, Lock } from "lucide-react";
 
 function LoginForm() {
   const {
@@ -182,6 +182,7 @@ function LoginForm() {
               <Loader2 className="w-5 h-5 animate-spin mr-2" />
             ) : null}
             Sign in
+            <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
           </Button>
         </form>
 

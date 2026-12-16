@@ -36,3 +36,18 @@ Set credentials as environment secrets. Never put them in prompts or files.
 - Every no-account run creates a real 1-hour, 100-credit Kane trial and spends about 5–15 credits.
 - Runs must be sequential, because the CLI, the skill and `~/.testmuai` are global state.
 - Kane's telemetry machine ID is `/etc/machine-id`, which is shared across cloud containers. Filter harness traffic in Sumo with `device.host_agent=claude-code` plus the run's time window.
+
+## Docs-path harness (`docs_path.py`)
+
+Most people start by typing commands from the docs, not from the setup prompt. This harness
+plays that person: 30 steps, signed out and signed in, with and without a real terminal.
+A step passes if it works or tells the user exactly what to do next.
+
+    python3 docs_path.py run            # scorecard for the latest version
+    python3 docs_path.py run --version 0.10.11
+    python3 docs_path.py loop           # re-runs whenever npm publishes a new version
+    python3 docs_path.py report         # DOCS_PATH_REPORT.md, versions side by side
+
+Signed-in steps need `LT_USERNAME` and `LT_ACCESS_KEY` in the environment; they use about 20 credits per run.
+Each step names the telemetry number it explains; `data/baseline_2026-12-16.json` holds those numbers
+and how to re-measure them, so a fix can be confirmed in the data.

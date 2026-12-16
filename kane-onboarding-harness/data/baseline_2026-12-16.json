@@ -1,0 +1,47 @@
+{
+ "as_of": "2026-12-16",
+ "window": "2026-10-18..2026-12-17",
+ "source": "Sumo _index=kane-cli (external users, no internal, no hx_task_id); Amplitude project 299380, last 30 days",
+ "metrics": {
+  "web_view_page": 1453,
+  "web_view_get_started": 1040,
+  "web_copy_install": 73,
+  "web_copy_sign_in": 27,
+  "web_copy_run": 31,
+  "machines_started_signed_out": 720,
+  "machines_signed_in": 560,
+  "machines_tried_login_never_in": 95,
+  "machines_never_tried_login": 85,
+  "login_exit1_calls": 273,
+  "login_exit1_machines": 147,
+  "login_killed_machines": 47,
+  "sign_in_under_2m_pct": 54,
+  "sign_in_over_10m_pct": 27,
+  "signed_in_users": 806,
+  "ran_test_users": 497,
+  "got_pass_users": 417,
+  "active_2plus_days": 220,
+  "active_5plus_days": 48,
+  "first_run_passed_pct": 54,
+  "first_run_failed_pct": 29,
+  "first_run_error_pct": 13,
+  "run_exit2_users": 170,
+  "run_exit2_calls": 1568,
+  "run_killed_users": 54,
+  "whoami_signed_out_exit1_machines": 266,
+  "signed_in_only_login_whoami_users": 110,
+  "first_command_login_pct": 51,
+  "first_command_whoami_pct": 28
+ },
+ "recheck": {
+  "sign_in_funnel": "ASR_CMD_START by identity.machine_id: first anonymous time vs last external time; anonymous login attempts",
+  "activation": "distinct identity.user_id (user_type=external) with any event vs with RUN_END vs RUN_END status=passed",
+  "run_exit2": "ASR_CMD_END verb=run by context.exit_code, count_distinct(user_id)",
+  "login_failures": "ASR_CMD_END verb=login user_type=anonymous by context.exit_code",
+  "expected_after_fix": {
+   "login link printed": "machines_tried_login_never_in and login_exit1_machines fall",
+   "next step after login": "ran_test_users/signed_in_users rises above 62%",
+   "auto headless + exit 2 messages": "run_exit2_users falls"
+  }
+ }
+}

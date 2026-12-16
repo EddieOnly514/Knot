@@ -1,0 +1,16 @@
+{"type":"remote_connect","v":1,"verb":"evolve","step":"connect"}
+{"type":"remote_connect","v":1,"verb":"evolve","step":"open_session","sid":"evolve-20261216T060530-c153ab","project":"Knot Kane Loop"}
+{"type":"remote_load","v":1,"verb":"evolve","part":"project","percent":7}
+{"type":"remote_load","v":1,"verb":"evolve","part":"project","percent":15}
+{"type":"remote_load","v":1,"verb":"evolve","part":"project","percent":22}
+{"type":"remote_load","v":1,"verb":"evolve","part":"project","percent":30}
+{"type":"remote_load","v":1,"verb":"evolve","part":"project","percent":45}
+{"type":"remote_load","v":1,"verb":"evolve","part":"project","percent":53}
+{"type":"remote_load","v":1,"verb":"evolve","part":"project","percent":60}
+{"type":"remote_load","v":1,"verb":"evolve","part":"project","percent":76}
+{"type":"remote_load","v":1,"verb":"evolve","part":"project","percent":83}
+{"type":"remote_load","v":1,"verb":"evolve","part":"project","percent":91}
+{"type":"remote_load","v":1,"verb":"evolve","part":"project","percent":100}
+{"type":"remote_load","v":1,"verb":"evolve","part":"project_ready","percent":100}
+{"type":"error","v":1,"verb":"evolve","code":"UC_UNREVIEWED","message":"\"Complete rider profile onboarding\" isn't approved yet","next":[{"cmd":"kane-cli design tests --use-case uc-3 --force --allow-unreviewed --mode agent","why":"designs its tests again anyway"}]}
+{"type":"done","v":1,"verb":"evolve","status":"refused","exit_code":2}

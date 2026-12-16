@@ -1,0 +1,90 @@
+{"type":"remote_connect","v":1,"verb":"design","step":"connect"}
+{"type":"remote_connect","v":1,"verb":"design","step":"open_session","sid":"design-20261216T060208-aeb34b","project":"Knot Kane Loop"}
+{"type":"remote_load","v":1,"verb":"design","part":"project","percent":10}
+{"type":"remote_load","v":1,"verb":"design","part":"project","percent":21}
+{"type":"remote_load","v":1,"verb":"design","part":"project","percent":32}
+{"type":"remote_load","v":1,"verb":"design","part":"project","percent":43}
+{"type":"remote_load","v":1,"verb":"design","part":"project","percent":54}
+{"type":"remote_load","v":1,"verb":"design","part":"project","percent":65}
+{"type":"remote_load","v":1,"verb":"design","part":"project","percent":73}
+{"type":"remote_load","v":1,"verb":"design","part":"project","percent":87}
+{"type":"remote_load","v":1,"verb":"design","part":"project","percent":98}
+{"type":"remote_load","v":1,"verb":"design","part":"project","percent":100}
+{"type":"remote_load","v":1,"verb":"design","part":"project_ready","percent":100}
+{"type":"remote_load","v":1,"verb":"design","part":"project_ready","percent":null}
+{"type":"run_start","v":1,"verb":"design","session":"design-20261216T060208-aeb34b"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read source…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ list sources…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ search source…"}
+{"type":"usage","v":1,"verb":"design","credits":2.71,"total_credits":2.71}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what the source says"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking which sources there are"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ list sources"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"searching the source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ search source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"thinking_done","label":"thought for 1.2s"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ propose design…"}
+{"type":"usage","v":1,"verb":"design","credits":1.74,"total_credits":4.45}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"putting the result together"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ propose design"}
+{"type":"commit","v":1,"verb":"design","acs":3,"scenarios":0,"tests":0,"gaps":0,"warnings":0,"minted":[{"temp_ref":"a1","cid":"sha256:203386ab8449f03b29e2bb309c20c6c1917a54b9196e2ec998cad03cf13192a7","logical_id":"ac-33"},{"temp_ref":"a2","cid":"sha256:883ca5bdab04fd70d0b1134192e37d6393a351c47df79ce6a2ffe89cd5c05730","logical_id":"ac-34"},{"temp_ref":"a3","cid":"sha256:50cc1caea9939c262a080c686430a77c5fa0b291eac78b109895b9fb318d0ed2","logical_id":"ac-35"}]}
+{"type":"receipt","v":1,"verb":"design","commit_n":1,"phase":"acs","committed":[{"temp_ref":"a1","cid":"sha256:203386ab8449f03b29e2bb309c20c6c1917a54b9196e2ec998cad03cf13192a7","logical_id":"ac-33"},{"temp_ref":"a2","cid":"sha256:883ca5bdab04fd70d0b1134192e37d6393a351c47df79ce6a2ffe89cd5c05730","logical_id":"ac-34"},{"temp_ref":"a3","cid":"sha256:50cc1caea9939c262a080c686430a77c5fa0b291eac78b109895b9fb318d0ed2","logical_id":"ac-35"}],"reused":0,"rejected":[],"warnings":[],"parity":{"live_scenarios":0,"live_tests":0,"missing":[],"blocked":[],"unresolved_blockers":[]}}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ find similar items…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ combine the options…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ drop duplicates…"}
+{"type":"usage","v":1,"verb":"design","credits":1.13,"total_credits":5.59}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking a possible duplicate"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ find similar items"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"working out the scenarios"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ combine the options"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"working out the scenarios"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ drop duplicates"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ find similar items…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ find similar items…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ find similar items…"}
+{"type":"usage","v":1,"verb":"design","credits":1.1,"total_credits":6.69}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking a possible duplicate"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ find similar items"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking a possible duplicate"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ find similar items"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking a possible duplicate"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ find similar items"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"thinking_done","label":"thought for 1.5s"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ trim to the limit…"}
+{"type":"usage","v":1,"verb":"design","credits":1.29,"total_credits":7.97}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"working out the scenarios"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ trim to the limit"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ propose design…"}
+{"type":"usage","v":1,"verb":"design","credits":1.43,"total_credits":9.41}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"putting the result together"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ propose design"}
+{"type":"commit","v":1,"verb":"design","acs":0,"scenarios":3,"tests":0,"gaps":0,"warnings":0,"minted":[{"temp_ref":"s1","cid":"sha256:8769b186a02d9b4dd2fe62e856c0714bb5874567c1c4c90c543a41e4295aa77f","logical_id":"sc-10"},{"temp_ref":"s2","cid":"sha256:5d41558fe7c4ea97ac5c3b986dee884f60c09470fd99212e87e46b76fdeb8637","logical_id":"sc-11"},{"temp_ref":"s3","cid":"sha256:dbbc8f02aa41c229dd6429693e160028b96b98d4acbfcc3327535fe316d855fc","logical_id":"sc-12"}]}
+{"type":"receipt","v":1,"verb":"design","commit_n":2,"phase":"scenarios","committed":[{"temp_ref":"s1","cid":"sha256:8769b186a02d9b4dd2fe62e856c0714bb5874567c1c4c90c543a41e4295aa77f","logical_id":"sc-10"},{"temp_ref":"s2","cid":"sha256:5d41558fe7c4ea97ac5c3b986dee884f60c09470fd99212e87e46b76fdeb8637","logical_id":"sc-11"},{"temp_ref":"s3","cid":"sha256:dbbc8f02aa41c229dd6429693e160028b96b98d4acbfcc3327535fe316d855fc","logical_id":"sc-12"}],"reused":0,"rejected":[],"warnings":[],"parity":{"live_scenarios":3,"live_tests":0,"missing":["sc-10","sc-11","sc-12"],"blocked":[],"unresolved_blockers":[]}}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ propose design…"}
+{"type":"usage","v":1,"verb":"design","credits":2.13,"total_credits":11.54}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"putting the result together"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ propose design"}
+{"type":"commit","v":1,"verb":"design","acs":6,"scenarios":0,"tests":0,"gaps":0,"warnings":0,"minted":[{"temp_ref":"p1","cid":"sha256:674d79bdd69255b43ce877a41961a999b3f1dfe82a8028c4227a9f339f44df59","logical_id":"ac-36"},{"temp_ref":"p2","cid":"sha256:393608a062cd9dd7228e146aef4eb57fe370ff8dc04b54bf9fe5849c372d29af","logical_id":"ac-37"},{"temp_ref":"p3","cid":"sha256:fc7418588302f8a6c93154f6a8ad9b8c81ed40e6000b95418d18527ee4f26dc4","logical_id":"ac-38"},{"temp_ref":"p4","cid":"sha256:1b7ebd6ab7eedec138f054651e712fcc4fa97e9daae45642e90fa53801c05ef5","logical_id":"ac-39"},{"temp_ref":"p5","cid":"sha256:6f22348b46679b36ac811cb8e8db813256f12d27cadfafeba85d3dfcf06a7ff8","logical_id":"ac-40"},{"temp_ref":"p6","cid":"sha256:223b8cd0440ae950e34de7def8757ab96f0c76306999012d18406d4ed20f0ec4","logical_id":"ac-41"}]}
+{"type":"receipt","v":1,"verb":"design","commit_n":3,"phase":"wiring","committed":[{"temp_ref":"p1","cid":"sha256:674d79bdd69255b43ce877a41961a999b3f1dfe82a8028c4227a9f339f44df59","logical_id":"ac-36"},{"temp_ref":"p2","cid":"sha256:393608a062cd9dd7228e146aef4eb57fe370ff8dc04b54bf9fe5849c372d29af","logical_id":"ac-37"},{"temp_ref":"p3","cid":"sha256:fc7418588302f8a6c93154f6a8ad9b8c81ed40e6000b95418d18527ee4f26dc4","logical_id":"ac-38"},{"temp_ref":"p4","cid":"sha256:1b7ebd6ab7eedec138f054651e712fcc4fa97e9daae45642e90fa53801c05ef5","logical_id":"ac-39"},{"temp_ref":"p5","cid":"sha256:6f22348b46679b36ac811cb8e8db813256f12d27cadfafeba85d3dfcf06a7ff8","logical_id":"ac-40"},{"temp_ref":"p6","cid":"sha256:223b8cd0440ae950e34de7def8757ab96f0c76306999012d18406d4ed20f0ec4","logical_id":"ac-41"}],"reused":0,"rejected":[],"warnings":[],"parity":{"live_scenarios":3,"live_tests":0,"missing":["sc-10","sc-11","sc-12"],"blocked":[],"unresolved_blockers":[]}}
+{"type":"agent_activity","v":1,"verb":"design","kind":"thinking_done","label":"thought for 1.1s"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ search source…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ search source…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ trim to the limit…"}
+{"type":"usage","v":1,"verb":"design","credits":1.25,"total_credits":12.79}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"searching the source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ search source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"searching the source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ search source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"working out the scenarios"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ trim to the limit"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ propose design…"}
+{"type":"usage","v":1,"verb":"design","credits":3.12,"total_credits":15.91}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"putting the result together"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ propose design"}
+{"type":"variables_declared","v":1,"verb":"design","file":"/home/user/Knot/kane/.testmuai/variables/assurance.json","variables":[{"name":"wrong_login_password","description":"A password different from the returning rider's valid password, for the refused-login fixture.","secret":true}]}
+{"type":"commit","v":1,"verb":"design","acs":0,"scenarios":0,"tests":3,"gaps":3,"warnings":15,"awaiting_approval":[{"test":"t-10","criterion":"ac-33"},{"test":"t-10","criterion":"ac-34"},{"test":"t-10","criterion":"ac-35"},{"test":"t-10","criterion":"ac-36"},{"test":"t-10","criterion":"ac-39"},{"test":"t-10","criterion":"ac-40"},{"test":"t-11","criterion":"ac-33"},{"test":"t-11","criterion":"ac-34"},{"test":"t-11","criterion":"ac-35"},{"test":"t-11","criterion":"ac-37"},{"test":"t-12","criterion":"ac-33"},{"test":"t-12","criterion":"ac-34"},{"test":"t-12","criterion":"ac-35"},{"test":"t-12","criterion":"ac-38"},{"test":"t-12","criterion":"ac-41"}],"minted":[{"temp_ref":"g1","cid":"sha256:11ddb9526b9b043222ac9672effca43c7792c30c2b3f98319591d420eaebbe1c","logical_id":"gap-8"},{"temp_ref":"g2","cid":"sha256:cdb316a3f205c9594a8538b2f7f23367d56b13d83eb3f1ab14e8091c18d8766b","logical_id":"gap-9"},{"temp_ref":"g3","cid":"sha256:96c781f0fdb99b8825703ebc95baa39ddd8aa40eae161101dca29c90dcf888fa","logical_id":"gap-10"},{"temp_ref":"t1","cid":"sha256:eeaaa925035cd0d9c7196076a7ca064fd39adaccb6419197772dc03c2f904341","logical_id":"t-10"},{"temp_ref":"t2","cid":"sha256:62c3a6fe941cae344c0ff33d340be5b20d0be99ebc7c7be4c81ea10ecca3dc26","logical_id":"t-11"},{"temp_ref":"t3","cid":"sha256:bc4d57b9914e222ee56039c9f26a8adb9fa9375b1de91560f85009db4bca69be","logical_id":"t-12"}]}
+{"type":"receipt","v":1,"verb":"design","commit_n":4,"phase":"tests","committed":[{"temp_ref":"g1","cid":"sha256:11ddb9526b9b043222ac9672effca43c7792c30c2b3f98319591d420eaebbe1c","logical_id":"gap-8"},{"temp_ref":"g2","cid":"sha256:cdb316a3f205c9594a8538b2f7f23367d56b13d83eb3f1ab14e8091c18d8766b","logical_id":"gap-9"},{"temp_ref":"g3","cid":"sha256:96c781f0fdb99b8825703ebc95baa39ddd8aa40eae161101dca29c90dcf888fa","logical_id":"gap-10"},{"temp_ref":"t1","cid":"sha256:eeaaa925035cd0d9c7196076a7ca064fd39adaccb6419197772dc03c2f904341","logical_id":"t-10"},{"temp_ref":"t2","cid":"sha256:62c3a6fe941cae344c0ff33d340be5b20d0be99ebc7c7be4c81ea10ecca3dc26","logical_id":"t-11"},{"temp_ref":"t3","cid":"sha256:bc4d57b9914e222ee56039c9f26a8adb9fa9375b1de91560f85009db4bca69be","logical_id":"t-12"}],"reused":0,"rejected":[],"warnings":["T-10 checks AC-33, a criterion not approved yet","T-10 checks AC-34, a criterion not approved yet","T-10 checks AC-35, a criterion not approved yet","T-10 checks AC-36, a criterion not approved yet","T-10 checks AC-39, a criterion not approved yet","T-10 checks AC-40, a criterion not approved yet","T-11 checks AC-33, a criterion not approved yet","T-11 checks AC-34, a criterion not approved yet","T-11 checks AC-35, a criterion not approved yet","T-11 checks AC-37, a criterion not approved yet","T-12 checks AC-33, a criterion not approved yet","T-12 checks AC-34, a criterion not approved yet","T-12 checks AC-35, a criterion not approved yet","T-12 checks AC-38, a criterion not approved yet","T-12 checks AC-41, a criterion not approved yet"],"parity":{"live_scenarios":3,"live_tests":3,"missing":[],"blocked":[],"unresolved_blockers":[]}}
+{"type":"variables_summary","v":1,"verb":"design","file":"/home/user/Knot/kane/.testmuai/variables/assurance.json","variables":[{"name":"wrong_login_password","description":"A password different from the returning rider's valid password, for the refused-login fixture.","secret":true}]}
+{"type":"session_complete","v":1,"verb":"design","sid":"design-20261216T060208-aeb34b","next":[{"cmd":"kane-cli context sessions save design-20261216T060208-aeb34b --yes --mode agent","why":"save it to the project"},{"cmd":"kane-cli context sessions discard design-20261216T060208-aeb34b --yes --mode agent","why":"throw away what this session added"}]}
+{"type":"done","v":1,"verb":"design","status":"complete","exit_code":0}

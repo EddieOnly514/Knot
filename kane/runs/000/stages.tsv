@@ -1,0 +1,16 @@
+stage	exit	seconds	credits	command
+01-smoke	0	119	38.34	kane-cli run Open the login page, sign in as {{knot_returning_email}} with password {{knot_test_password}}, and verify the dashboard shows 'Suggested Matches' --url http://localhost:3000/login --headless --agent --timeout 400 --name knot_smoke_login
+02-ingest	0	46	5.05	kane-cli context ingest spec/knot-onboarding.md --mode agent --project 01M9YPG113N1W3BKMXXS3Z7K7W
+03-save-extract	0	8	0.49	kane-cli context sessions save ext-20261216T055413-fa7ec1 --yes --mode agent
+04-design-uc3	0	105	18.29	kane-cli design tests --use-case uc-3 --mode agent --max 5 --allow-unreviewed
+05-save-design-uc3	0	4	0.0	kane-cli context sessions save design-20261216T055537-910a25 --yes --mode agent
+06-run-t3	1	136	69.2	kane-cli testmd run .testmuai/tests/first-name-setup-uses-defaults-and-unlocks-dashboard_test.md --override-start-url http://localhost:3000/signup --headless --agent --timeout 600
+07-design-uc-1	0	95	16.94	kane-cli design tests --use-case uc-1 --mode agent --max 4 --allow-unreviewed
+08-save-uc-1	0	4	0.0	kane-cli context sessions save design-20261216T060026-2da468 --yes --mode agent
+09-design-uc-2	0	82	15.91	kane-cli design tests --use-case uc-2 --mode agent --max 4 --allow-unreviewed
+10-save-uc-2	0	4	0.0	kane-cli context sessions save design-20261216T060208-aeb34b --yes --mode agent
+11-design-uc-4	0	85	17.34	kane-cli design tests --use-case uc-4 --mode agent --max 4 --allow-unreviewed
+12-save-uc-4	0	4	0.0	kane-cli context sessions save design-20261216T060337-0dad2c --yes --mode agent
+13-evolve-uc3	2	7	0.0	kane-cli maintain evolve uc-3 --mode agent --because Two problems found in the first run. 1) Tests open absolute https://knotride.com URLs; every test must run against whatever start URL it is given ({{global.start_url}}, which points at the local app), and later navigation must use paths relative to the current site, never knotride.com. 2) T-3 asserts all preference options are visible at once, but Conversation, Music and Gender preference are closed dropdowns; check each dropdown's options by opening it, or check only the default selections.
+14-redesign-uc3	0	24	9.75	kane-cli design tests --use-case uc-3 --force --allow-unreviewed --mode agent --max 5
+15-save-redesign-uc3	0	2	0.0	kane-cli context sessions save design-20261216T060550-542271 --yes --mode agent

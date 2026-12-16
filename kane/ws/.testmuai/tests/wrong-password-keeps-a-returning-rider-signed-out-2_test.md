@@ -1,0 +1,20 @@
+---
+assurance:
+  id: t-19
+  base: sha256:99e75aa2fa64fafac20d9f769c1374cc31433c29cb175a403921672074e405a7
+---
+# Wrong password keeps a returning rider signed out
+
+> For an onboarded returning rider, a wrong password leaves /login showing an error and does not establish a session.
+
+## Step 1 @verifies ac-15, ac-16, ac-17
+
+In a fresh signed-out browser session, open {{start_url}} for Knot and navigate by path to /login, then assert “Welcome back”, an email field, and a password field are shown.
+
+## Step 2 @verifies ac-19, ac-20
+
+On Knot's /login page, attempt to sign in as casey@knot-test.dev with {{wrong_password}}, then assert the URL remains at /login and a sign-in error is shown.
+
+## Step 3 @verifies ac-18
+
+After that failed sign-in, navigate by path to /home in the same browser session, then assert the signed-out gate redirects to /login rather than granting an authenticated session.

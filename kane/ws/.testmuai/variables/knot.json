@@ -1,0 +1,4 @@
+{
+  "knot_test_password": { "value": "KnotTest2026!", "secret": false },
+  "knot_returning_email": { "value": "casey@knot-test.dev", "secret": false }
+}

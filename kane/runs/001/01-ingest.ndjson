@@ -1,0 +1,23 @@
+{"type":"folder_local","v":1,"verb":"extract","gitignore":"added"}
+{"type":"ingested","v":1,"verb":"extract","source_id":"knot-onboarding","status":"created","cid":"sha256:09e3a3b48eb786ecfb51eeba259e165fd2a9cc4e66b22901e92c9e5831180ea1"}
+{"type":"run_start","v":1,"verb":"extract","mode":"agent","trace":"/root/.testmuai/kaneai/assurance/ctx-06290e4951b5/logs/extract-as-20261216T0606-o9889kdy.log","session":"as-20261216T0606-o9889kdy"}
+{"type":"corpus","v":1,"verb":"extract","sources":[{"source_id":"knot-onboarding","cid":"sha256:09e3a3b48eb786ecfb51eeba259e165fd2a9cc4e66b22901e92c9e5831180ea1"}],"skipped":[]}
+{"type":"source_start","v":1,"verb":"extract","source_id":"knot-onboarding","cid":"sha256:09e3a3b48eb786ecfb51eeba259e165fd2a9cc4e66b22901e92c9e5831180ea1","index":1,"total":1,"resumed":false}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"thinking_done","label":"thought for 1.4s"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"tool","label":"→ find similar items…"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"tool","label":"→ list a source's items…"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"tool","label":"→ list sources…"}
+{"type":"usage","v":1,"verb":"extract","credits":0.6,"total_credits":0.6}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"decision","label":"checking a possible duplicate"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"tool","label":"✓ find similar items"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"decision","label":"checking what came from a source"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"tool","label":"✓ list a source's items"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"decision","label":"checking which sources there are"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"tool","label":"✓ list sources"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"thinking_done","label":"thought for 2.8s"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"tool","label":"→ propose use-cases…"}
+{"type":"usage","v":1,"verb":"extract","credits":3.7,"total_credits":4.3}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"decision","label":"putting the result together"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"tool","label":"✓ propose use-cases"}
+{"type":"commit","v":1,"verb":"extract","source_id":"knot-onboarding","proposal_id":"20261216T060630-knot-onboarding","trusted":0,"derived":5,"archived":0,"superseded":0,"assumed":0,"evidence_matched":0,"minted":[{"cid":"sha256:c4999f8dab3b4e9a870875da25b676fd39e4f1b5e20665bbbf93c848ac78a904","logical_id":"uc-1"},{"cid":"sha256:c668f7b6f1fb296338e136568a9364ba09f33fbdbdb327523b6e8c2ffde9bab2","logical_id":"uc-2"},{"cid":"sha256:4d063ffde360c6b8207266b46498d50d96b91e8bddeb2fbdd07e06a338776c82","logical_id":"uc-3"},{"cid":"sha256:81879dc32ce89d6d47e72c9b3c36f197549447094fde8d8a743021388e374879","logical_id":"uc-4"},{"cid":"sha256:df23cbff1b25d6876044a3e383327eca901bdff4734ca2318081e1faa3af0802","logical_id":"uc-5"}]}
+{"type":"done","v":1,"verb":"extract","status":"complete","exit_code":0}

@@ -1,0 +1,15 @@
+stage	exit	seconds	credits	command
+01-ingest	0	28	4.3	kane-cli context ingest spec/knot-onboarding.md --mode agent --local
+02-review	0	1	0.0	kane-cli context review --approve uc-1 uc-2 uc-3 uc-4 uc-5 --json --mode agent
+03-design-uc-1	0	70	16.64	kane-cli design tests --use-case uc-1 --mode agent --max 4
+04-design-uc-2	0	43	11.67	kane-cli design tests --use-case uc-2 --mode agent --max 4
+05-design-uc-3	0	60	18.1	kane-cli design tests --use-case uc-3 --mode agent --max 4
+06-design-uc-4	0	95	23.36	kane-cli design tests --use-case uc-4 --mode agent --max 4
+07-design-uc-5	0	46	16.58	kane-cli design tests --use-case uc-5 --mode agent --max 4
+08-reconcile-env	0	58	24.92	kane-cli maintain reconcile --from spec/knot-onboarding.md --source-id knot-onboarding --mode override --json
+09-evolve-uc-1	3	1	0.0	kane-cli maintain evolve uc-1 --because Spec v2 Environments section: tests must start from {{start_url}} and navigate by path; they must never open https://knotride.com (production). --mode agent
+10-evolve-uc-1-go	0	26	9.09	kane-cli maintain evolve uc-1 --because Spec v2 Environments section: tests must start from {{start_url}} and navigate by path; they must never open https://knotride.com (production). --mode agent --answer evolve:uc-1=1
+11-evolve-uc-2	3	1	0.0	kane-cli maintain evolve uc-2 --because Spec v2 Environments section: tests must start from {{start_url}} and navigate by path; they must never open https://knotride.com (production). --mode agent
+12-evolve-uc-2-go	0	20	7.41	kane-cli maintain evolve uc-2 --because Spec v2 Environments section: tests must start from {{start_url}} and navigate by path; they must never open https://knotride.com (production). --mode agent --answer evolve:uc-2=1
+13-evolve-uc-5	3	1	0.0	kane-cli maintain evolve uc-5 --because Spec v2 Environments section: tests must start from {{start_url}} and navigate by path; they must never open https://knotride.com (production). --mode agent
+14-evolve-uc-5-go	0	18	6.36	kane-cli maintain evolve uc-5 --because Spec v2 Environments section: tests must start from {{start_url}} and navigate by path; they must never open https://knotride.com (production). --mode agent --answer evolve:uc-5=1

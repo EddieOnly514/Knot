@@ -1,0 +1,6 @@
+{"type":"review_verdict","v":1,"verb":"review","ref":"uc-1","resolution":"approved"}
+{"type":"review_verdict","v":1,"verb":"review","ref":"uc-2","resolution":"approved"}
+{"type":"review_verdict","v":1,"verb":"review","ref":"uc-3","resolution":"approved"}
+{"type":"review_verdict","v":1,"verb":"review","ref":"uc-4","resolution":"approved"}
+{"type":"review_verdict","v":1,"verb":"review","ref":"uc-5","resolution":"approved"}
+{"type":"done","v":1,"verb":"review","status":"complete","exit_code":0}

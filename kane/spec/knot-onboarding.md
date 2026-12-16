@@ -1,7 +1,15 @@
 # Knot web: account creation and onboarding requirements
 
-Version: 1 (loop baseline)
-Product: Knot (knotride.com), web app built with Next.js and Supabase.
+Version: 2
+Product: Knot, web app built with Next.js and Supabase.
+
+## Environments
+
+- Production: https://knotride.com. Never run tests against production.
+- Local test environment: the address in the `start_url` variable (for example http://localhost:3000). All tests start from `start_url` and navigate by path (`/signup`, `/onboarding`, `/home`), never by a full production address.
+
+## Scope
+
 Scope: what a brand-new rider goes through from the signup page to their first view of the dashboard. Signing in as an existing rider is included, because returning riders take the same path.
 
 Out of scope for this document: Google sign-in, email verification links, photo upload, posting rides, matching, messages.

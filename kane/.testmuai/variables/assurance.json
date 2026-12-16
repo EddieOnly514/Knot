@@ -1,0 +1,37 @@
+{
+  "start_url": {
+    "value": "http://localhost:3000/signup",
+    "secret": false,
+    "description": "Full absolute URL of the Knot signup page; source gives knotride.com and /signup but no scheme."
+  },
+  "fresh_signup_email": {
+    "value": "fresh-signup@knot-test.dev",
+    "secret": false,
+    "description": "Fresh unused rider address on knot-test.dev, unique on each signup test run."
+  },
+  "invalid_signup_email": {
+    "value": "not-an-email",
+    "secret": false,
+    "description": "Syntactically invalid email input for the rejection test."
+  },
+  "short_password_signup_email": {
+    "value": "short-pw@knot-test.dev",
+    "secret": false,
+    "description": "Fresh unused rider address on knot-test.dev for short-password rejection."
+  },
+  "short_signup_password": {
+    "value": "abc12",
+    "secret": true,
+    "description": "A five-character password to exercise the lower boundary."
+  },
+  "wrong_login_password": {
+    "value": "WrongPass999!",
+    "secret": true,
+    "description": "A password different from the returning rider's valid password, for the refused-login fixture."
+  },
+  "onboarding_first_name": {
+    "value": "Ari",
+    "secret": false,
+    "description": "A valid first name to enter on a fresh Knot rider's profile during dashboard test setup."
+  }
+}

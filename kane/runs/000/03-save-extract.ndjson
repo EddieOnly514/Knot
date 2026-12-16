@@ -1,0 +1,6 @@
+{"type":"session_save","v":1,"verb":"save","phase":"check","sid":"ext-20261216T055413-fa7ec1","project":"Knot Kane Loop","adds":{"use_cases":4,"sources":1}}
+{"type":"session_save","v":1,"verb":"save","phase":"saving","sid":"ext-20261216T055413-fa7ec1"}
+{"type":"session_save","v":1,"verb":"save","phase":"saved","sid":"ext-20261216T055413-fa7ec1","saved":2,"test_manager":{"total":0,"created":0,"updated":0,"already_there":0,"waiting":0,"waiting_on":[],"next_run":[]}}
+{"type":"session_filing","v":1,"verb":"save","sid":"ext-20261216T055413-fa7ec1","turn":1,"of":1}
+{"type":"session_filing","v":1,"verb":"save","sid":"ext-20261216T055413-fa7ec1","filings":{"filed":4,"byEntity":[{"name":"Rider Accounts","count":2},{"name":"Rider Onboarding","count":2}],"newEntities":["Rider Accounts","Rider Onboarding"],"similar":[],"untitled":0},"credits":0.4891}
+{"type":"done","v":1,"verb":"save","status":"complete","exit_code":0}

@@ -1,0 +1,31 @@
+{"type":"folder_linked","v":1,"verb":"extract","project_id":"01M9YPG113N1W3BKMXXS3Z7K7W","project":"Knot Kane Loop"}
+{"type":"remote_upload","v":1,"verb":"extract","file":"knot-onboarding.md","percent":0}
+{"type":"remote_upload","v":1,"verb":"extract","file":"knot-onboarding.md","percent":100}
+{"type":"remote_connect","v":1,"verb":"extract","step":"connect"}
+{"type":"remote_connect","v":1,"verb":"extract","step":"open_session","sid":"ext-20261216T055413-fa7ec1","project":"Knot Kane Loop"}
+{"type":"remote_load","v":1,"verb":"extract","part":"project","percent":100}
+{"type":"remote_load","v":1,"verb":"extract","part":"project_ready","percent":100}
+{"type":"ingested","v":1,"verb":"extract","source_id":"knot-onboarding","status":"created"}
+{"type":"run_start","v":1,"verb":"extract","session":"ext-20261216T055413-fa7ec1"}
+{"type":"corpus","v":1,"verb":"extract","sources":[{"source_id":"knot-onboarding","cid":"sha256:09e3a3b48eb786ecfb51eeba259e165fd2a9cc4e66b22901e92c9e5831180ea1"}],"skipped":[]}
+{"type":"source_start","v":1,"verb":"extract","source_id":"knot-onboarding","cid":"sha256:09e3a3b48eb786ecfb51eeba259e165fd2a9cc4e66b22901e92c9e5831180ea1","index":1,"total":1,"resumed":false}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"tool","label":"→ list sources…"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"tool","label":"→ list a source's items…"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"tool","label":"→ find similar items…"}
+{"type":"usage","v":1,"verb":"extract","credits":1.34,"total_credits":1.34}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"decision","label":"checking which sources there are"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"tool","label":"✓ list sources"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"decision","label":"checking what came from a source"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"tool","label":"✓ list a source's items"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"decision","label":"checking a possible duplicate"}
+{"type":"remote_load","v":1,"verb":"extract","part":"project_ready","percent":null}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"tool","label":"✓ find similar items"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"thinking_done","label":"thought for 1.0s"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"tool","label":"→ propose use-cases…"}
+{"type":"usage","v":1,"verb":"extract","credits":3.71,"total_credits":5.05}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"decision","label":"putting the result together"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"tool","label":"✓ propose use-cases"}
+{"type":"remote_load","v":1,"verb":"extract","part":"project_ready","percent":null}
+{"type":"commit","v":1,"verb":"extract","source_id":"knot-onboarding","proposal_id":"20261216T055419-knot-onboarding","trusted":0,"derived":4,"archived":0,"superseded":0,"assumed":0,"evidence_matched":0,"minted":[{"cid":"sha256:11c9c421cb947b86d2ae3b47f3d231025419cf3bccb0a7a10a2f254ca6f7652b","logical_id":"uc-1"},{"cid":"sha256:0b0e1c29013134346d233d4d3ccc39d802a4dc404db8c2a32b8b195b83f490df","logical_id":"uc-2"},{"cid":"sha256:78cc2abe82e1ec36fdd65175305ae348b45da06683ebfa85e52ca6c63b785f86","logical_id":"uc-3"},{"cid":"sha256:b504d8bb50b5660883271807c952167f4a974ce7a42eacd9f7d190247d8e4e88","logical_id":"uc-4"}]}
+{"type":"session_complete","v":1,"verb":"extract","sid":"ext-20261216T055413-fa7ec1","source_id":"knot-onboarding","next":[{"cmd":"kane-cli context sessions save ext-20261216T055413-fa7ec1 --yes --mode agent","why":"save it to the project"},{"cmd":"kane-cli context sessions discard ext-20261216T055413-fa7ec1 --yes --mode agent","why":"throw away what this session added"}]}
+{"type":"done","v":1,"verb":"extract","status":"complete","exit_code":0}

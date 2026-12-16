@@ -1,0 +1,37 @@
+{
+  "wrong_password": {
+    "value": "WrongPass999!",
+    "secret": true,
+    "description": "A password distinct from the seeded returning rider's password, for a rejected sign-in attempt."
+  },
+  "start_url": {
+    "value": "http://localhost:3000",
+    "secret": false,
+    "description": "Confirmed web origin for the Knot application, including scheme, without a trailing slash; the PRD names knotride.com but not a runnable origin."
+  },
+  "half_onboarded_email": {
+    "value": "half-onboarded@knot-test.dev",
+    "secret": false,
+    "description": "Fresh, unused test email on the knot-test.dev domain for creating a signed-in account without a saved first name; replenish before repeat runs."
+  },
+  "rider_first_name": {
+    "value": "Ari",
+    "secret": false,
+    "description": "Nonempty first name to enter on fresh rider onboarding tests."
+  },
+  "rider_last_name": {
+    "value": "Rivera",
+    "secret": false,
+    "description": "Optional last name for the complete-profile readback test."
+  },
+  "rider_school": {
+    "value": "UCLA",
+    "secret": false,
+    "description": "Optional school or company for the complete-profile readback test."
+  },
+  "rider_bio": {
+    "value": "Grad student, usually flying out of LAX on Fridays.",
+    "secret": false,
+    "description": "Optional bio of no more than 240 characters for the complete-profile readback test."
+  }
+}

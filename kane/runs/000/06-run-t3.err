@@ -1,0 +1,6 @@
+Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
+
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+coverage: 0% across "Knot Kane Loop"'s 4 use-cases, from this run's tests
+  this run reached 1 use-case: 0 criteria passed, 13 failed
+evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/284ab75e-9681-40b5-9843-a21ff621753b/evidence/ae926558-6964-4500-87fd-e1f29d99d150.evidence`

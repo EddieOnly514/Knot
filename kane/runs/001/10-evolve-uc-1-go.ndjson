@@ -1,0 +1,47 @@
+{"type":"evolve_target","v":1,"verb":"evolve","ref":"uc-1","use_case":"uc-1","pairs":4,"because":"Spec v2 Environments section: tests must start from {{start_url}} and navigate by path; they must never open https://knotride.com (production)."}
+{"type":"child_start","v":1,"verb":"evolve","child":"design","subject":"uc-1"}
+{"type":"run_start","v":1,"verb":"design","mode":"agent","trace":"/root/.testmuai/kaneai/assurance/ctx-06290e4951b5/logs/design-as-20261216T0614-h98t6ped.log","use_case":"uc-1","session":"as-20261216T0614-h98t6ped"}
+{"type":"message_sent","v":1,"verb":"design","sid":"design-20261216T061409-30c0de0d","chars":405}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read source…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ list sources…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read an item…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read an item…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read an item…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ find similar items…"}
+{"type":"usage","v":1,"verb":"design","credits":4.32,"total_credits":4.32}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what the source says"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking which sources there are"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ list sources"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what's already there"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read an item"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what's already there"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read an item"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what's already there"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read an item"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking a possible duplicate"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ find similar items"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"thinking_done","label":"thought for 1.3s"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read an item…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ search source…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ search source…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read history…"}
+{"type":"usage","v":1,"verb":"design","credits":1.88,"total_credits":6.2}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what's already there"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read an item"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"searching the source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ search source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"searching the source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ search source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking an item's past versions"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read history"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ propose design…"}
+{"type":"usage","v":1,"verb":"design","credits":2.89,"total_credits":9.09}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"putting the result together"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ propose design"}
+{"type":"commit","v":1,"verb":"design","acs":0,"scenarios":0,"tests":4,"gaps":0,"warnings":19,"awaiting_approval":[{"test":"t-15","criterion":"ac-1"},{"test":"t-15","criterion":"ac-2"},{"test":"t-15","criterion":"ac-3"},{"test":"t-15","criterion":"ac-4"},{"test":"t-15","criterion":"ac-5"},{"test":"t-15","criterion":"ac-6"},{"test":"t-15","criterion":"ac-7"},{"test":"t-16","criterion":"ac-1"},{"test":"t-16","criterion":"ac-2"},{"test":"t-16","criterion":"ac-3"},{"test":"t-16","criterion":"ac-10"},{"test":"t-17","criterion":"ac-1"},{"test":"t-17","criterion":"ac-2"},{"test":"t-17","criterion":"ac-3"},{"test":"t-17","criterion":"ac-12"},{"test":"t-18","criterion":"ac-1"},{"test":"t-18","criterion":"ac-2"},{"test":"t-18","criterion":"ac-3"},{"test":"t-18","criterion":"ac-14"}],"minted":[{"temp_ref":"t1","cid":"sha256:1ee208f5a0bef2231b768a8daf2633a988b585870bda16c8fd6bafb5a924e4d2","logical_id":"t-15"},{"temp_ref":"t2","cid":"sha256:d3b4ffeff0e3ec79acaca6881df7207afcb04f7b101b40f239abd9d9f0fd9043","logical_id":"t-16"},{"temp_ref":"t3","cid":"sha256:09ccef9c7c46058f685be5749ef183afb7695ad6765446d1e6262faaae4aa838","logical_id":"t-17"},{"temp_ref":"t4","cid":"sha256:67dd02082c3fea96b3e96576ffeb3766508d50b292b72f63c9c036a3ba0acbda","logical_id":"t-18"}]}
+{"type":"receipt","v":1,"verb":"design","commit_n":1,"phase":"rework","committed":[{"temp_ref":"t1","cid":"sha256:1ee208f5a0bef2231b768a8daf2633a988b585870bda16c8fd6bafb5a924e4d2","logical_id":"t-15"},{"temp_ref":"t2","cid":"sha256:d3b4ffeff0e3ec79acaca6881df7207afcb04f7b101b40f239abd9d9f0fd9043","logical_id":"t-16"},{"temp_ref":"t3","cid":"sha256:09ccef9c7c46058f685be5749ef183afb7695ad6765446d1e6262faaae4aa838","logical_id":"t-17"},{"temp_ref":"t4","cid":"sha256:67dd02082c3fea96b3e96576ffeb3766508d50b292b72f63c9c036a3ba0acbda","logical_id":"t-18"}],"reused":0,"rejected":[],"warnings":["T-15 checks AC-1, a criterion not approved yet","T-15 checks AC-2, a criterion not approved yet","T-15 checks AC-3, a criterion not approved yet","T-15 checks AC-4, a criterion not approved yet","T-15 checks AC-5, a criterion not approved yet","T-15 checks AC-6, a criterion not approved yet","T-15 checks AC-7, a criterion not approved yet","T-16 checks AC-1, a criterion not approved yet","T-16 checks AC-2, a criterion not approved yet","T-16 checks AC-3, a criterion not approved yet","T-16 checks AC-10, a criterion not approved yet","T-17 checks AC-1, a criterion not approved yet","T-17 checks AC-2, a criterion not approved yet","T-17 checks AC-3, a criterion not approved yet","T-17 checks AC-12, a criterion not approved yet","T-18 checks AC-1, a criterion not approved yet","T-18 checks AC-2, a criterion not approved yet","T-18 checks AC-3, a criterion not approved yet","T-18 checks AC-14, a criterion not approved yet"],"parity":{"live_scenarios":4,"live_tests":4,"missing":[],"blocked":[],"unresolved_blockers":[]}}
+{"type":"session_complete","v":1,"verb":"design","sid":"design-20261216T061409-30c0de0d"}
+{"type":"child_end","v":1,"verb":"evolve","ok":true,"dur_s":25,"exit_code":0}
+{"type":"evolve_diff","v":1,"verb":"evolve","use_case":"uc-1","generation":{"before":7,"after":26},"superseded":[{"scenario":"sc-1","test":"t-1"},{"scenario":"sc-2","test":"t-2"},{"scenario":"sc-3","test":"t-3"},{"scenario":"sc-4","test":"t-4"}],"minted":[{"scenario":"sc-1","test":"t-15"},{"scenario":"sc-2","test":"t-16"},{"scenario":"sc-3","test":"t-17"},{"scenario":"sc-4","test":"t-18"}],"retained":[],"moves":[{"ac":"ac-1","before":["t-2","t-3","t-1","t-4"],"after":["t-17","t-15","t-18","t-16"]},{"ac":"ac-2","before":["t-2","t-3","t-1","t-4"],"after":["t-17","t-15","t-18","t-16"]},{"ac":"ac-3","before":["t-2","t-3","t-1","t-4"],"after":["t-17","t-15","t-18","t-16"]},{"ac":"ac-4","before":["t-1"],"after":["t-15"]},{"ac":"ac-5","before":["t-1"],"after":["t-15"]},{"ac":"ac-6","before":["t-1"],"after":["t-15"]},{"ac":"ac-7","before":["t-1"],"after":["t-15"]},{"ac":"ac-10","before":["t-2"],"after":["t-16"]},{"ac":"ac-12","before":["t-3"],"after":["t-17"]},{"ac":"ac-14","before":["t-4"],"after":["t-18"]}]}
+{"type":"done","v":1,"verb":"evolve","status":"complete","exit_code":0}

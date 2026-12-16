@@ -1,0 +1,32 @@
+{"type":"evolve_target","v":1,"verb":"evolve","ref":"uc-5","use_case":"uc-5","pairs":1,"because":"Spec v2 Environments section: tests must start from {{start_url}} and navigate by path; they must never open https://knotride.com (production)."}
+{"type":"child_start","v":1,"verb":"evolve","child":"design","subject":"uc-5"}
+{"type":"run_start","v":1,"verb":"design","mode":"agent","trace":"/root/.testmuai/kaneai/assurance/ctx-06290e4951b5/logs/design-as-20261216T0615-ue3mwoew.log","use_case":"uc-5","session":"as-20261216T0615-ue3mwoew"}
+{"type":"message_sent","v":1,"verb":"design","sid":"design-20261216T061501-b8f8960f","chars":394}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read source…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ list sources…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read an item…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ search source…"}
+{"type":"usage","v":1,"verb":"design","credits":3.36,"total_credits":3.36}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what the source says"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking which sources there are"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ list sources"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what's already there"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read an item"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"searching the source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ search source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read history…"}
+{"type":"usage","v":1,"verb":"design","credits":1.35,"total_credits":4.72}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking an item's past versions"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read history"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"thinking_done","label":"thought for 2.8s"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ propose design…"}
+{"type":"usage","v":1,"verb":"design","credits":1.65,"total_credits":6.36}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"putting the result together"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ propose design"}
+{"type":"commit","v":1,"verb":"design","acs":0,"scenarios":0,"tests":1,"gaps":0,"warnings":6,"awaiting_approval":[{"test":"t-21","criterion":"ac-54"},{"test":"t-21","criterion":"ac-55"},{"test":"t-21","criterion":"ac-56"},{"test":"t-21","criterion":"ac-57"},{"test":"t-21","criterion":"ac-58"},{"test":"t-21","criterion":"ac-59"}],"minted":[{"temp_ref":"t1","cid":"sha256:d6e485f92ed343c1f301195e82886ea83db0c0a59367f2d15f9dde2aee95ec32","logical_id":"t-21"}]}
+{"type":"receipt","v":1,"verb":"design","commit_n":1,"phase":"tests","committed":[{"temp_ref":"t1","cid":"sha256:d6e485f92ed343c1f301195e82886ea83db0c0a59367f2d15f9dde2aee95ec32","logical_id":"t-21"}],"reused":0,"rejected":[],"warnings":["T-21 checks AC-54, a criterion not approved yet","T-21 checks AC-55, a criterion not approved yet","T-21 checks AC-56, a criterion not approved yet","T-21 checks AC-57, a criterion not approved yet","T-21 checks AC-58, a criterion not approved yet","T-21 checks AC-59, a criterion not approved yet"],"parity":{"live_scenarios":1,"live_tests":1,"missing":[],"blocked":[],"unresolved_blockers":[]}}
+{"type":"session_complete","v":1,"verb":"design","sid":"design-20261216T061501-b8f8960f"}
+{"type":"child_end","v":1,"verb":"evolve","ok":true,"dur_s":17,"exit_code":0}
+{"type":"evolve_diff","v":1,"verb":"evolve","use_case":"uc-5","generation":{"before":23,"after":28},"superseded":[{"scenario":"sc-14","test":"t-14"}],"minted":[{"scenario":"sc-14","test":"t-21"}],"retained":[],"moves":[{"ac":"ac-54","before":["t-14"],"after":["t-21"]},{"ac":"ac-55","before":["t-14"],"after":["t-21"]},{"ac":"ac-56","before":["t-14"],"after":["t-21"]},{"ac":"ac-57","before":["t-14"],"after":["t-21"]},{"ac":"ac-58","before":["t-14"],"after":["t-21"]},{"ac":"ac-59","before":["t-14"],"after":["t-21"]}]}
+{"type":"done","v":1,"verb":"evolve","status":"complete","exit_code":0}

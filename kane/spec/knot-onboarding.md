@@ -1,6 +1,6 @@
 # Knot web: account creation and onboarding requirements
 
-Version: 5
+Version: 6
 Product: Knot, web app built with Next.js and Supabase.
 
 ## Environments
@@ -38,7 +38,7 @@ Out of scope for this document: Google sign-in, email verification links, photo 
 
 - R2.1 The onboarding page is at `/onboarding`. It shows the heading "Knot", the line "Set up your profile to start matching with ride partners", and a "Complete Setup" button.
 - R2.2 Fields: First name (required, marked with *), Last name, School / company, Phone (optional), Bio (optional).
-- R2.3 The bio is limited to 240 characters. A counter under the field shows the number used, as "N/240", and typing past 240 has no effect.
+- R2.3 The bio is limited to 160 characters. A counter under the field shows the number used, as "N/160", and typing past 160 has no effect.
 - R2.4 Ride preferences, each with a default:
   - Conversation: Chatty, Chill (default), Quiet
   - Music: Yes please, No thanks, Any music (default)

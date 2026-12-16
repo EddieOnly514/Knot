@@ -219,3 +219,16 @@ Knot: the date picker allows today (`d < startOfToday`), and post-ride errors ar
   - 018 (replay): no literal step at all, then "unique_pickup value is absent from stored memory, so no card can be identified". Heal re-authored the UI steps but not the store.
   - **This is the real cause of every "no saved baseline count" failure since cycle 014** (014, 015, 018). I had logged them as design faults. Any test that remembers a value (a generated name, a count, a created id) passes once and then fails on every replay.
 - On the positive side, with the identity rule in place, Kane **refused to substitute** another card when its variable was missing ("cannot be identified without substituting"), so it failed honestly instead of false-passing.
+
+## Cycle 019: S2 bio limit 240 → 160 (spec v6) + L1 Ride Preferences card moved above the profile card
+- **Reconcile v6 (surgical again):** only the bio-cap test was replaced (t-12 → t-63, "…at the 160-character cap"). Every other uc-4 test kept its id and recording.
+- **Run: 21/22.** 408 s, 237 credits. The new 160-cap test passed on first authoring (73 s).
+- **L1 needed no heal at all.** With the whole preferences card moved above the name, school and bio fields, every onboarding test replayed in 23–52 s. Replay finds elements by locator, not by position. Reordering a page is free.
+- The PM and future-ride tests passed this time. The PM test passed on pure replay with its stored `unique_pickup`, unlike 018. **[note] Whether a stored variable survives replay is inconsistent between tests.**
+- **The one failure, expired-departure, has now failed 4 runs in a row for 4 different reasons:** no baseline (015), a count race (016), baseline missing on replay (018), and now "submitted an empty ride request instead of filling in the expired-window details" (019). Each verdict is a plausible `automation_bug`. **[file] Kane has no notion of a chronically flaky test.** Each run is judged alone, so a test that has never passed twice in a row looks the same as a one-off.
+
+### Sumo: whole-day spend
+Kane CLI by hour (UTC): 05h 135 · 06h 2,434 · 07h 2,499 · 08h 2,309 · 09h 2,265, so **9,643 credits and 8,756 model calls** from 05:40 to 10:05. The account balance fell from about 50.5k to 40,765 (about 9.7k), which matches Sumo. Continuous looping costs **about 2.3–2.5k credits per hour**.
+
+## Cycle 020: B1 (onboarding lands on /profile instead of /home) + B3 (whitespace-only first name accepted)
+Prediction, written before the run: B1 caught by several tests (they assert /home after setup). B3 missed, because no test types spaces into First name. The spec only says "without a first name", and `cover gaps` has no whitespace criterion.

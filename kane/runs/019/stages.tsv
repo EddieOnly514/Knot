@@ -1,0 +1,3 @@
+stage	exit	seconds	credits	command
+01-01-reconcile-v6	0	139	61.21	kane-cli maintain reconcile --from spec/knot-onboarding.md --source-id knot-onboarding --mode override --json
+02-run-s2-bio160-l1-prefs-first	1	408	237.02	kane-cli testrun run --from-context t-7,t-9,t-20,t-21,t-34,t-35,t-39,t-40,t-42,t-43,t-44,t-47,t-48,t-52,t-53,t-54,t-55,t-59,t-60,t-61,t-62,t-63 --parallel 4 --headless --on-failure continue --agent --name c019-s2-bio160-l1-prefs-first

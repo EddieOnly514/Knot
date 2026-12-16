@@ -1,0 +1,32 @@
+rebuilt and restarted http://localhost:3000
+live tests: t-7,t-9,t-20,t-21,t-34,t-42,t-43,t-44,t-47,t-48,t-55,t-59,t-60,t-62,t-63,t-64,t-65,t-66,t-67,t-68,t-69,t-70,t-77,t-78,t-79
+[03-run-spec-v4] exit=1 1363s credits=1218.85 -> kane/runs/036/03-run-spec-v4.ndjson
+{"type":"testrun_done","execution_id":"442bc5b7-4bfb-4072-ae3c-051ba3ee6d59","overall_status":"failed","coverage":{"status":"written","pct":87},"v":1,"ts":"2026-12-16T14:58:28.825Z"}
+24/25 passed  (run: failed)
+FAIL accept-ava-s-into-messages-and-show-casey-s-ride-route-2 (267s, replay 0/author 8)
+    why: The Ava group is present and correctly shows that Ava joined, but the route stored for Casey does not match the route shown for that active group.
+    verdict: automation_bug (0.84): The Ava group is present and correctly shows that Ava joined, but the route stored for Casey does not match the route shown for that active group.
+PASS bio-overflow-is-ignored-at-the-160-character-cap (19s, replay 2/author 0)
+PASS change-corrects-the-selected-signup-email-2 (24s, replay 5/author 0)
+PASS complete-profile-choices-persist-after-setup-2 (126s, replay 4/author 0)
+PASS correct-credentials-take-a-returning-rider-home-2 (50s, replay 2/author 0)
+PASS decline-liam-b-without-creating-his-messages-group-2 (218s, replay 0/author 7)
+PASS exact-pickup-6-30-pm-ride-departure-on-dashboard (64s, replay 4/author 0)
+PASS expired-departure-does-not-post-a-ride (41s, replay 7/author 0)
+PASS first-name-only-setup-uses-defaults-and-reaches-home (214s, replay 4/author 0 healed)
+PASS five-character-password-fails-after-continue (28s, replay 5/author 0)
+PASS fresh-rider-completes-two-step-signup (24s, replay 5/author 0)
+PASS future-ride-reaches-matches-and-requested-rides-2 (215s, replay 4/author 0 healed)
+PASS incomplete-rider-access-to-guarded-app-pages-reaches (29s, replay 10/author 0)
+PASS inspect-read-only-incoming-request-details-and-pre-2 (227s, replay 0/author 7)
+PASS invalid-email-is-refused-at-continue (24s, replay 3/author 0)
+PASS missing-first-name-rejects-profile-setup-with-persistent-2 (35s, replay 5/author 0)
+PASS new-rider-sees-first-dashboard-guidance-after-onboarding-2 (24s, replay 6/author 0)
+PASS past-date-choices-in-the-posting-calendar (180s, replay 2/author 0 healed)
+PASS registered-email-fails-after-valid-email-continue-2 (34s, replay 4/author 0)
+PASS required-omissions-do-not-post-a-ride (834s, replay 19/author 0 healed)
+PASS returning-completed-rider-avoids-onboarding-at-later-sign-in (49s, replay 2/author 0)
+PASS seats-needed-choices-through-four (50s, replay 3/author 0)
+PASS signed-out-access-to-guarded-app-pages-reaches-login (24s, replay 7/author 0)
+PASS special-notes-cap-and-counter (26s, replay 3/author 0)
+PASS wrong-password-keeps-a-returning-rider-signed-out (40s, replay 5/author 0)

@@ -1,6 +1,6 @@
 # Knot web: responding to incoming ride requests
 
-Version: 3
+Version: 4
 Product: Knot, web app built with Next.js and Supabase. When other riders want to share a ride with you, their requests appear on the Matches page, where you accept or decline them.
 
 ## Environments
@@ -21,7 +21,7 @@ Out of scope: sending requests, suggested matches and their sort tabs, withdrawi
 ## R7. Respond to incoming requests
 
 - R7.1 "Matches" in the sidebar opens `/matches`, which has an "Incoming Requests" section with a count such as "5 pending".
-- R7.2 Each incoming request shows the requester as first name plus last initial (for example "Ava S."), their school, their pickup → destination, their departure time, "Party of N", and two buttons: "Decline" and "Accept".
+- R7.2 Each incoming request shows the requester as first name plus last initial (for example "Ava S."), their school, their pickup → destination, their departure time, "Party of N", and two buttons: "Decline" and "Approve". Approving a request is what this spec calls accepting it.
 - R7.6 Privacy: until a request is accepted, a requester's last name is never shown in full anywhere on `/matches`. The name text is exactly the first name, a space, one capital letter and a period (for example exactly "Ava S."). "Ava Singh" or any longer last name is a privacy failure, even though it contains "Ava S".
 - R7.3 Declining a request removes it from Incoming Requests and lowers the pending count by one. No chat is started: `/messages` has no group with the declined requester (an empty Messages page, or one with only other groups, satisfies this).
 - R7.4 Accepting a request takes the rider to `/messages`, where a group with that requester appears, showing "<First name> <last initial>. joined the group." and the route of **casey's own ride** that the request was made for (casey's pickup → casey's destination, not the requester's).

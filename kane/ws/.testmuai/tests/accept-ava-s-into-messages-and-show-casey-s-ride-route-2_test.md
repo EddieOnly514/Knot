@@ -1,7 +1,7 @@
 ---
 assurance:
-  id: t-74
-  base: sha256:07e0913dae0019dbb4c376e5989224d445fc53e6742b9aeaab6bfa9eccdd6ea5
+  id: t-78
+  base: sha256:b1270995ab94e824000f5f27f7cd58e2a7f2960111b5ca1651ac86090a066124
 ---
 # Accept Ava S. into Messages and show Casey's ride route
 
@@ -15,11 +15,11 @@ Open the local Knot web app at {{start_url}} and sign in as returning rider case
 
 On Casey's Knot /home dashboard under Requested ride(s), identify Casey's own ride for which Ava S. requested a share and store its pickup → destination as casey_ride_route.
 
-## Step 3 @verifies ac-132
+## Step 3 @verifies ac-156
 
 From the Knot sidebar open Matches, then assert the browser location contains /matches.
 
-## Step 4 @verifies ac-133
+## Step 4 @verifies ac-157
 
 On /matches locate Ava S.'s incoming request, then assert the Incoming Requests section is shown.
 
@@ -29,7 +29,7 @@ On Ava S.'s request in Incoming Requests, store Ava's pickup → destination as 
 
 ## Step 6 @verifies ac-146
 
-In Incoming Requests, accept Ava S.'s request, then assert the browser location contains /messages.
+In Incoming Requests, approve Ava S.'s request with its Approve button, then assert the browser location contains /messages.
 
 ## Step 7 @verifies ac-147, ac-148, ac-152, ac-153
 

@@ -1,7 +1,7 @@
 ---
 assurance:
-  id: t-76
-  base: sha256:7c82371dab0c3052ee5d029c6e71e6e1c93967a45f655a60666be6abe0bf9264
+  id: t-77
+  base: sha256:435b52d7749d114fa83f07e5a1aabef7a951e137470c58e97851d74c3de869ef
 ---
 # Inspect read-only incoming request details and pre-acceptance privacy
 
@@ -11,21 +11,21 @@ assurance:
 
 Open the local Knot web app at {{start_url}} and sign in as returning rider casey@knot-test.dev using {{knot_test_password}}.
 
-## Step 2 @verifies ac-132
+## Step 2 @verifies ac-156
 
 From the Knot sidebar open Matches, then assert the browser location contains /matches.
 
-## Step 3 @verifies ac-133
+## Step 3 @verifies ac-157
 
 On /matches inspect Incoming Requests, then assert the Incoming Requests section is shown.
 
-## Step 4 @verifies ac-134
+## Step 4 @verifies ac-158
 
 In Incoming Requests, count the currently pending request rows independently and compare with the displayed pending count, then assert the pending count equals the number of pending request rows.
 
-## Step 5 @verifies ac-135, ac-136, ac-137, ac-138, ac-139, ac-140, ac-141
+## Step 5 @verifies ac-159, ac-160, ac-161, ac-162, ac-163, ac-164, ac-166
 
-In Incoming Requests, inspect every pending request row without responding, including Sam L., Jamie P. and Morgan L., then assert each row shows the requester's first name and last initial, the school, pickup → destination, departure time, Party of N, a Decline button, and an Accept button.
+In Incoming Requests, inspect every pending request row without responding, including Sam L., Jamie P. and Morgan L., then assert each row shows the requester's first name and last initial, the school, pickup → destination, departure time, Party of N, a Decline button, and an Approve button.
 
 ## Step 6 @verifies ac-155
 

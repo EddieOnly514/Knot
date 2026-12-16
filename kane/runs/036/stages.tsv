@@ -1,0 +1,4 @@
+stage	exit	seconds	credits	command
+01-reconcile-matches-v4	0	79	28.55	kane-cli maintain reconcile --from spec/knot-matches.md --source-id knot-matches --mode override --json
+02-author-t67	0	296	158.86	kane-cli testrun run --from-context t-67 --author --headless --agent --name c036-author-t67
+03-run-spec-v4	1	1363	1218.85	kane-cli testrun run --from-context t-7,t-9,t-20,t-21,t-34,t-42,t-43,t-44,t-47,t-48,t-55,t-59,t-60,t-62,t-63,t-64,t-65,t-66,t-67,t-68,t-69,t-70,t-77,t-78,t-79 --parallel 4 --headless --on-failure continue --agent --name c036-spec-v4

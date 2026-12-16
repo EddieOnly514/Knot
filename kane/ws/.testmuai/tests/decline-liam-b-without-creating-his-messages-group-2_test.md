@@ -1,7 +1,7 @@
 ---
 assurance:
-  id: t-75
-  base: sha256:174ccc8ccb27cd2674076dc652a7fa83832c9002a2a9677ffd7f4a24f01056c5
+  id: t-79
+  base: sha256:6f5320c941e7d1bdf54c15bf55ce87b403673ba72dda781aefee92d43cad2afc
 ---
 # Decline Liam B. without creating his Messages group
 
@@ -11,11 +11,11 @@ assurance:
 
 Open the local Knot web app at {{start_url}} and sign in as returning rider casey@knot-test.dev using {{knot_test_password}}.
 
-## Step 2 @verifies ac-132
+## Step 2 @verifies ac-156
 
 From the Knot sidebar open Matches, then assert the browser location contains /matches.
 
-## Step 3 @verifies ac-133
+## Step 3 @verifies ac-157
 
 On /matches locate Liam B. within Incoming Requests, then assert the Incoming Requests section is shown.
 

@@ -1,0 +1,8 @@
+Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
+
+
+coverage: 1% across this folder's 7 use-cases, from this run's tests
+  this run reached 1 use-case: 3 criteria passed
+
+Evidence — view locally:
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/644d988a-e30b-4952-8966-8e3006a27e4c.evidence   # execution

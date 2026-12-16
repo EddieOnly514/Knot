@@ -656,6 +656,11 @@ function MatchesContent() {
     [requests],
   );
 
+  const hasHadIncoming = useMemo(
+    () => requests.some((r) => r.direction === "incoming"),
+    [requests],
+  );
+
   // Outgoing requests that are still pending
   const allOutgoingRequests = useMemo(
     () =>
@@ -883,8 +888,8 @@ function MatchesContent() {
         </div>
       </div>
 
-      {/* Incoming Requests */}
-      {allIncomingRequests.length > 0 && (
+      {/* Incoming Requests: stays visible (with an empty state) once the rider has had any */}
+      {hasHadIncoming && (
         <section className="rounded-lg border border-blue-100 bg-blue-50/60 p-3">
           <div className="mb-2 flex items-center gap-2">
             <h2 className="text-sm font-semibold text-zinc-900">
@@ -934,6 +939,11 @@ function MatchesContent() {
               </DialogContent>
             </Dialog>
           </div>
+          {allIncomingRequests.length === 0 && (
+            <p className="rounded-md bg-white/70 px-3 py-4 text-center text-sm text-zinc-500">
+              No pending requests
+            </p>
+          )}
           <div className="space-y-1.5">
             {allIncomingRequests.map((inv) => (
               <RequestCard

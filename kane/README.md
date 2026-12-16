@@ -4,7 +4,7 @@ A continuous dogfooding loop for Kane CLI (TestMu AI / LambdaTest) on one evolvi
 
 The full journal, with every finding marked **[file]**, is in [`LOOP_LOG.md`](LOOP_LOG.md).
 
-## Scorecard (cycles 000–045, 2026-12-16)
+## Scorecard (cycles 000–049, 2026-12-16)
 
 ### Did Kane react correctly to each kind of change?
 
@@ -21,6 +21,7 @@ The full journal, with every finding marked **[file]**, is in [`LOOP_LOG.md`](LO
 | Privacy leak (backend-only) | requester's full last name shown on /matches ("Ava Singh" vs "Ava S."), shipped as a new SQL migration | catch | **Spec v2 (positive wording, "first name plus last initial"): FALSE PASS.** The analyzer read "Sam Lopez" as containing "Sam L." (cycle 032), and heal logged "Accepting **Ava Singh**'s request" without comment. **Spec v3 (exact format + explicit counter-example): caught, `application_issue` 0.99** on the reconciled test (cycle 033). |
 | Silent regression, matches flow | decline never saved (B8); stale pending badge (B9); "Party of N" hidden for solo riders (B10) | catch | **Detection good, verdicts bad.** B10 caught cleanly (0.99), and B9 caught by the read-only test (0.99). **B8 was detected every time and misfiled as automation_bug 5/5** (0.84–0.98): parallel or solo, heal on or off, with a context rule, and across two test designs, each time with a different invented cause ("clicked Ava instead", "assertion is inverted"…), contradicted by Kane's own screenshots. B9 on the decline test: misfiled after a consumed-state heal, or no verdict at all. |
 | New feature, no spec | destructive "Decline all" button on Incoming Requests (045) | flag untested UI | **Invisible.** 25/25 green, no agent mentioned it, and `cover gaps` reported uc-7 "100% proven". The gap report did list a stale criterion ("offers an *Accept* button") that contradicts the current spec. |
+| New feature, then specified | "Decline all" spec v5/v6 on a shared-account suite (047–049) | design + catch | **Design: strong.** It noticed the bulk action conflicts with the shared-account rule and invented isolated riders as variables (left empty: the developer seeds them). **Blockers found:** native `window.confirm` is a blind spot (auto-dismissed, unreadable; three different verdicts, one a false product bug). An agent **pre-executed a later destructive step** in a read-only step, then replay repeated it; context rule and `--author` didn't help, evolve did. A stale trusted criterion crashed reconcile's design agent. Final: 28/28 after an in-app dialog + empty state + spec v6. |
 
 ### Real Knot bugs Kane found by itself
 1. The Sign up button was disabled for malformed emails, so the spec'd "Please enter a valid email address." could never appear.
@@ -38,9 +39,10 @@ The full journal, with every finding marked **[file]**, is in [`LOOP_LOG.md`](LO
 5. **Coverage counts options, not behaviour.** "Offers AM and PM" is a criterion; "a PM ride is saved as PM" isn't. AC-121 was "proven" by a single AM case.
 6. **Containment semantics in checks.** "Shows first name and last initial" passes on "Sam Lopez", because the full value contains the redacted one. It hits every redaction, truncation and absence check unless the spec spells out the exact format and a counter-example (cycles 011, 032).
 7. **Test-design gaps that recur:** empty variable stubs that runs proceed with (2), substring "absence" checks, an email domain mistaken for the site URL, and no isolation between parallel tests sharing an account.
-8. **Re-authoring is non-deterministic and reconcile is eager.** A one-word spec change (036) made reconcile replace 3 tests (new ids, recordings discarded, about 1,400 credits), and the re-authored accept test lost the interpretation (casey's route, not Ava's) its predecessor had learned. Evolve `--because` fixed it with 1 test replaced, 15 credits.
-9. **Heal on consumed state:** when a later check fails, heal restarts the whole test, but the earlier action (decline Liam) already changed server state, so it reports "request not present" (cycle 033).
-10. **Lifecycle bookkeeping:** reconcile leaves replaced tests on disk with `stale_created: 0`. `evolve_diff` lists kept tests as both superseded and minted.
+8. **Agents overstep step boundaries** (048): a "store the names" step also pressed Decline all and confirmed it. The overstep is then recorded and replayed every run.
+9. **Re-authoring is non-deterministic and reconcile is eager.** A one-word spec change (036) made reconcile replace 3 tests (new ids, recordings discarded, about 1,400 credits), and the re-authored accept test lost the interpretation (casey's route, not Ava's) its predecessor had learned. Evolve `--because` fixed it with 1 test replaced, 15 credits.
+10. **Heal on consumed state:** when a later check fails, heal restarts the whole test, but the earlier action (decline Liam) already changed server state, so it reports "request not present" (cycle 033).
+11. **Lifecycle bookkeeping:** a criterion trusted once can't be retired after a spec change (no CLI path), and it stalls the design agent (047). reconcile leaves replaced tests on disk with `stale_created: 0`. `evolve_diff` lists kept tests as both superseded and minted.
 
 ### What a user can do today: context rules tested against live bugs
 | Failure mode | Rule added to `.testmuai/context.md` | Result |
@@ -76,7 +78,7 @@ Kane drives local headless Chrome against localhost; test runs upload to Test Ma
 
 | Path | What |
 |------|------|
-| `spec/` | Requirement documents Kane ingests: `knot-onboarding.md` (v7), `knot-post-ride.md` (v1), `knot-matches.md` (v4) |
+| `spec/` | Requirement documents Kane ingests: `knot-onboarding.md` (v7), `knot-post-ride.md` (v1), `knot-matches.md` (v6) |
 | `ws/` | Kane's local context store (`--local`): use cases, criteria, tests, variables, `context.md` |
 | `changes/backlog.md` | Change catalogue by kind (visual / layout / spec / silent regression), with expected Kane outcome |
 | `changes/apply_*.py` | Scripted larger app changes (e.g. L5 two-step signup) |

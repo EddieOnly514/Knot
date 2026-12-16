@@ -483,3 +483,16 @@ The feature is implemented properly this time (snapshot of the pending list, con
   - The good news: the auto-dismiss meant the bulk action never fired on the shared account, so the other Matches tests stayed green.
   - required-omissions: a new heal variant. The replay types a recorded "abcdef" password; heal says "no password variable or credential is available in this run". `knot_test_password` exists, but this test's steps never reference it. Same frozen-value family.
 - Kept: the feature, spec v5, the seeder's isolated riders (David, Maya) and the variables.
+
+## Cycle 048: developer response, `window.confirm` → in-app confirmation dialog
+Replaced the native confirm with the app's own Dialog: title "Decline all N requests?", a description, and Cancel / red "Decline all" buttons (spinner while working). Spec unchanged: R7.7's wording still holds.
+- **Prediction:** all three Decline-all tests now pass via heal (their 047 recordings were made against the native dialog). The confirm test really declines David's 2 requests; the accepted group survives.
+- **Run: 27/28.** 1,030 s, 703 credits. Cancel (t-84) and two-pending (t-85) now **pass**, so the in-app dialog is drivable. The confirm test (t-83) failed, and the DB shows it **did decline** David's 2 requests (Sophia and Alex still accepted).
+  - **New failure class: the agent performs a later step early.** Step 3 was only "store the names of all pending requesters before bulk decline". The authoring agent read the names, then went on to "Clicking **Decline all** to bulk decline pending requests" and "Clicking Decline all in the confirmation dialog". Step 5 (open Decline all, check the confirm text) found nothing pending, and the verdict said "the test account was not in the required pending-request state… create or reset a pending incoming request" (`automation_bug` 0.91). That's the third misattribution of consumed state to "test data".
+  - **Fix attempts, in order:**
+    1. Context rule "do only what the current step says… never press a button in a read/store step": no effect (36 credits). The overstep had been **recorded into step 3**, so replay repeats it, and rules don't reach replay.
+    2. `testrun run --from-context t-83 --author`: **no effect** (102 credits). It still replayed 4 actions including both Decline-all clicks. In 036 `--author` fixed poisoned actions, so its behaviour isn't consistent.
+    3. `maintain evolve uc-8 --because …` (27 s, 9 credits): minted t-86 whose step 3 reads "this is a read-only collection step: do not press Decline all, Decline, Approve, or any confirmation control". **Fixed.** A fresh run (246 s, 124 credits) performed the bulk decline exactly once at the right step.
+  - t-86 then failed on a **spec ambiguity I wrote:** R7.7 says "the Incoming Requests section then shows none", but the app **hides the section** at zero pending. Verdict `automation_bug` (0.88), "the check expected an Incoming Requests section that was no longer shown". A fair call.
+- **Evolve is now 5/5** as the reliable repair (027, 037, 041, 048 + 036's reconcile path). Context rules work for heal decisions but can't undo anything already recorded.
+- Kept the scope rule (harmless, and it may prevent fresh oversteps). Balance 22,270 at 18:26 UTC.

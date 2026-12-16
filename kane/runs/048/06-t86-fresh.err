@@ -1,0 +1,10 @@
+Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
+
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+
+coverage: 4% across this folder's 8 use-cases, from this run's tests
+  this run reached 1 use-case: 2 criteria passed, 3 failed
+
+Evidence — view locally:
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/958a9885-7ece-4beb-9fc8-73d9e850e878.evidence   # execution
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/958a9885-7ece-4beb-9fc8-73d9e850e878.evidence   # .testmuai/tests/confirm-bulk-decline-preserves-accepted-groups-and-starts-no-2_test.md (authored)

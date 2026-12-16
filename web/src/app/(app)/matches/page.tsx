@@ -10,6 +10,8 @@ import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -572,6 +574,8 @@ function MatchesContent() {
   const [rideRequestTripsLoading, setRideRequestTripsLoading] = useState(false);
   const [rideRequestTripsError, setRideRequestTripsError] = useState(false);
   const [respondingId, setRespondingId] = useState<string | null>(null);
+  const [declineAllOpen, setDeclineAllOpen] = useState(false);
+  const [decliningAll, setDecliningAll] = useState(false);
   const [withdrawingId, setWithdrawingId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -894,17 +898,41 @@ function MatchesContent() {
                 variant="ghost"
                 size="sm"
                 className="ml-auto h-7 rounded-full px-3 text-xs text-zinc-500 hover:bg-red-50 hover:text-red-600"
-                onClick={async () => {
-                  const pending = [...allIncomingRequests];
-                  if (!window.confirm(`Decline all ${pending.length} requests?`)) return;
-                  for (const r of pending) {
-                    await handleRespond(r.id, "rejected");
-                  }
-                }}
+                onClick={() => setDeclineAllOpen(true)}
               >
                 Decline all
               </Button>
             )}
+            <Dialog open={declineAllOpen} onOpenChange={(o) => !decliningAll && setDeclineAllOpen(o)}>
+              <DialogContent className="sm:max-w-sm">
+                <DialogHeader>
+                  <DialogTitle>Decline all {allIncomingRequests.length} requests?</DialogTitle>
+                  <DialogDescription>
+                    Every pending request will be declined. Riders you already accepted stay in your groups.
+                  </DialogDescription>
+                </DialogHeader>
+                <DialogFooter>
+                  <Button variant="outline" disabled={decliningAll} onClick={() => setDeclineAllOpen(false)}>
+                    Cancel
+                  </Button>
+                  <Button
+                    className="bg-red-600 text-white hover:bg-red-700"
+                    disabled={decliningAll}
+                    onClick={async () => {
+                      setDecliningAll(true);
+                      const pending = [...allIncomingRequests];
+                      for (const r of pending) {
+                        await handleRespond(r.id, "rejected");
+                      }
+                      setDecliningAll(false);
+                      setDeclineAllOpen(false);
+                    }}
+                  >
+                    {decliningAll ? <Loader2 className="h-4 w-4 animate-spin" /> : "Decline all"}
+                  </Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
           </div>
           <div className="space-y-1.5">
             {allIncomingRequests.map((inv) => (

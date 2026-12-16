@@ -1,7 +1,7 @@
 ---
 assurance:
-  id: t-83
-  base: sha256:24d6c53c8363f8f28495833ffe62fb24a15ae1ca7d714e1651a7b1bc15a5d94c
+  id: t-86
+  base: sha256:f7b579f815f309615b7beaa354b8dc8e0b020885880b9fe1dd8965542a679b37
 ---
 # Confirm bulk decline preserves accepted groups and starts no chats
 
@@ -17,19 +17,19 @@ On the Matches page, inspect the Incoming Requests header for this isolated ride
 
 ## Step 3
 
-On /matches, store the names of all pending requesters as pending_requesters before bulk decline.
+On /matches, read and store the names of all pending requesters as pending_requesters before bulk decline; this is a read-only collection step: do not press Decline all, Decline, Approve, or any confirmation control.
 
 ## Step 4
 
-On /messages, store the existing accepted group names as previously_accepted_groups before bulk decline.
+On /messages, read and store the existing accepted group names as previously_accepted_groups before bulk decline; do not press any action or confirmation control.
 
 ## Step 5 @verifies ac-169
 
-Return to /matches and open Decline all from the Incoming Requests header, then assert the confirmation reads 'Decline all N requests?' with N equal to the pending count shown just before opening it.
+Return to /matches and press the Incoming Requests header’s Decline all exactly once to open its confirmation, then assert the confirmation reads 'Decline all N requests?' with N equal to the pending count shown just before opening it.
 
 ## Step 6 @verifies ac-170
 
-Confirm the bulk decline in the Incoming Requests confirmation on /matches, then assert Incoming Requests shows zero pending requests.
+In the already-open Decline all confirmation on /matches, confirm the bulk decline without pressing the header’s Decline all again, then assert Incoming Requests shows zero pending requests.
 
 ## Step 7 @verifies ac-171, ac-172
 

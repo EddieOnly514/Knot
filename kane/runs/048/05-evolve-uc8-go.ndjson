@@ -1,0 +1,48 @@
+{"type":"evolve_target","v":1,"verb":"evolve","ref":"uc-8","use_case":"uc-8","pairs":3,"because":"In the confirm-bulk-decline test, the step that only stores the pending requester names also pressed Decline all and confirmed it, so the later step that opens Decline all and checks the confirmation found no pending requests. Reading or storing steps must not press any button; only the explicit confirm step may press Decline all, and only once."}
+{"type":"child_start","v":1,"verb":"evolve","child":"design","subject":"uc-8"}
+{"type":"run_start","v":1,"verb":"design","mode":"agent","trace":"/root/.testmuai/kaneai/assurance/ctx-06290e4951b5/logs/design-as-20261216T1821-uosf6mid.log","use_case":"uc-8","session":"as-20261216T1821-uosf6mid"}
+{"type":"message_sent","v":1,"verb":"design","sid":"design-20261216T182121-add7c85a","chars":605}
+{"type":"agent_activity","v":1,"verb":"design","kind":"thinking_done","label":"thought for 1.1s"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read source…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read an item…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ list sources…"}
+{"type":"usage","v":1,"verb":"design","credits":3.58,"total_credits":3.58}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what the source says"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what's already there"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read an item"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking which sources there are"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ list sources"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"thinking_done","label":"thought for 1.7s"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read history…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read an item…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ search source…"}
+{"type":"usage","v":1,"verb":"design","credits":1.1,"total_credits":4.68}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking an item's past versions"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read history"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what's already there"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read an item"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"searching the source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ search source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read an item…"}
+{"type":"usage","v":1,"verb":"design","credits":0.85,"total_credits":5.52}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what's already there"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read an item"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"thinking_done","label":"thought for 3.5s"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read an item…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read an item…"}
+{"type":"usage","v":1,"verb":"design","credits":1.38,"total_credits":6.9}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what's already there"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read an item"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what's already there"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read an item"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ propose design…"}
+{"type":"usage","v":1,"verb":"design","credits":2.48,"total_credits":9.39}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"putting the result together"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ propose design"}
+{"type":"commit","v":1,"verb":"design","acs":0,"scenarios":0,"tests":3,"gaps":0,"warnings":0,"minted":[{"temp_ref":"t1","cid":"sha256:439659704f080810828b01707444444c6336d5c4e372fc40e028e8d2a0bd5224","logical_id":"t-86"},{"temp_ref":"t2","cid":"sha256:7f783b106b11903ed410388e66c2cfec7854f8acc64abb7285156c16ad08c757"},{"temp_ref":"t3","cid":"sha256:d2ee94b7b7555c70cf27a11982db289b207df887e0748a1d3f82cd3e7cf0ff85"}]}
+{"type":"receipt","v":1,"verb":"design","commit_n":1,"phase":"rework","committed":[{"temp_ref":"t1","cid":"sha256:439659704f080810828b01707444444c6336d5c4e372fc40e028e8d2a0bd5224","logical_id":"t-86"},{"temp_ref":"t2","cid":"sha256:7f783b106b11903ed410388e66c2cfec7854f8acc64abb7285156c16ad08c757"},{"temp_ref":"t3","cid":"sha256:d2ee94b7b7555c70cf27a11982db289b207df887e0748a1d3f82cd3e7cf0ff85"}],"reused":0,"rejected":[],"warnings":[],"parity":{"live_scenarios":3,"live_tests":3,"missing":[],"blocked":[],"unresolved_blockers":[]}}
+{"type":"session_complete","v":1,"verb":"design","sid":"design-20261216T182121-add7c85a"}
+{"type":"child_end","v":1,"verb":"evolve","ok":true,"dur_s":27,"exit_code":0}
+{"type":"evolve_diff","v":1,"verb":"evolve","use_case":"uc-8","generation":{"before":284,"after":294},"superseded":[{"scenario":"sc-50","test":"t-83"}],"minted":[{"scenario":"sc-50","test":"t-86"}],"retained":[{"scenario":"sc-51","test":"t-84"},{"scenario":"sc-52","test":"t-85"}],"moves":[{"ac":"ac-168","before":["t-84","t-85","t-83"],"after":["t-86","t-84","t-85"]},{"ac":"ac-169","before":["t-84","t-85","t-83"],"after":["t-86","t-84","t-85"]},{"ac":"ac-170","before":["t-83"],"after":["t-86"]},{"ac":"ac-171","before":["t-83"],"after":["t-86"]},{"ac":"ac-172","before":["t-83"],"after":["t-86"]}]}
+{"type":"done","v":1,"verb":"evolve","status":"complete","exit_code":0}

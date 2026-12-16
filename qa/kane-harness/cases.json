@@ -102,5 +102,29 @@
   "url": "https://www.knotride.com",
   "window": "768x1024",
   "objective": "On this tablet-sized window verify the hero form (From, To, date, passengers, 'Post a ride') is fully visible without horizontal scrolling and the top navigation shows Login and Sign up."
+ },
+ {
+  "id": "today_date_selectable",
+  "feature": "Landing / quick post",
+  "url": "https://www.knotride.com",
+  "objective": "Open the date picker in the hero form and verify that today's date can be selected, so a user can post a ride for later today."
+ },
+ {
+  "id": "post_ride_past_date_url",
+  "feature": "Post ride (public)",
+  "url": "https://www.knotride.com/post-ride?from=UCLA&to=LAX&date=2020-01-01",
+  "objective": "This form opens prefilled with a date in January 2020. Without changing the date, pick any departure time and submit. Verify the site refuses the ride because the date is in the past and does not continue to sign up."
+ },
+ {
+  "id": "hero_to_post_ride_carryover",
+  "feature": "Landing / quick post",
+  "url": "https://www.knotride.com",
+  "objective": "In the hero form type 'UCLA' as From and 'LAX' as To, pick the last selectable date shown in the date picker, choose 3 passengers, then click 'Post a ride'. Verify the next page shows From UCLA, To LAX, the same date you picked and 3 seats."
+ },
+ {
+  "id": "post_ride_back_preserves",
+  "feature": "Post ride (public)",
+  "url": "https://www.knotride.com/post-ride",
+  "objective": "Fill From 'UCLA' and To 'LAX', pick any future date and any departure time, and submit. When the sign-up page appears, use the browser Back button. Verify the post-ride form still shows UCLA and LAX so the user does not have to retype them."
  }
 ]

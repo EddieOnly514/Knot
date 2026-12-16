@@ -40,7 +40,7 @@ async function axeCheck(url, rule) {
 
 (async () => {
   const ex = await run('kane-cli', ['explore', 'run', '--project', PROJECT, '--local-orchestration', '--browser', 'local', '--headless',
-    '--policy', 'read_only', '--max-leases', LEASES, '--prompt', PROMPT, '--agent'], 'explore.ndjson');
+    '--policy', opt('--policy', 'read_only'), '--max-leases', LEASES, '--prompt', PROMPT, '--agent'], 'explore.ndjson');
   const end = ex.events.find((e) => e.type === 'explore_end') || {};
   const done = ex.events.find((e) => e.type === 'done') || {};
   const started = ex.events.find((e) => e.type === 'explore_run_started') || {};

@@ -186,6 +186,61 @@ const checks = {
     })) vis[k] = await loc.isVisible().catch(() => false);
     return { pass: !hscroll && Object.values(vis).every(Boolean), observed: `hscroll=${hscroll} ${JSON.stringify(vis)}` };
   },
+  async today_date_selectable(p) {
+    await p.goto(BASE, { waitUntil: 'networkidle' });
+    await p.getByRole('button', { name: /select date/i }).first().click();
+    const cell = p.locator('[role=gridcell].rdp-today').first();
+    const disabled = await cell.evaluate((e) => e.classList.contains('rdp-disabled') || e.getAttribute('data-disabled') === 'true').catch(() => null);
+    return { pass: disabled === false, observed: `today=${await cell.getAttribute('data-day').catch(() => '?')} disabled=${disabled}` };
+  },
+  async post_ride_past_date_url(p) {
+    await p.goto(BASE + '/post-ride?from=UCLA&to=LAX&date=2020-01-01', { waitUntil: 'networkidle' });
+    const shown = await p.getByRole('button', { name: /2020/ }).first().innerText().catch(() => 'not shown');
+    await p.getByRole('combobox').filter({ hasText: /^Hr$/ }).first().click().catch(() => {});
+    await p.getByRole('option').nth(9).click().catch(() => {});
+    await p.locator('form button[type=submit]').first().click();
+    const toast = await toastsDuring(p, 4000);
+    const path = new URL(p.url()).pathname;
+    return { pass: path === '/post-ride' && toast.some((t) => /past|date/i.test(t)), observed: `date_shown="${shown}" url=${p.url()} toasts=${JSON.stringify(toast)}` };
+  },
+  async hero_to_post_ride_carryover(p) {
+    await p.goto(BASE, { waitUntil: 'networkidle' });
+    await p.locator('#landing-from').fill('UCLA'); await p.keyboard.press('Escape');
+    await p.locator('#landing-to').fill('LAX'); await p.keyboard.press('Escape');
+    await p.getByRole('button', { name: /select date/i }).first().click();
+    const day = p.locator('[role=gridcell]:not(.rdp-disabled)').last();
+    const picked = await day.getAttribute('data-day');
+    await day.locator('button').click(); await p.keyboard.press('Escape');
+    await p.getByRole('combobox').filter({ hasText: /passenger|^1$/ }).first().click();
+    await p.getByRole('option', { name: /^3 passengers$/ }).click();
+    await p.getByRole('button', { name: /post a ride/i }).first().click();
+    await p.waitForURL(/post-ride/, { timeout: 10000 }).catch(() => {});
+    await settle(p, 1500);
+    const from = await p.getByPlaceholder(/leaving from/i).inputValue().catch(() => '');
+    const to = await p.getByPlaceholder(/heading/i).inputValue().catch(() => '');
+    const body = await text(p);
+    const d = new Date(picked + 'T12:00:00');
+    const want = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }).replace(/,(?= \d{4})/, ',');
+    const dateOk = body.includes(want);
+    const seats = new URL(p.url()).searchParams.get('seats');
+    return { pass: from === 'UCLA' && to === 'LAX' && dateOk && seats === '3', observed: `url=${p.url()} from=${from} to=${to} picked=${picked} want="${want}" date_shown=${dateOk}` };
+  },
+  async post_ride_back_preserves(p) {
+    await p.goto(BASE + '/post-ride', { waitUntil: 'networkidle' });
+    for (const [ph, v] of [[/leaving from/i, 'UCLA'], [/heading/i, 'LAX']]) { await p.getByPlaceholder(ph).fill(v); await p.keyboard.press('Escape'); }
+    await p.getByRole('button', { name: /date/i }).first().click().catch(() => {});
+    await p.locator('[role=gridcell]:not(.rdp-disabled) button').last().click().catch(() => {});
+    await p.keyboard.press('Escape');
+    await p.getByRole('combobox').filter({ hasText: /^Hr$/ }).first().click().catch(() => {});
+    await p.getByRole('option').nth(9).click().catch(() => {});
+    await p.locator('form button[type=submit]').first().click();
+    await p.waitForURL(/signup/, { timeout: 10000 }).catch(() => {});
+    const mid = p.url();
+    await p.goBack(); await p.waitForLoadState('networkidle'); await settle(p, 1500);
+    const from = await p.getByPlaceholder(/leaving from/i).inputValue().catch(() => '');
+    const to = await p.getByPlaceholder(/heading/i).inputValue().catch(() => '');
+    return { pass: from === 'UCLA' && to === 'LAX', observed: `after_submit=${mid} back_url=${p.url()} from="${from}" to="${to}"` };
+  },
 };
 
 async function groundTruth(id) {

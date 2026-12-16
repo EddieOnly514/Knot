@@ -30,11 +30,12 @@ function run(cmd, args, file) {
 
 async function axeCheck(url, rule) {
   const src = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-  const b = await chromium.launch(); const p = await b.newPage();
+  let b;
   try {
+    b = await chromium.launch(); const p = await b.newPage();
     await p.goto(url, { waitUntil: 'networkidle' }); await p.addScriptTag({ content: src });
     return await p.evaluate(async (r) => { const v = (await axe.run(document, { runOnly: [r] })).violations[0]; return v ? v.nodes.length : 0; }, rule);
-  } catch (e) { return null; } finally { await b.close(); }
+  } catch (e) { return null; } finally { if (b) await b.close(); }
 }
 
 (async () => {
@@ -47,12 +48,12 @@ async function axeCheck(url, rule) {
 
   // read the viewer API (the dashboard's data) while `explore view` serves it
   const port = 7400 + Math.floor(Math.random() * 20);
-  const view = spawn('kane-cli', ['explore', 'view', '--exploration-id', started.exploration_id || done.exploration_id, '--port', String(port), '--agent']);
+  const view = spawn('kane-cli', ['explore', 'view', '--exploration-id', started.exploration_id || done.exploration_id, '--port', String(port), '--agent'], { detached: true, stdio: 'ignore' });
   await new Promise((r) => setTimeout(r, 12000));
   const get = async (p) => { const r = await fetch(`http://127.0.0.1:${port}/api/view/${p}`); return r.json(); };
   let summary = {}, flows = {}, findings = { rows: [] };
   try { [summary, flows, findings] = await Promise.all([get('summary'), get('flows'), get('findings')]); } catch (e) { console.error('viewer read failed', e.message); }
-  view.kill();
+  try { process.kill(-view.pid, 'SIGTERM'); } catch {}
   fs.writeFileSync(path.join(OUT, 'viewer.json'), JSON.stringify({ summary, flows, findings }, null, 2));
 
   const checks = [];
@@ -68,7 +69,7 @@ async function axeCheck(url, rule) {
     if (m) {
       const got = await axeCheck('https://' + m[1].replace(/\?.*$/, (q) => q.replace(/(\w+)(?=&|$)/g, '$1=')), m[3]);
       v.ground_truth = `axe ${m[3]}=${got}`; v.verdict = got === null ? 'UNVERIFIED' : got > 0 ? 'TRUE_POSITIVE' : 'FALSE_POSITIVE';
-    } else if (f.kind === 'safety' && ANALYTICS.test(f.description)) {
+    } else if (ANALYTICS.test(`${f.title} ${f.description}`)) {
       v.verdict = 'NOISE (analytics beacon blocked by read_only policy)';
     } else if (f.kind === 'coverage') {
       v.verdict = 'COVERAGE_GAP (needs credentials)';
@@ -80,4 +81,5 @@ async function axeCheck(url, rule) {
   fs.writeFileSync(path.join(OUT, 'explore-report.json'), JSON.stringify(report, null, 2));
   fs.appendFileSync(path.join(__dirname, 'results', 'explore-results.jsonl'), JSON.stringify(report) + '\n');
   console.log(JSON.stringify({ ...report, findings: undefined, finding_verdicts: verdicts.map((v) => v.verdict) }, null, 2));
+  process.exit(0);
 })();

@@ -32,7 +32,8 @@ Legend: 🔴 critical · 🟠 important · 🟡 minor/UX · ✅ verified working
 | B3 | **False negative: can't assert toasts.** The hero validation toast was visible (Kane said so itself), but the analyzer "could not record the short-lived alert", so the run failed. Every toast-based check in Knot is at risk. | `landing_post_empty` (TC-77) |
 | B4 | **Good:** correctly diagnosed the login failure as the auth service being unreachable (not as wrong-password UX), and flagged the 404 page as a confirmed product bug. | `login_wrong_password`, `not_found_page` |
 | B5 | Exploration "safety" findings are **noise**: 3 of 12 findings were Google Analytics beacons that the read-only policy blocked. | exploration run 4 |
-| B6 | Exploration accessibility findings were **all true positives** (exact element counts matched axe-core). | exploration run 4 |
+| B6 | Exploration accessibility findings were **all true positives** (exact element counts matched axe-core, in 2 separate runs). | exploration runs 4 and 6 |
+| B7 | The explorer marked the optional ride note ("Anything helpful for your ride buddy…") as a value it needed before it could submit `/post-ride` — the field is optional. | exploration run 6, coverage finding |
 
 **Score, pass 1:** 11/13 Kane verdicts agree with ground truth (2 false positives, 1 false negative counting the pre-harness run).
 
@@ -44,11 +45,13 @@ Legend: 🔴 critical · 🟠 important · 🟡 minor/UX · ✅ verified working
 | C2 | Remote explorations fail with `PLAN_NOT_ALLOWED`, but the error is labelled `category: infra`, `retryable: true`, title "No browser could be opened", fix "Run again / Check the browser grid's status". It should say "your plan doesn't include cloud exploration; use `--local-orchestration`". And it only fails ~1 min after queuing, not at submit time. |
 | C3 | Local exploration without a display fails with "Chrome exited during startup with code 1", suggesting "Check the browser grid's status" (irrelevant for a local browser). `--headless` is off by default for `explore run`; the error should suggest it. |
 | C4 | The exploration treated the prompt's subject ("Knot's public site") as a section name and reported "section 'Knot's public site' not found in 0 leases; explored the whole app". Confusing; the help text says naming one area restricts the run, but doesn't explain how prompts are parsed. |
-| C5 | `--max-leases 8` ran **9** leases. |
+| C5 | `--max-leases 8` ran **9** leases (later runs with 2 and 3 respected the budget, so it's intermittent). |
 | C6 | `--agent` is inconsistent: `kane-cli balance --agent` and `kane-cli testmd list --agent` are rejected ("unknown option") while most commands accept it. |
 | C7 | `kane-cli run --help` refers to "desktop on `--remote`" but `run` has no `--remote` option. |
 | C8 | `run` step numbering in NDJSON starts at 2 ("step 2 = Step 1"). |
 | C9 | After every command: "Skill update available: not installed → 0.1.4" even when the skill was never installed — noisy. |
+| C11 | The same finding is **reworded between runs** ("The page sent POST https://stats.g.doubleclick.net…" became "POST to unlisted host stats.g.doubleclick.net blocked by the read-only gate"), and the exploration's findings list is cumulative across runs, so you can't tell what a given run found or diff two runs. |
+| C12 | `explore view` ignores SIGTERM to its wrapper: killing `kane-cli explore view` leaves the server process running on its port. |
 | C10 | `explore sessions --run` reports `findings: 12` but has no way to list them; findings are only visible through `explore view` (a local web server) or the web dashboard. Local evidence `screenshots/` was empty although `finding_screenshots: 11`. |
 
 ## D. Test Manager — what makes it confusing

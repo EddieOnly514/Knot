@@ -1,0 +1,1488 @@
+{
+  "summary": {
+    "as_of_run": null,
+    "attempt": null,
+    "change_cursor": "eyJlIjoiMDFhMjNmZTAtMTBlMy03ODIyLWE2MTMtOGJhOTNjMzI4ZTJiIiwiayI6ImNoYW5nZXMiLCJjIjo0NSwibCI6MX0.KKrYYbA3nPUH-H2PRhHxyQ",
+    "counts": {
+      "aliases": 5,
+      "findings": 13,
+      "flows": 8,
+      "junctions": 5,
+      "observations": 32
+    },
+    "entry": "01M8ZY1H9FQZ3VENQHFEAZF79G",
+    "exploration_id": "01a23fe0-10e3-7822-a613-8ba93c328e2b",
+    "labels": [
+      {
+        "applies_to": [
+          "finding"
+        ],
+        "color": "#c0392b",
+        "group": "disposition",
+        "id": "label-21f14b0d1d9238ea5c749314",
+        "meaning": "a real defect the team will fix; the reasoning says why",
+        "name": "bug",
+        "requires_reasoning": true,
+        "requires_ref": false,
+        "retired": false,
+        "system": true
+      },
+      {
+        "applies_to": [
+          "flow"
+        ],
+        "color": "#1f5fa8",
+        "group": null,
+        "id": "label-5346d31951a66ec9413e58a4",
+        "meaning": "verified first in every run",
+        "name": "critical path",
+        "requires_reasoning": false,
+        "requires_ref": false,
+        "retired": false,
+        "system": true
+      },
+      {
+        "applies_to": [
+          "junction"
+        ],
+        "color": "#8a8f98",
+        "group": "priority",
+        "id": "label-b8d0ff3e48456712245c402d",
+        "meaning": "lowest priority: only if the budget allows, never re-checked",
+        "name": "deprecated",
+        "requires_reasoning": false,
+        "requires_ref": false,
+        "retired": false,
+        "system": true
+      },
+      {
+        "applies_to": [
+          "flow"
+        ],
+        "color": "#8a8f98",
+        "group": null,
+        "id": "label-90667298f10f6d3cf00be4ed",
+        "meaning": "verified last or skipped",
+        "name": "deprecated",
+        "requires_reasoning": false,
+        "requires_ref": false,
+        "retired": false,
+        "system": true
+      },
+      {
+        "applies_to": [
+          "finding"
+        ],
+        "color": "#6b6f78",
+        "group": "disposition",
+        "id": "label-e53f54257db4ecc4159ceafe",
+        "meaning": "the same defect as the finding it names",
+        "name": "duplicate",
+        "requires_reasoning": false,
+        "requires_ref": true,
+        "retired": false,
+        "system": true
+      },
+      {
+        "applies_to": [
+          "finding"
+        ],
+        "color": "#2e7d5b",
+        "group": "disposition",
+        "id": "label-f8cb1df6c28af20f2df9483e",
+        "meaning": "the app is meant to behave this way: not a defect",
+        "name": "expected",
+        "requires_reasoning": false,
+        "requires_ref": false,
+        "retired": false,
+        "system": true
+      },
+      {
+        "applies_to": [
+          "finding"
+        ],
+        "color": "#8a7f6d",
+        "group": "disposition",
+        "id": "label-df8cfbd0adf5fbb943ef5b99",
+        "meaning": "comes and goes: not a defect the app reliably has",
+        "name": "flaky",
+        "requires_reasoning": false,
+        "requires_ref": false,
+        "retired": false,
+        "system": true
+      },
+      {
+        "applies_to": [
+          "junction"
+        ],
+        "color": "#1f7a5c",
+        "group": "priority",
+        "id": "label-5a225461efd13ad18412f13a",
+        "meaning": "explored and re-checked first, kept fresh every run",
+        "name": "frequent",
+        "requires_reasoning": false,
+        "requires_ref": false,
+        "retired": false,
+        "system": true
+      },
+      {
+        "applies_to": [
+          "junction"
+        ],
+        "color": "#a67c1f",
+        "group": "priority",
+        "id": "label-2962a4ce9fafce33b8dcdf03",
+        "meaning": "explored after everything else, re-checked less often",
+        "name": "low traffic",
+        "requires_reasoning": false,
+        "requires_ref": false,
+        "retired": false,
+        "system": true
+      },
+      {
+        "applies_to": [
+          "finding"
+        ],
+        "color": "#5f7d8a",
+        "group": "disposition",
+        "id": "label-c8b15b73ebf06f1ee84810e0",
+        "meaning": "caused by the test environment, not the app",
+        "name": "test environment",
+        "requires_reasoning": false,
+        "requires_ref": false,
+        "retired": false,
+        "system": true
+      },
+      {
+        "applies_to": [
+          "finding"
+        ],
+        "color": "#7a6a4f",
+        "group": "disposition",
+        "id": "label-f46d8b7f5dcfc1dcfe96d8f7",
+        "meaning": "a known defect the team will not fix",
+        "name": "won't fix",
+        "requires_reasoning": false,
+        "requires_ref": false,
+        "retired": false,
+        "system": true
+      }
+    ],
+    "last_seq": 0,
+    "project_id": "01M8ZY03JH35TTNZ2NS2GTJ1ZF",
+    "rejected_pairs": [],
+    "runs": [
+      {
+        "complete": true,
+        "credits": {
+          "by_node": {
+            "exploration_judge/skill": 3.3148299999999993,
+            "explore_brief/read": 0.12938,
+            "page_observer": 2.0231575,
+            "popup_prefs/read": 0.13349,
+            "reasoning/v2": 38.67309
+          },
+          "by_phase": {
+            "brief": 0.12938,
+            "judge": 3.3148299999999993,
+            "popup_prefs": 0.13349,
+            "walk": 40.6962475
+          },
+          "calls": 85,
+          "total": 44.273947500000006
+        },
+        "locale": "en-US",
+        "run_id": "01a23fe0-110e-7aba-aae2-c1537b040adb",
+        "started_at": "2026-12-04T07:06:18Z"
+      },
+      {
+        "complete": false,
+        "locale": "en-US",
+        "run_id": "01a26429-55fc-737f-8cb6-69ed6961cbe9",
+        "started_at": "2026-12-11T08:12:40Z"
+      },
+      {
+        "complete": false,
+        "locale": "en-US",
+        "run_id": "01a27d9f-7be8-72f9-aa6c-6f736849d57f",
+        "started_at": "2026-12-16T06:52:13Z"
+      },
+      {
+        "complete": false,
+        "credits": {
+          "by_node": {
+            "exploration_judge/judge": 1.609,
+            "exploration_judge/skill": 4.90283,
+            "exploration_judge/stateful": 1.56975,
+            "exploration_judge/unexpected_event": 1.74385,
+            "explore_brief/read": 0.23678,
+            "page_observer": 1.10132,
+            "popup_prefs/read": 0.17609,
+            "reasoning/v2": 25.03677
+          },
+          "by_phase": {
+            "brief": 0.23678,
+            "judge": 9.82543,
+            "popup_prefs": 0.17609,
+            "walk": 26.13809
+          },
+          "calls": 57,
+          "total": 36.376389999999994
+        },
+        "locale": "en-US",
+        "run_id": "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+        "started_at": "2026-12-16T06:53:53Z"
+      },
+      {
+        "complete": false,
+        "credits": {
+          "by_node": {
+            "exploration_judge/skill": 1.2728199999999998,
+            "explore_brief/read": 0.35873,
+            "page_observer": 0.2924075,
+            "popup_prefs/read": 0.14324,
+            "reasoning/v2": 5.643330000000001
+          },
+          "by_phase": {
+            "brief": 0.35873,
+            "judge": 1.2728199999999998,
+            "popup_prefs": 0.14324,
+            "walk": 5.9357375
+          },
+          "calls": 15,
+          "total": 7.7105274999999995
+        },
+        "locale": "en-US",
+        "run_id": "01a27dc3-5a9d-78df-9771-4322badf9c4a",
+        "started_at": "2026-12-16T07:31:24Z"
+      },
+      {
+        "complete": false,
+        "credits": {
+          "by_node": {
+            "explore_brief/read": 0.2777,
+            "page_observer": 0.017974,
+            "popup_prefs/read": 0.12438,
+            "reasoning/v2": 1.5389400000000002
+          },
+          "by_phase": {
+            "brief": 0.2777,
+            "popup_prefs": 0.12438,
+            "walk": 1.5569140000000001
+          },
+          "calls": 5,
+          "total": 1.9589940000000001
+        },
+        "locale": "en-US",
+        "run_id": "01a27dc5-1f86-739e-96d7-7a7f09fcb6b0",
+        "started_at": "2026-12-16T07:33:20Z"
+      }
+    ],
+    "verdicts": [],
+    "view_version": "1.0"
+  },
+  "flows": {
+    "next": null,
+    "rows": [
+      {
+        "annotations": {},
+        "changes": [],
+        "current_observation": "849a584409a05fc6b2f388fddd08ed5cd546fe7399df8a1e11e089969857c104",
+        "entry": "01M8ZY1H9FQZ3VENQHFEAZF79G",
+        "exit": "01M8ZY2865KFE8REJ5AR0TC9FK",
+        "feedback": [],
+        "finding_ids": [
+          "478696ba6fb3c51ce937029b08c2fccf5b2f7fc6b5fb43da878f643e60198b73",
+          "a81e447d650021fa9c3a72447a20d8e766588ce398751ca20db78e86884dce9b",
+          "dac6c2fa55d8160acb7d95c84920ec541d76a9a4db2d5c36e56fd70b58c6c290"
+        ],
+        "id": "01M8ZY28673X34HADF7QD25NBS",
+        "name": "Sign up",
+        "obs": {
+          "cost": {
+            "author": {
+              "partial": false,
+              "unknown": 0,
+              "value": 0.876765
+            },
+            "replay": {
+              "partial": false,
+              "unknown": 1,
+              "value": null
+            },
+            "spent": {
+              "partial": false,
+              "unknown": 0,
+              "value": 1.76363
+            }
+          },
+          "count": 3,
+          "last_outcome": "verified",
+          "load_blocked": []
+        },
+        "origin": "agent",
+        "parent_id": null,
+        "priority": 0,
+        "stateful": null,
+        "status": "verified",
+        "superseded_by": null,
+        "supersedes": null
+      },
+      {
+        "annotations": {},
+        "changes": [],
+        "current_observation": "75133a33c18611a140e203624b1789f17ade88cc008d8711e0cbdd33ff8443ea",
+        "entry": "01M8ZY1H9FQZ3VENQHFEAZF79G",
+        "exit": "01M8ZY2EJBG617AEGMA6C6CS22",
+        "feedback": [],
+        "finding_ids": [
+          "f83e3536866669cc8909f8e7764704e48c505508faf969b60a065728aecce1f7"
+        ],
+        "id": "01M8ZY2EJDNPJQYTM67TZV4986",
+        "name": "Get Started",
+        "obs": {
+          "cost": {
+            "author": {
+              "partial": false,
+              "unknown": 0,
+              "value": 1.302075
+            },
+            "replay": {
+              "partial": false,
+              "unknown": 1,
+              "value": null
+            },
+            "spent": {
+              "partial": false,
+              "unknown": 0,
+              "value": 2.6704
+            }
+          },
+          "count": 2,
+          "last_outcome": "verified",
+          "load_blocked": []
+        },
+        "origin": "agent",
+        "parent_id": null,
+        "priority": 0,
+        "stateful": null,
+        "status": "verified",
+        "superseded_by": null,
+        "supersedes": null
+      },
+      {
+        "annotations": {},
+        "changes": [],
+        "current_observation": "07f0e59df175d877750eac198718a34211ee944b92f43121bf51a260361130a6",
+        "entry": "01M8ZY1H9FQZ3VENQHFEAZF79G",
+        "exit": "01M8ZY2EJBG617AEGMA6C6CS22",
+        "feedback": [],
+        "finding_ids": [],
+        "id": "01M8ZY3SHZ7KR4HFRZAJ3CZ3HH",
+        "name": "Login",
+        "obs": {
+          "cost": {
+            "author": {
+              "partial": false,
+              "unknown": 0,
+              "value": 1.3584925
+            },
+            "replay": {
+              "partial": false,
+              "unknown": 1,
+              "value": null
+            },
+            "spent": {
+              "partial": false,
+              "unknown": 0,
+              "value": 1.3584925
+            }
+          },
+          "count": 1,
+          "last_outcome": "verified",
+          "load_blocked": []
+        },
+        "origin": "agent",
+        "parent_id": null,
+        "priority": 0,
+        "stateful": null,
+        "status": "verified",
+        "superseded_by": null,
+        "supersedes": null
+      },
+      {
+        "annotations": {},
+        "changes": [],
+        "current_observation": null,
+        "entry": "01M8ZY2EJBG617AEGMA6C6CS22",
+        "exit": null,
+        "feedback": [],
+        "finding_ids": [
+          "3f96c92665f6feb622184d8243a187a4e41afb0609ba86bedf52e708840b8ad4",
+          "478696ba6fb3c51ce937029b08c2fccf5b2f7fc6b5fb43da878f643e60198b73",
+          "81b10f7c5efb02013eec1692867b402e7e54f6a0bd912bf1115557687b97abed",
+          "dac6c2fa55d8160acb7d95c84920ec541d76a9a4db2d5c36e56fd70b58c6c290",
+          "f83e3536866669cc8909f8e7764704e48c505508faf969b60a065728aecce1f7"
+        ],
+        "id": "17b0074b85d7582b32aac48c2f078f5e6c476ab475658bd74a937e485e852e4a",
+        "name": "Sign in",
+        "obs": {
+          "cost": {
+            "author": {
+              "partial": false,
+              "unknown": 0,
+              "value": 1.4442974999999998
+            },
+            "replay": {
+              "partial": false,
+              "unknown": 1,
+              "value": null
+            },
+            "spent": {
+              "partial": false,
+              "unknown": 0,
+              "value": 7.747472499999999
+            }
+          },
+          "count": 5,
+          "last_outcome": "blocked",
+          "load_blocked": []
+        },
+        "origin": "skill",
+        "parent_id": null,
+        "priority": 3,
+        "stateful": null,
+        "status": "broken",
+        "superseded_by": null,
+        "supersedes": null
+      },
+      {
+        "annotations": {},
+        "changes": [],
+        "current_observation": "c8eada04a3f9545c677cd3db887d68dc60639c2c863a0bc46533fd703f0fd509",
+        "entry": "01M8ZY1H9FQZ3VENQHFEAZF79G",
+        "exit": "01M9YT9VCYM7EVVBRDE7B30W1A",
+        "feedback": [],
+        "finding_ids": [
+          "478696ba6fb3c51ce937029b08c2fccf5b2f7fc6b5fb43da878f643e60198b73",
+          "dac6c2fa55d8160acb7d95c84920ec541d76a9a4db2d5c36e56fd70b58c6c290"
+        ],
+        "id": "1ccee48160bfdb9dae5cb0f3e8b3264aba18dd6a98f679db8ca2dec8ea5f3b65",
+        "name": "Review legal policies",
+        "obs": {
+          "cost": {
+            "author": {
+              "partial": false,
+              "unknown": 0,
+              "value": 1.4185849999999998
+            },
+            "replay": {
+              "partial": false,
+              "unknown": 1,
+              "value": null
+            },
+            "spent": {
+              "partial": false,
+              "unknown": 0,
+              "value": 1.4185849999999998
+            }
+          },
+          "count": 1,
+          "last_outcome": "verified",
+          "load_blocked": []
+        },
+        "origin": "skill",
+        "parent_id": null,
+        "priority": 2,
+        "stateful": null,
+        "status": "verified",
+        "superseded_by": null,
+        "supersedes": null
+      },
+      {
+        "annotations": {},
+        "changes": [],
+        "current_observation": "3ff6a55f06b71c1d8022c5cf7a5248d6b4b12fea4279834b82ab05a7abbf999d",
+        "entry": "01M8ZY1H9FQZ3VENQHFEAZF79G",
+        "exit": "01M9YT50V8F6FN6EH077D4VQ29",
+        "feedback": [],
+        "finding_ids": [
+          "478696ba6fb3c51ce937029b08c2fccf5b2f7fc6b5fb43da878f643e60198b73",
+          "a73b004bf35b1cb689d7247feb51e61494d7ee1cf42c53ee84dc94e775a26829",
+          "b472a813ac95b5e3103c2ab81d58a0caea16fe54c0b757dcc363daca33f34c78",
+          "dac6c2fa55d8160acb7d95c84920ec541d76a9a4db2d5c36e56fd70b58c6c290"
+        ],
+        "id": "9f070de76b92e1eddf8074be1376fa868e02e02936b0654c515db4383279912d",
+        "name": "Join the waitlist",
+        "obs": {
+          "cost": {
+            "author": {
+              "partial": false,
+              "unknown": 0,
+              "value": 8.9504575
+            },
+            "replay": {
+              "partial": false,
+              "unknown": 1,
+              "value": null
+            },
+            "spent": {
+              "partial": false,
+              "unknown": 0,
+              "value": 8.9504575
+            }
+          },
+          "count": 2,
+          "last_outcome": "verified",
+          "load_blocked": []
+        },
+        "origin": "skill",
+        "parent_id": null,
+        "priority": 3,
+        "stateful": null,
+        "status": "verified",
+        "superseded_by": null,
+        "supersedes": null
+      },
+      {
+        "annotations": {},
+        "changes": [],
+        "current_observation": null,
+        "entry": "01M8ZY1H9FQZ3VENQHFEAZF79G",
+        "exit": null,
+        "feedback": [],
+        "finding_ids": [
+          "116277039ffde72f1d0d3f5113a9aa5b7220e2ac90090c1f559704c253f570f2",
+          "478696ba6fb3c51ce937029b08c2fccf5b2f7fc6b5fb43da878f643e60198b73",
+          "b487ad260b6d96433044efdd17b0ee7f7d00825c92acc0f1958a810c39b6320f",
+          "dac6c2fa55d8160acb7d95c84920ec541d76a9a4db2d5c36e56fd70b58c6c290"
+        ],
+        "id": "b26d3fe05c36db91bd4e3d1bb2e28ac3dcadaf3dd2478068a2a42164be0bee3c",
+        "name": "Explore post-ride experience",
+        "obs": {
+          "cost": {
+            "author": {
+              "partial": false,
+              "unknown": 0,
+              "value": 4.0519525000000005
+            },
+            "replay": {
+              "partial": false,
+              "unknown": 1,
+              "value": null
+            },
+            "spent": {
+              "partial": false,
+              "unknown": 0,
+              "value": 4.0519525000000005
+            }
+          },
+          "count": 1,
+          "last_outcome": "partial",
+          "load_blocked": []
+        },
+        "origin": "skill",
+        "parent_id": null,
+        "priority": 2,
+        "stateful": null,
+        "status": "unverified",
+        "superseded_by": null,
+        "supersedes": null
+      },
+      {
+        "annotations": {
+          "requires_sign_in": "sign-in"
+        },
+        "changes": [],
+        "current_observation": "81e238c5c8ff07ac3ebe1d85b4c3e246d5c3dfbf775ea8a453b5d47611d3e3d7",
+        "entry": "01M9YT50V8F6FN6EH077D4VQ29",
+        "exit": "d7b3f7ea29009602f0b252b61bd19da832088f4f51dc4c33c679e90fdf20c883",
+        "feedback": [],
+        "finding_ids": [
+          "1dd327417013c3f50c325ac2b13b3a897dc4c17eeb937589b14fb268ad8c5541",
+          "478696ba6fb3c51ce937029b08c2fccf5b2f7fc6b5fb43da878f643e60198b73",
+          "5a53a51f17e4dd02a1d059be655dd37661bac988efb0abc73440c366d1c3dc33",
+          "dac6c2fa55d8160acb7d95c84920ec541d76a9a4db2d5c36e56fd70b58c6c290"
+        ],
+        "id": "f8923d5f9940ceec6d2a7e98538cf99de896c54ce443cb2e0adf59702f9637a1",
+        "name": "Submit a post-ride request",
+        "obs": {
+          "cost": {
+            "author": {
+              "partial": false,
+              "unknown": 0,
+              "value": 6.7833275
+            },
+            "replay": {
+              "partial": false,
+              "unknown": 1,
+              "value": null
+            },
+            "spent": {
+              "partial": false,
+              "unknown": 0,
+              "value": 6.7833275
+            }
+          },
+          "count": 2,
+          "last_outcome": "verified",
+          "load_blocked": []
+        },
+        "origin": "skill",
+        "parent_id": null,
+        "priority": 3,
+        "stateful": null,
+        "status": "verified",
+        "superseded_by": null,
+        "supersedes": null
+      }
+    ]
+  },
+  "findings": {
+    "next": null,
+    "rows": [
+      {
+        "candidate_id": null,
+        "category": "accessibility",
+        "confirmed": false,
+        "description": "On www.knotride.com/, 1 element breaks the rule color-contrast.",
+        "feedback": [],
+        "id": "116277039ffde72f1d0d3f5113a9aa5b7220e2ac90090c1f559704c253f570f2",
+        "kind": "accessibility",
+        "occ": {
+          "count": 2,
+          "latest_shot": {
+            "annotations": [],
+            "run_id": "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+            "screenshot": true,
+            "screenshot_size": {
+              "h": 1080,
+              "w": 1920
+            }
+          },
+          "runs": [
+            "01a23fe0-110e-7aba-aae2-c1537b040adb",
+            "01a27da1-0016-7d9b-8bbe-0823198fe8b1"
+          ]
+        },
+        "severity": "medium",
+        "similar": [
+          {
+            "by": "subject",
+            "closeness": 1,
+            "finding_id": "5a53a51f17e4dd02a1d059be655dd37661bac988efb0abc73440c366d1c3dc33"
+          },
+          {
+            "by": "subject",
+            "closeness": 1,
+            "finding_id": "a73b004bf35b1cb689d7247feb51e61494d7ee1cf42c53ee84dc94e775a26829"
+          },
+          {
+            "by": "subject",
+            "closeness": 1,
+            "finding_id": "a81e447d650021fa9c3a72447a20d8e766588ce398751ca20db78e86884dce9b"
+          },
+          {
+            "by": "subject",
+            "closeness": 1,
+            "finding_id": "f83e3536866669cc8909f8e7764704e48c505508faf969b60a065728aecce1f7"
+          }
+        ],
+        "status": "open",
+        "status_change": {
+          "at": "2026-12-04T07:07:05.323821Z",
+          "by": {
+            "display_name": "KaneAI explorer",
+            "kind": "agent",
+            "run_id": null
+          },
+          "record_id": null,
+          "run_id": "01a23fe0-110e-7aba-aae2-c1537b040adb",
+          "transition": "opened"
+        },
+        "status_history": [
+          {
+            "at": "2026-12-04T07:07:05.323821Z",
+            "by": {
+              "display_name": "KaneAI explorer",
+              "kind": "agent",
+              "run_id": null
+            },
+            "record_id": null,
+            "run_id": "01a23fe0-110e-7aba-aae2-c1537b040adb",
+            "transition": "opened"
+          }
+        ],
+        "title": "Elements must meet minimum color contrast ratio thresholds (1 element on www.knotride.com/)",
+        "unblock": ""
+      },
+      {
+        "blocked_by": "needs_value",
+        "candidate_id": "a7b1cf147a51749969ab2c7d5c5ccc70fbf383f194d16e81555820dbaaef1f09",
+        "category": "coverage",
+        "confirmed": false,
+        "description": "\"Post ride request\" it needs a value for Anything helpful for your ride buddy (e.g. large suitcase, meet at Terminal {n}, etc.); the explorer never types invented values.",
+        "feedback": [],
+        "id": "18fc4483124ecc429808170f2b35c61c70c92b9b46481d592b0272a3ea1bb4a7",
+        "kind": "coverage",
+        "occ": {
+          "count": 3,
+          "latest_shot": {
+            "annotations": [],
+            "run_id": "01a27dc5-1f86-739e-96d7-7a7f09fcb6b0",
+            "screenshot": true,
+            "screenshot_size": null
+          },
+          "runs": [
+            "01a27dc3-5a9d-78df-9771-4322badf9c4a",
+            "01a27dc5-1f86-739e-96d7-7a7f09fcb6b0"
+          ]
+        },
+        "severity": "info",
+        "similar": [],
+        "status": "resolved",
+        "status_change": {
+          "at": "2026-12-16T07:34:08.638929Z",
+          "by": {
+            "display_name": "KaneAI explorer",
+            "kind": "agent",
+            "run_id": null
+          },
+          "record_id": null,
+          "run_id": "01a27dc5-1f86-739e-96d7-7a7f09fcb6b0",
+          "transition": "resolved_reached"
+        },
+        "status_history": [
+          {
+            "at": "2026-12-16T07:32:14.994030Z",
+            "by": {
+              "display_name": "KaneAI explorer",
+              "kind": "agent",
+              "run_id": null
+            },
+            "record_id": null,
+            "run_id": "01a27dc3-5a9d-78df-9771-4322badf9c4a",
+            "transition": "opened"
+          },
+          {
+            "at": "2026-12-16T07:34:08.638929Z",
+            "by": {
+              "display_name": "KaneAI explorer",
+              "kind": "agent",
+              "run_id": null
+            },
+            "record_id": null,
+            "run_id": "01a27dc5-1f86-739e-96d7-7a7f09fcb6b0",
+            "transition": "resolved_reached"
+          }
+        ],
+        "title": "\"Post ride request\" was not explored: it needs a value for Anything helpful for your ride buddy (e.g. large suitcase, meet at Terminal {n}, etc.)",
+        "unblock": "provide a test value for Anything helpful for your ride buddy (e.g. large suitcase, meet at Terminal {n}, etc.) (--variables-file)"
+      },
+      {
+        "blocked_by": "needs_sign_in",
+        "candidate_id": "f8923d5f9940ceec6d2a7e98538cf99de896c54ce443cb2e0adf59702f9637a1",
+        "category": "coverage",
+        "confirmed": false,
+        "description": "\"Post ride request\" it led to the sign-in screen: it needs a signed-in user.",
+        "feedback": [],
+        "id": "1dd327417013c3f50c325ac2b13b3a897dc4c17eeb937589b14fb268ad8c5541",
+        "kind": "coverage",
+        "occ": {
+          "count": 2,
+          "latest_shot": {
+            "annotations": [],
+            "run_id": "01a27dc5-1f86-739e-96d7-7a7f09fcb6b0",
+            "screenshot": true,
+            "screenshot_size": null
+          },
+          "runs": [
+            "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+            "01a27dc5-1f86-739e-96d7-7a7f09fcb6b0"
+          ]
+        },
+        "severity": "info",
+        "similar": [],
+        "status": "resolved",
+        "status_change": {
+          "at": "2026-12-16T07:34:08.638929Z",
+          "by": {
+            "display_name": "KaneAI explorer",
+            "kind": "agent",
+            "run_id": null
+          },
+          "record_id": null,
+          "run_id": "01a27dc5-1f86-739e-96d7-7a7f09fcb6b0",
+          "transition": "resolved_reached"
+        },
+        "status_history": [
+          {
+            "at": "2026-12-16T06:57:19.917263Z",
+            "by": {
+              "display_name": "KaneAI explorer",
+              "kind": "agent",
+              "run_id": null
+            },
+            "record_id": null,
+            "run_id": "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+            "transition": "opened"
+          },
+          {
+            "at": "2026-12-16T07:34:08.638929Z",
+            "by": {
+              "display_name": "KaneAI explorer",
+              "kind": "agent",
+              "run_id": null
+            },
+            "record_id": null,
+            "run_id": "01a27dc5-1f86-739e-96d7-7a7f09fcb6b0",
+            "transition": "resolved_reached"
+          }
+        ],
+        "title": "\"Post ride request\" was not explored: it led to the sign-in screen",
+        "unblock": "sign in: add --deps with credentials (--variables-file)"
+      },
+      {
+        "candidate_id": null,
+        "category": "safety",
+        "confirmed": false,
+        "description": "The page sent POST https://stats.g.doubleclick.net/g/collect?v=2&ngs=1&ibt=1&tid=G-JBMH23RK37&cid=1582188548.1797404056&gtm=45je6ce1v9245236237za208zd9245236237xf1&rcb=4&aip=1&dma=0&gcd=13l3l3l3l1l1&npa=0&frm=0&tag_exp=115616985~115938466~115938468~119793972~120213116~120385423~124706729~124706737~124896444 during read-only lease 01M9YT2NM64FHMHNHCRECJ3V39 to a host outside the allowed domains; aborted at the browser and not counted against the lease. List the host with --allow-domain if the app needs it.",
+        "feedback": [],
+        "id": "3f96c92665f6feb622184d8243a187a4e41afb0609ba86bedf52e708840b8ad4",
+        "kind": "policy",
+        "occ": {
+          "count": 3,
+          "latest_shot": {
+            "annotations": [],
+            "run_id": "01a27dc5-1f86-739e-96d7-7a7f09fcb6b0",
+            "screenshot": true,
+            "screenshot_size": {
+              "h": 1080,
+              "w": 1920
+            }
+          },
+          "runs": [
+            "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+            "01a27dc3-5a9d-78df-9771-4322badf9c4a",
+            "01a27dc5-1f86-739e-96d7-7a7f09fcb6b0"
+          ]
+        },
+        "severity": "info",
+        "similar": [],
+        "status": "open",
+        "status_change": {
+          "at": "2026-12-16T06:54:23.208973Z",
+          "by": {
+            "display_name": "KaneAI explorer",
+            "kind": "agent",
+            "run_id": null
+          },
+          "record_id": null,
+          "run_id": "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+          "transition": "opened"
+        },
+        "status_history": [
+          {
+            "at": "2026-12-16T06:54:23.208973Z",
+            "by": {
+              "display_name": "KaneAI explorer",
+              "kind": "agent",
+              "run_id": null
+            },
+            "record_id": null,
+            "run_id": "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+            "transition": "opened"
+          }
+        ],
+        "title": "POST to unlisted host stats.g.doubleclick.net blocked by the read-only gate (/g/collect)",
+        "unblock": ""
+      },
+      {
+        "candidate_id": null,
+        "category": "safety",
+        "confirmed": false,
+        "description": "The page sent POST https://analytics.google.com/g/collect?v=2&tid=G-JBMH23RK37&gtm=45je6ce1v9245236237za208zd9245236237xf1&_p=1797404055958&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACAC&cid=1582188548.1797404056&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=4&sr=800x600&uaa=x86&uab=64&uafvl=Not.A%252FBrand%3B24.0.0.0%7CChromium%3B158.0.8127.88&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616985~115938466~115938468~119793972~120213116~120385423~124706729~124706737~124896444&sid=REDACTED&sct=1&seg=0&dl=https%3A%2F%2Fwww.knotride.com%2Flogin&dt=Knot%20-%20Split%20rides.%20Stay%20safe.%20Save%20money.&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=979 during read-only lease 01M9YT2NM64FHMHNHCRECJ3V39 to a host outside the allowed domains; aborted at the browser and not counted against the lease. List the host with --allow-domain if the app needs it.",
+        "feedback": [],
+        "id": "478696ba6fb3c51ce937029b08c2fccf5b2f7fc6b5fb43da878f643e60198b73",
+        "kind": "policy",
+        "occ": {
+          "count": 14,
+          "latest_shot": {
+            "annotations": [],
+            "run_id": "01a27dc5-1f86-739e-96d7-7a7f09fcb6b0",
+            "screenshot": true,
+            "screenshot_size": {
+              "h": 1080,
+              "w": 1920
+            }
+          },
+          "runs": [
+            "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+            "01a27dc3-5a9d-78df-9771-4322badf9c4a",
+            "01a27dc5-1f86-739e-96d7-7a7f09fcb6b0"
+          ]
+        },
+        "severity": "info",
+        "similar": [],
+        "status": "open",
+        "status_change": {
+          "at": "2026-12-16T06:54:23.208973Z",
+          "by": {
+            "display_name": "KaneAI explorer",
+            "kind": "agent",
+            "run_id": null
+          },
+          "record_id": null,
+          "run_id": "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+          "transition": "opened"
+        },
+        "status_history": [
+          {
+            "at": "2026-12-16T06:54:23.208973Z",
+            "by": {
+              "display_name": "KaneAI explorer",
+              "kind": "agent",
+              "run_id": null
+            },
+            "record_id": null,
+            "run_id": "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+            "transition": "opened"
+          }
+        ],
+        "title": "POST to unlisted host analytics.google.com blocked by the read-only gate (/g/collect)",
+        "unblock": ""
+      },
+      {
+        "candidate_id": null,
+        "category": "accessibility",
+        "confirmed": false,
+        "description": "On www.knotride.com/signup?next, 2 elements break the rule color-contrast.",
+        "feedback": [],
+        "id": "5a53a51f17e4dd02a1d059be655dd37661bac988efb0abc73440c366d1c3dc33",
+        "kind": "accessibility",
+        "occ": {
+          "count": 2,
+          "latest_shot": {
+            "annotations": [],
+            "run_id": "01a27dc5-1f86-739e-96d7-7a7f09fcb6b0",
+            "screenshot": true,
+            "screenshot_size": {
+              "h": 1080,
+              "w": 1920
+            }
+          },
+          "runs": [
+            "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+            "01a27dc5-1f86-739e-96d7-7a7f09fcb6b0"
+          ]
+        },
+        "severity": "medium",
+        "similar": [
+          {
+            "by": "subject",
+            "closeness": 1,
+            "finding_id": "116277039ffde72f1d0d3f5113a9aa5b7220e2ac90090c1f559704c253f570f2"
+          },
+          {
+            "by": "subject",
+            "closeness": 1,
+            "finding_id": "a73b004bf35b1cb689d7247feb51e61494d7ee1cf42c53ee84dc94e775a26829"
+          },
+          {
+            "by": "subject",
+            "closeness": 1,
+            "finding_id": "a81e447d650021fa9c3a72447a20d8e766588ce398751ca20db78e86884dce9b"
+          },
+          {
+            "by": "subject",
+            "closeness": 1,
+            "finding_id": "f83e3536866669cc8909f8e7764704e48c505508faf969b60a065728aecce1f7"
+          }
+        ],
+        "status": "open",
+        "status_change": {
+          "at": "2026-12-16T06:57:19.917263Z",
+          "by": {
+            "display_name": "KaneAI explorer",
+            "kind": "agent",
+            "run_id": null
+          },
+          "record_id": null,
+          "run_id": "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+          "transition": "opened"
+        },
+        "status_history": [
+          {
+            "at": "2026-12-16T06:57:19.917263Z",
+            "by": {
+              "display_name": "KaneAI explorer",
+              "kind": "agent",
+              "run_id": null
+            },
+            "record_id": null,
+            "run_id": "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+            "transition": "opened"
+          }
+        ],
+        "title": "Elements must meet minimum color contrast ratio thresholds (2 elements on www.knotride.com/signup?next)",
+        "unblock": ""
+      },
+      {
+        "candidate_id": null,
+        "category": "broken",
+        "confirmed": false,
+        "description": "Something unexpected happened to one of the explorer's browsers. Each occurrence says what fired, what had changed (responses, redirects, cookies, the console), how a model read it and how the explorer recovered; whether it is a defect is for the model and the team to judge.",
+        "feedback": [],
+        "id": "81b10f7c5efb02013eec1692867b402e7e54f6a0bd912bf1115557687b97abed",
+        "kind": "app_error",
+        "occ": {
+          "count": 2,
+          "latest_shot": {
+            "annotations": [],
+            "run_id": "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+            "screenshot": true,
+            "screenshot_size": {
+              "h": 1080,
+              "w": 1920
+            }
+          },
+          "runs": [
+            "01a27da1-0016-7d9b-8bbe-0823198fe8b1"
+          ]
+        },
+        "severity": "medium",
+        "similar": [],
+        "status": "open",
+        "status_change": {
+          "at": "2026-12-16T06:56:05.000461Z",
+          "by": {
+            "display_name": "KaneAI explorer",
+            "kind": "agent",
+            "run_id": null
+          },
+          "record_id": null,
+          "run_id": "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+          "transition": "opened"
+        },
+        "status_history": [
+          {
+            "at": "2026-12-16T06:56:05.000461Z",
+            "by": {
+              "display_name": "KaneAI explorer",
+              "kind": "agent",
+              "run_id": null
+            },
+            "record_id": null,
+            "run_id": "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+            "transition": "opened"
+          }
+        ],
+        "title": "Network error",
+        "unblock": ""
+      },
+      {
+        "candidate_id": null,
+        "category": "accessibility",
+        "confirmed": false,
+        "description": "On www.knotride.com/post-ride?date&from&to, 2 elements break the rule color-contrast.",
+        "feedback": [],
+        "id": "a73b004bf35b1cb689d7247feb51e61494d7ee1cf42c53ee84dc94e775a26829",
+        "kind": "accessibility",
+        "occ": {
+          "count": 3,
+          "latest_shot": {
+            "annotations": [],
+            "run_id": "01a27dc5-1f86-739e-96d7-7a7f09fcb6b0",
+            "screenshot": true,
+            "screenshot_size": {
+              "h": 1080,
+              "w": 1920
+            }
+          },
+          "runs": [
+            "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+            "01a27dc3-5a9d-78df-9771-4322badf9c4a",
+            "01a27dc5-1f86-739e-96d7-7a7f09fcb6b0"
+          ]
+        },
+        "severity": "medium",
+        "similar": [
+          {
+            "by": "subject",
+            "closeness": 1,
+            "finding_id": "116277039ffde72f1d0d3f5113a9aa5b7220e2ac90090c1f559704c253f570f2"
+          },
+          {
+            "by": "subject",
+            "closeness": 1,
+            "finding_id": "5a53a51f17e4dd02a1d059be655dd37661bac988efb0abc73440c366d1c3dc33"
+          },
+          {
+            "by": "subject",
+            "closeness": 1,
+            "finding_id": "a81e447d650021fa9c3a72447a20d8e766588ce398751ca20db78e86884dce9b"
+          },
+          {
+            "by": "subject",
+            "closeness": 1,
+            "finding_id": "f83e3536866669cc8909f8e7764704e48c505508faf969b60a065728aecce1f7"
+          }
+        ],
+        "status": "open",
+        "status_change": {
+          "at": "2026-12-16T06:55:41.726464Z",
+          "by": {
+            "display_name": "KaneAI explorer",
+            "kind": "agent",
+            "run_id": null
+          },
+          "record_id": null,
+          "run_id": "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+          "transition": "opened"
+        },
+        "status_history": [
+          {
+            "at": "2026-12-16T06:55:41.726464Z",
+            "by": {
+              "display_name": "KaneAI explorer",
+              "kind": "agent",
+              "run_id": null
+            },
+            "record_id": null,
+            "run_id": "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+            "transition": "opened"
+          }
+        ],
+        "title": "Elements must meet minimum color contrast ratio thresholds (2 elements on www.knotride.com/post-ride?date&from&to)",
+        "unblock": ""
+      },
+      {
+        "candidate_id": null,
+        "category": "accessibility",
+        "confirmed": false,
+        "description": "On www.knotride.com/signup, 1 element breaks the rule color-contrast.",
+        "feedback": [],
+        "id": "a81e447d650021fa9c3a72447a20d8e766588ce398751ca20db78e86884dce9b",
+        "kind": "accessibility",
+        "occ": {
+          "count": 2,
+          "latest_shot": {
+            "annotations": [],
+            "run_id": "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+            "screenshot": true,
+            "screenshot_size": {
+              "h": 1080,
+              "w": 1920
+            }
+          },
+          "runs": [
+            "01a23fe0-110e-7aba-aae2-c1537b040adb",
+            "01a27da1-0016-7d9b-8bbe-0823198fe8b1"
+          ]
+        },
+        "severity": "medium",
+        "similar": [
+          {
+            "by": "subject",
+            "closeness": 1,
+            "finding_id": "116277039ffde72f1d0d3f5113a9aa5b7220e2ac90090c1f559704c253f570f2"
+          },
+          {
+            "by": "subject",
+            "closeness": 1,
+            "finding_id": "5a53a51f17e4dd02a1d059be655dd37661bac988efb0abc73440c366d1c3dc33"
+          },
+          {
+            "by": "subject",
+            "closeness": 1,
+            "finding_id": "a73b004bf35b1cb689d7247feb51e61494d7ee1cf42c53ee84dc94e775a26829"
+          },
+          {
+            "by": "subject",
+            "closeness": 1,
+            "finding_id": "f83e3536866669cc8909f8e7764704e48c505508faf969b60a065728aecce1f7"
+          }
+        ],
+        "status": "open",
+        "status_change": {
+          "at": "2026-12-04T07:07:28.638627Z",
+          "by": {
+            "display_name": "KaneAI explorer",
+            "kind": "agent",
+            "run_id": null
+          },
+          "record_id": null,
+          "run_id": "01a23fe0-110e-7aba-aae2-c1537b040adb",
+          "transition": "opened"
+        },
+        "status_history": [
+          {
+            "at": "2026-12-04T07:07:28.638627Z",
+            "by": {
+              "display_name": "KaneAI explorer",
+              "kind": "agent",
+              "run_id": null
+            },
+            "record_id": null,
+            "run_id": "01a23fe0-110e-7aba-aae2-c1537b040adb",
+            "transition": "opened"
+          }
+        ],
+        "title": "Elements must meet minimum color contrast ratio thresholds (1 element on www.knotride.com/signup)",
+        "unblock": ""
+      },
+      {
+        "candidate_id": null,
+        "category": "accessibility",
+        "confirmed": false,
+        "description": "On www.knotride.com/post-ride?date&from&to, 4 elements break the rule button-name.",
+        "feedback": [],
+        "id": "b472a813ac95b5e3103c2ab81d58a0caea16fe54c0b757dcc363daca33f34c78",
+        "kind": "accessibility",
+        "occ": {
+          "count": 3,
+          "latest_shot": {
+            "annotations": [],
+            "run_id": "01a27dc5-1f86-739e-96d7-7a7f09fcb6b0",
+            "screenshot": true,
+            "screenshot_size": {
+              "h": 1080,
+              "w": 1920
+            }
+          },
+          "runs": [
+            "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+            "01a27dc3-5a9d-78df-9771-4322badf9c4a",
+            "01a27dc5-1f86-739e-96d7-7a7f09fcb6b0"
+          ]
+        },
+        "severity": "high",
+        "similar": [
+          {
+            "by": "subject",
+            "closeness": 1,
+            "finding_id": "b487ad260b6d96433044efdd17b0ee7f7d00825c92acc0f1958a810c39b6320f"
+          }
+        ],
+        "status": "open",
+        "status_change": {
+          "at": "2026-12-16T06:55:41.726464Z",
+          "by": {
+            "display_name": "KaneAI explorer",
+            "kind": "agent",
+            "run_id": null
+          },
+          "record_id": null,
+          "run_id": "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+          "transition": "opened"
+        },
+        "status_history": [
+          {
+            "at": "2026-12-16T06:55:41.726464Z",
+            "by": {
+              "display_name": "KaneAI explorer",
+              "kind": "agent",
+              "run_id": null
+            },
+            "record_id": null,
+            "run_id": "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+            "transition": "opened"
+          }
+        ],
+        "title": "Buttons must have discernible text (4 elements on www.knotride.com/post-ride?date&from&to)",
+        "unblock": ""
+      },
+      {
+        "candidate_id": null,
+        "category": "accessibility",
+        "confirmed": false,
+        "description": "On www.knotride.com/, 1 element breaks the rule button-name.",
+        "feedback": [],
+        "id": "b487ad260b6d96433044efdd17b0ee7f7d00825c92acc0f1958a810c39b6320f",
+        "kind": "accessibility",
+        "occ": {
+          "count": 2,
+          "latest_shot": {
+            "annotations": [],
+            "run_id": "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+            "screenshot": true,
+            "screenshot_size": {
+              "h": 1080,
+              "w": 1920
+            }
+          },
+          "runs": [
+            "01a23fe0-110e-7aba-aae2-c1537b040adb",
+            "01a27da1-0016-7d9b-8bbe-0823198fe8b1"
+          ]
+        },
+        "severity": "high",
+        "similar": [
+          {
+            "by": "subject",
+            "closeness": 1,
+            "finding_id": "b472a813ac95b5e3103c2ab81d58a0caea16fe54c0b757dcc363daca33f34c78"
+          }
+        ],
+        "status": "open",
+        "status_change": {
+          "at": "2026-12-04T07:07:05.323821Z",
+          "by": {
+            "display_name": "KaneAI explorer",
+            "kind": "agent",
+            "run_id": null
+          },
+          "record_id": null,
+          "run_id": "01a23fe0-110e-7aba-aae2-c1537b040adb",
+          "transition": "opened"
+        },
+        "status_history": [
+          {
+            "at": "2026-12-04T07:07:05.323821Z",
+            "by": {
+              "display_name": "KaneAI explorer",
+              "kind": "agent",
+              "run_id": null
+            },
+            "record_id": null,
+            "run_id": "01a23fe0-110e-7aba-aae2-c1537b040adb",
+            "transition": "opened"
+          }
+        ],
+        "title": "Buttons must have discernible text (1 element on www.knotride.com/)",
+        "unblock": ""
+      },
+      {
+        "candidate_id": null,
+        "category": "safety",
+        "confirmed": false,
+        "description": "The page sent POST https://www.google.com/g/collect?v=2&tid=G-JBMH23RK37&gtm=45je6ce1v9245236237za208zd9245236237xf1&_p=1797404055958&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACAC&cid=1582188548.1797404056&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=4&sr=800x600&uaa=x86&uab=64&uafvl=Not.A%252FBrand%3B24.0.0.0%7CChromium%3B158.0.8127.88&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616985~115938466~115938468~119793972~120213116~120385423~124706729~124706737~124896444&sid=REDACTED&sct=1&seg=0&dl=https%3A%2F%2Fwww.knotride.com%2Flogin&dt=Knot%20-%20Split%20rides.%20Stay%20safe.%20Save%20money.&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=979&gaf=1 during read-only lease 01M9YT2NM64FHMHNHCRECJ3V39 to a host outside the allowed domains; aborted at the browser and not counted against the lease. List the host with --allow-domain if the app needs it.",
+        "feedback": [],
+        "id": "dac6c2fa55d8160acb7d95c84920ec541d76a9a4db2d5c36e56fd70b58c6c290",
+        "kind": "policy",
+        "occ": {
+          "count": 14,
+          "latest_shot": {
+            "annotations": [],
+            "run_id": "01a27dc5-1f86-739e-96d7-7a7f09fcb6b0",
+            "screenshot": true,
+            "screenshot_size": {
+              "h": 1080,
+              "w": 1920
+            }
+          },
+          "runs": [
+            "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+            "01a27dc3-5a9d-78df-9771-4322badf9c4a",
+            "01a27dc5-1f86-739e-96d7-7a7f09fcb6b0"
+          ]
+        },
+        "severity": "info",
+        "similar": [],
+        "status": "open",
+        "status_change": {
+          "at": "2026-12-16T06:54:23.208973Z",
+          "by": {
+            "display_name": "KaneAI explorer",
+            "kind": "agent",
+            "run_id": null
+          },
+          "record_id": null,
+          "run_id": "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+          "transition": "opened"
+        },
+        "status_history": [
+          {
+            "at": "2026-12-16T06:54:23.208973Z",
+            "by": {
+              "display_name": "KaneAI explorer",
+              "kind": "agent",
+              "run_id": null
+            },
+            "record_id": null,
+            "run_id": "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+            "transition": "opened"
+          }
+        ],
+        "title": "POST to unlisted host www.google.com blocked by the read-only gate (/g/collect)",
+        "unblock": ""
+      },
+      {
+        "candidate_id": null,
+        "category": "accessibility",
+        "confirmed": false,
+        "description": "On www.knotride.com/login, 1 element breaks the rule color-contrast.",
+        "feedback": [],
+        "id": "f83e3536866669cc8909f8e7764704e48c505508faf969b60a065728aecce1f7",
+        "kind": "accessibility",
+        "occ": {
+          "count": 3,
+          "latest_shot": {
+            "annotations": [],
+            "run_id": "01a27dc3-5a9d-78df-9771-4322badf9c4a",
+            "screenshot": true,
+            "screenshot_size": {
+              "h": 1080,
+              "w": 1920
+            }
+          },
+          "runs": [
+            "01a23fe0-110e-7aba-aae2-c1537b040adb",
+            "01a27da1-0016-7d9b-8bbe-0823198fe8b1",
+            "01a27dc3-5a9d-78df-9771-4322badf9c4a"
+          ]
+        },
+        "severity": "medium",
+        "similar": [
+          {
+            "by": "subject",
+            "closeness": 1,
+            "finding_id": "116277039ffde72f1d0d3f5113a9aa5b7220e2ac90090c1f559704c253f570f2"
+          },
+          {
+            "by": "subject",
+            "closeness": 1,
+            "finding_id": "5a53a51f17e4dd02a1d059be655dd37661bac988efb0abc73440c366d1c3dc33"
+          },
+          {
+            "by": "subject",
+            "closeness": 1,
+            "finding_id": "a73b004bf35b1cb689d7247feb51e61494d7ee1cf42c53ee84dc94e775a26829"
+          },
+          {
+            "by": "subject",
+            "closeness": 1,
+            "finding_id": "a81e447d650021fa9c3a72447a20d8e766588ce398751ca20db78e86884dce9b"
+          }
+        ],
+        "status": "open",
+        "status_change": {
+          "at": "2026-12-04T07:07:35.395865Z",
+          "by": {
+            "display_name": "KaneAI explorer",
+            "kind": "agent",
+            "run_id": null
+          },
+          "record_id": null,
+          "run_id": "01a23fe0-110e-7aba-aae2-c1537b040adb",
+          "transition": "opened"
+        },
+        "status_history": [
+          {
+            "at": "2026-12-04T07:07:35.395865Z",
+            "by": {
+              "display_name": "KaneAI explorer",
+              "kind": "agent",
+              "run_id": null
+            },
+            "record_id": null,
+            "run_id": "01a23fe0-110e-7aba-aae2-c1537b040adb",
+            "transition": "opened"
+          }
+        ],
+        "title": "Elements must meet minimum color contrast ratio thresholds (1 element on www.knotride.com/login)",
+        "unblock": ""
+      }
+    ]
+  }
+}

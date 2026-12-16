@@ -397,3 +397,11 @@ B8 (optimistic decline that never saves) re-applied. Only the decline test (t-79
 - **[file, critical] The bug classifier does not use the run's own earlier passed assertions as evidence.** "X verified true at step 5, X false at step 7 with no test action on X in between" should classify as an app persistence bug, every time.
 - Cost of the experiment: 3 solo runs at 20–90 credits each (heal off: 82 s, 22 credits; heal on: 164 s, 79 credits).
 - Removed the ineffective rule (keeps the context comparable across cycles). Reverted B8.
+
+## Cycle 040: site-wide typography (Fraunces serif for all h1–h3, base font 15px → 17px)
+A rebrand-style change touching every page: headings switch to a serif display face, and all rem-based sizes grow about 13%, so cards are taller and more content sits below the fold at 1920×1080. V1 (cycle 001, a font swap) caused one false alarm from replay timing.
+- **Prediction:** functionally ignored (text-based locators), maybe a few scroll-related heals where content moved below the fold. Steady-state cost if so.
+- **Run: 24/25.** 1,033 s, 771 credits. **Typography ignored**: no failure or heal mentions fonts or layout. Two incidental heals (profile choices 203 s, past-date calendar 195 s) recur in most runs regardless of the change. Combined with V1–V5 and L6, **Kane has now ignored 7/7 purely visual changes.**
+  - The one failure is the **parallel count race I left in at cycle 030**. Decline test baseline "4 pending" (Ava already approved by the accept test), then "2" after the decline: the accept test's effect landed inside the decline window. Heal restarted on consumed state, found no Liam, and the verdict said "reset or seed the test account" (`automation_bug` 0.97).
+  - That test has now failed for a non-product reason in 033, 038 and 040, and for a product reason (B8) in 037/039 with the same "seed" wording. **A flaky test plus a misfiling verdict means its real catches look exactly like its noise.** That's the realistic way teams learn to ignore a test.
+- Kept the typography (a real product change). Next: fix the race at the test level.

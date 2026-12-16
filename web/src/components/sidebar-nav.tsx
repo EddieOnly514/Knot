@@ -93,7 +93,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                     "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200",
                     isActive
                       ? "bg-[#0052FF] text-white shadow-sm"
-                      : "text-zinc-600 hover:bg-blue-50/60 hover:text-zinc-900",
+                      : "text-zinc-600 hover:bg-indigo-50/60 hover:text-zinc-900",
                   ].join(" ")}
                 >
                   <Icon className={[
@@ -126,7 +126,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           >
             <Avatar className="h-9 w-9">
               <AvatarImage src={profile?.photo_url || undefined} />
-              <AvatarFallback className="bg-blue-50 text-sm font-medium text-blue-600">
+              <AvatarFallback className="bg-indigo-50 text-sm font-medium text-indigo-600">
                 {profile?.first_name?.[0] || "U"}
               </AvatarFallback>
             </Avatar>

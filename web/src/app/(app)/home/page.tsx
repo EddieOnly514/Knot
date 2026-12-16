@@ -113,7 +113,7 @@ function RequestCard({
 
   return (
     <Card
-      className={`cursor-pointer border bg-white shadow-sm transition-shadow hover:shadow-md ${isIncoming ? "border-blue-200" : "border-amber-200/80"
+      className={`cursor-pointer border bg-white shadow-sm transition-shadow hover:shadow-md ${isIncoming ? "border-indigo-200" : "border-amber-200/80"
         }`}
       onClick={onOpenDetails}
     >
@@ -129,7 +129,7 @@ function RequestCard({
             <AvatarImage src={request.requester_photo || undefined} />
             <AvatarFallback
               className={`text-sm font-medium ${isIncoming
-                ? "bg-blue-50 text-blue-600"
+                ? "bg-indigo-50 text-indigo-600"
                 : "bg-amber-50 text-amber-600"
                 }`}
             >
@@ -179,7 +179,7 @@ function RequestCard({
                 </Button>
                 <Button
                   size="sm"
-                  className="h-8 min-h-[36px] flex-1 rounded-lg px-3 bg-blue-600 text-xs font-medium text-white hover:bg-blue-700 touch-manipulation sm:h-8 sm:min-h-0 sm:flex-initial"
+                  className="h-8 min-h-[36px] flex-1 rounded-lg px-3 bg-indigo-600 text-xs font-medium text-white hover:bg-indigo-700 touch-manipulation sm:h-8 sm:min-h-0 sm:flex-initial"
                   onClick={onPrimary}
                   disabled={busy}
                 >
@@ -291,7 +291,7 @@ function SuggestedMatchCard({
         <div className="flex items-start gap-3">
           <Avatar className="h-10 w-10">
             <AvatarImage src={match.photo_url || undefined} />
-            <AvatarFallback className="bg-blue-50 text-sm font-medium text-blue-600">
+            <AvatarFallback className="bg-indigo-50 text-sm font-medium text-indigo-600">
               {match.first_name?.[0] || "U"}
             </AvatarFallback>
           </Avatar>
@@ -347,7 +347,7 @@ function SuggestedMatchCard({
             View Profile
           </Button>
           <Button
-            className="h-9 rounded-full bg-blue-600 text-xs font-semibold text-white hover:bg-blue-700"
+            className="h-9 rounded-full bg-indigo-600 text-xs font-semibold text-white hover:bg-indigo-700"
             onClick={onConnect}
             disabled={requesting}
           >
@@ -753,7 +753,7 @@ export default function HomePage() {
         <div className="flex items-center gap-3 min-w-0">
           <Avatar className="h-11 w-11 shrink-0">
             <AvatarImage src={profile?.photo_url || undefined} />
-            <AvatarFallback className="bg-blue-50 text-sm font-medium text-blue-600">
+            <AvatarFallback className="bg-indigo-50 text-sm font-medium text-indigo-600">
               {profile?.first_name?.[0] || "U"}
             </AvatarFallback>
           </Avatar>
@@ -798,7 +798,7 @@ export default function HomePage() {
                 {ridesShared} {ridesShared === 1 ? "Trip" : "Trips"}
               </p>
             </div>
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
               <Car className="h-5 w-5" />
             </div>
           </CardContent>
@@ -826,7 +826,7 @@ export default function HomePage() {
           </h2>
           <Button
             variant="ghost"
-            className="h-9 px-3 text-sm text-blue-600 hover:bg-blue-50 hover:text-blue-700"
+            className="h-9 px-3 text-sm text-indigo-600 hover:bg-indigo-50 hover:text-indigo-700"
             onClick={() => router.push("/history")}
           >
             View History
@@ -835,7 +835,7 @@ export default function HomePage() {
 
         {(loadingRides || loadingRequests) && user && (
           <div className="flex justify-center py-8">
-            <Loader2 className="h-5 w-5 animate-spin text-blue-500" />
+            <Loader2 className="h-5 w-5 animate-spin text-indigo-500" />
           </div>
         )}
 
@@ -1031,7 +1031,7 @@ export default function HomePage() {
 
             {loadingMatches && (
               <div className="flex justify-center py-6">
-                <Loader2 className="h-5 w-5 animate-spin text-blue-500" />
+                <Loader2 className="h-5 w-5 animate-spin text-indigo-500" />
               </div>
             )}
 
@@ -1159,7 +1159,7 @@ export default function HomePage() {
                 <h2 className="text-base font-semibold text-zinc-900">
                   Incoming Requests
                 </h2>
-                <Badge className="border-0 bg-blue-50 text-xs font-medium text-blue-700">
+                <Badge className="border-0 bg-indigo-50 text-xs font-medium text-indigo-700">
                   {requests.filter((r) => r.direction === "incoming" && r.status === "pending" && r.ride_status !== "completed").length} pending
                 </Badge>
               </div>
@@ -1262,7 +1262,7 @@ export default function HomePage() {
                       Decline
                     </Button>
                     <Button
-                      className="w-full sm:w-auto bg-blue-600 text-white hover:bg-blue-700"
+                      className="w-full sm:w-auto bg-indigo-600 text-white hover:bg-indigo-700"
                       onClick={() => {
                         handleRespond(rideRequestDetail.id, "accepted");
                         setRideRequestDetail(null);

@@ -186,7 +186,7 @@ function OnboardingContent() {
             <main className="max-w-lg mx-auto px-4 py-10 space-y-6">
                 {/* Header */}
                 <div className="text-center space-y-2">
-                    <h1 className="text-3xl font-semibold text-blue-600">
+                    <h1 className="text-3xl font-semibold text-indigo-600">
                         Knot
                     </h1>
                     <p className="text-xs text-zinc-400">
@@ -200,9 +200,9 @@ function OnboardingContent() {
                 {/* Avatar preview */}
                 <div className="flex justify-center">
                     <div className="relative">
-                        <Avatar className="w-24 h-24 border-2 border-blue-200 bg-white shadow-md">
+                        <Avatar className="w-24 h-24 border-2 border-indigo-200 bg-white shadow-md">
                             <AvatarImage src={profile?.photo_url || undefined} />
-                            <AvatarFallback className="bg-blue-50 text-blue-600 text-2xl font-semibold">
+                            <AvatarFallback className="bg-indigo-50 text-indigo-600 text-2xl font-semibold">
                                 {firstName?.[0] || user?.email?.[0]?.toUpperCase() || "U"}
                             </AvatarFallback>
                         </Avatar>
@@ -210,7 +210,7 @@ function OnboardingContent() {
                             type="button"
                             onClick={handleAvatarClick}
                             disabled={avatarUploading}
-                            className="absolute -right-1 -bottom-1 flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 text-white shadow hover:bg-blue-700 disabled:opacity-60"
+                            className="absolute -right-1 -bottom-1 flex h-7 w-7 items-center justify-center rounded-full bg-indigo-600 text-white shadow hover:bg-indigo-700 disabled:opacity-60"
                         >
                             {avatarUploading ? (
                                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -292,7 +292,7 @@ function OnboardingContent() {
                                 value={bio}
                                 onChange={(e) => setBio(e.target.value.slice(0, 240))}
                                 placeholder="A short bio so riders know who they're sharing a ride with."
-                                className="w-full min-h-[80px] rounded-md border border-zinc-200 bg-white px-3 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1"
+                                className="w-full min-h-[80px] rounded-md border border-zinc-200 bg-white px-3 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-1"
                                 maxLength={240}
                             />
                             <p className="mt-1 text-[11px] text-zinc-400">{bio.length}/240</p>
@@ -363,7 +363,7 @@ function OnboardingContent() {
                 {/* Submit */}
                 <Button
                     size="lg"
-                    className="w-full h-12 bg-blue-600 hover:bg-blue-700 text-sm font-semibold shadow"
+                    className="w-full h-12 bg-indigo-600 hover:bg-indigo-700 text-sm font-semibold shadow"
                     onClick={handleComplete}
                     disabled={saving}
                 >

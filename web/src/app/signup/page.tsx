@@ -209,7 +209,7 @@ export default function SignupPage() {
     >
       <div className="w-full max-w-md space-y-6">
         <div className="text-center space-y-1">
-          <h1 className="text-3xl font-semibold tracking-tight text-blue-600">
+          <h1 className="text-3xl font-semibold tracking-tight text-indigo-600">
             Knot
           </h1>
           <p className="text-sm text-zinc-500">

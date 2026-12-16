@@ -35,7 +35,7 @@
     "description": "Optional bio of no more than 240 characters for the complete-profile readback test."
   },
   "app_invalid_email": {
-    "value": "",
+    "value": "rider@knot",
     "secret": false,
     "description": "A test address accepted by browser type=email validation but rejected by Knot's application email validation; must not belong to an existing account."
   }

@@ -11,7 +11,7 @@ id="$1"; label="$2"
 "$ROOT/kane/loop/stack.sh" seed >/dev/null
 live=$(python3 "$ROOT/kane/loop/live_tests.py" --prune)
 echo "live tests: $live"
-"$ROOT/kane/loop/k.sh" "$id" "run-$label" testrun run --from-context "$live" --parallel 3 --headless \
+"$ROOT/kane/loop/k.sh" "$id" "run-$label" testrun run --from-context "$live" --parallel 4 --headless \
   --on-failure continue --agent --name "c$id-$label" || true
 f=$(ls -t "$ROOT"/kane/runs/"$id"/*-run-"$label".ndjson | head -1)
 python3 "$ROOT/kane/loop/results.py" "$f"

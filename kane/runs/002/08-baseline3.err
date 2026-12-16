@@ -1,2 +1,23 @@
 Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
 
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+
+coverage: 61% across this folder's 5 use-cases, from this run's tests
+  this run reached 5 use-cases: 23 criteria passed, 20 failed
+
+Evidence — view locally:
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/b9c73986-7495-4156-835d-442ffd4056b1.evidence   # execution
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/b9c73986-7495-4156-835d-442ffd4056b1.evidence   # .testmuai/tests/complete-profile-choices-persist-on-the-rider-profile-2_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/b9c73986-7495-4156-835d-442ffd4056b1.evidence   # .testmuai/tests/five-character-password-signup-is-refused-3_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/b9c73986-7495-4156-835d-442ffd4056b1.evidence   # .testmuai/tests/first-name-only-setup-uses-defaults-and-reaches-home-2_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/b9c73986-7495-4156-835d-442ffd4056b1.evidence   # .testmuai/tests/invalid-email-signup-shows-the-prescribed-error-3_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/b9c73986-7495-4156-835d-442ffd4056b1.evidence   # .testmuai/tests/fresh-rider-signup-reaches-onboarding-3_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/b9c73986-7495-4156-835d-442ffd4056b1.evidence   # .testmuai/tests/missing-first-name-rejects-profile-setup-2_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/b9c73986-7495-4156-835d-442ffd4056b1.evidence   # .testmuai/tests/registered-email-signup-shows-an-error-3_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/b9c73986-7495-4156-835d-442ffd4056b1.evidence   # .testmuai/tests/wrong-password-keeps-a-returning-rider-signed-out-3_test.md (authored)

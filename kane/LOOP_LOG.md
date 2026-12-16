@@ -416,3 +416,11 @@ A rebrand-style change touching every page: headings switch to a serif display f
   - required-omissions failed with the known replay defect (cycle 018): "could not compare that count because the earlier baseline was not available". Replay skips value-storing steps, then heal (488 s) still can't get the baseline. `automation_bug` 0.98, correct.
 - Sumo, hourly kane-cli credits: 14h 2,441, 15h 2,066. About **23.5k credits today**; continuous looping runs at about 2.1–2.5k credits per hour.
 - Reverted B10.
+
+## Cycle 042: re-inject B9 and B8 against the race-free decline test (t-81), solo
+Is the misfiling caused by the old test's design (the count race), or by the classifier?
+- **B9 (stale count), solo, heal off:** step 4 "Liam absent and the count equals the visible rows" = **False**. Exact detection in 40 s, but **no verdict was produced at all** (no `test_md_bug_verdict` in the session or the stream). The report shows a bare FAIL with no explanation.
+- **B8 (decline never saved), solo, heal on:** the first attempt failed step 4 (a render-timing blip). Heal re-ran: step 4 **True** (Liam gone, count = rows), Messages has no Liam group (True), reopen /matches: "Liam B. has not returned" = **False**. The screenshot at that check (`runs/042/b8-liam-back-at-final-check.jpg`) shows **Liam B. back, 5 pending**; DB: Liam = pending.
+  - Verdict: `automation_bug` (**0.96**), category `config_issue`, title "**Final absence assertion is inverted**": "its final check treated the confirmed absence of Liam B. as a failure". That's false: Liam was *present*, in Kane's own screenshot.
+- **B8 misfile count: 5/5** across two different test designs, parallel or solo, heal on or off, with or without a context rule. Each time the explanation is different (wrong card clicked → left in list → checked too early → seed data → inverted assertion) and always confident (0.84–0.98). **The classifier invents a test-side cause for "action took effect, then the effect reverted", and none of the user-side levers change that.**
+- Reverted both.

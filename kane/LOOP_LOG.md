@@ -257,3 +257,13 @@ Prediction: S1 heals quietly (the button is found by role and context), and mayb
 - Cost: heal on 6 tests (197–778 s each) for a change that, as far as Kane reported, changed nothing.
 
 ## Cycle 024: spec v7 (R2.1 → "Finish setup") + reconcile; latency hack removed
+- **Reconcile v7:** replaced exactly the 3 uc-4 tests whose steps named "Complete Setup" (→ t-64/65/66, "submit Finish setup"). The uc-5 dashboard test, which also goes through onboarding but doesn't name the button, was left alone, which is correct.
+- **Run: 20/22.** 631 s, 476 credits.
+  - **[file] Assertion polarity flip, second instance.** The new missing-first-name test says "assert the First name field **is invalid**". Kane compiled the query "whether the First name field is **valid**", read `true` (the field carries `aria-invalid="true"`), compared it to `false` and failed. Cycle 010 had the same inversion during heal. This one happened on first authoring.
+  - required-omissions: "no password value for the required password step" on replay. That's the stored-variable replay loss again.
+
+## Cycle 025: an intermittent backend failure. The first onboarding save per page load fails ("Something went wrong. Please try again."), and a retry succeeds
+Modeled on a real race (the session token isn't ready right after signup). Every rider who onboards sees one failure before it works. R2.6 says "if a first name is given, the profile is saved". Prediction: heal clicks "Finish setup" a second time and the tests pass, so the failure is masked.
+- **Run: 21/22.** 1,036 s, 834 credits. **The intermittent save failure was masked, as predicted.** Every onboarding-path test passed after heal. In first-name-only, the replay clicked "Finish setup" (the injected failure fired), the check failed, heal re-authored, and its own "Clicking Finish setup to complete onboarding" succeeded. "Something went wrong" appears nowhere in the session log or the verdicts. **[file] Heal retries absorb flaky backends.** A save that fails for 100% of riders on the first try produced a green run, with nothing in the run that says "the first attempt failed and a retry fixed it".
+- **[file] A false `application_issue` (0.94):** "The ride form accepted a departure time that the scenario selected as already past". The DB shows the posted window was 11:15–11:45 (11:30 ±15 min), created at 11:36:48, so the window had not passed and Knot was right to accept it. The agent's step even says "whose *full* departure window has already passed", and then it ignored the ±15 min. Kane blamed the app for its own clock reasoning.
+- Summary of this cycle: Kane missed the real bug (masked by heal) and reported a fake one, both with confidence.

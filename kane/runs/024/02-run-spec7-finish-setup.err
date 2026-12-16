@@ -1,0 +1,18 @@
+Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
+
+[lock] run not committed (commit did not land); discarding playground lock
+warn: discardLock failed: other (HTTP 409): Playground session has expired — call /playground to start a new session
+[lock] run not committed (commit did not land); discarding playground lock
+warn: discardLock failed: other (HTTP 409): Playground session has expired — call /playground to start a new session
+[lock] run not committed (failed); discarding playground lock
+[lock] run not committed (commit did not land); discarding playground lock
+warn: discardLock failed: other (HTTP 409): Playground session has expired — call /playground to start a new session
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+
+coverage: 83% across this folder's 6 use-cases, from this run's tests
+  this run reached 6 use-cases: 87 criteria passed, 17 failed
+
+Evidence — view locally:
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/c958c9c3-6a26-4e98-ab0d-534a1ef8f81e.evidence   # execution
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/c958c9c3-6a26-4e98-ab0d-534a1ef8f81e.evidence   # .testmuai/tests/missing-first-name-rejects-profile-setup-with-persistent-2_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/c958c9c3-6a26-4e98-ab0d-534a1ef8f81e.evidence   # .testmuai/tests/complete-profile-choices-persist-after-setup-2_test.md (authored)

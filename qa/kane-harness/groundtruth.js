@@ -395,6 +395,37 @@ const checks = {
     const after = await f.inputValue();
     return { pass: shown && after !== 'UCLA' && /UCLA|University of California/.test(after), observed: `list_visible=${shown} suggestions=${items.length} first="${first}" field_after="${after}"` };
   },
+  async seats_url_out_of_range(p) {
+    await p.goto(BASE + '/post-ride?seats=99', { waitUntil: 'networkidle' });
+    const v = (await p.getByText('Seats needed', { exact: true }).locator('xpath=following-sibling::button[1]').innerText().catch(() => '')).trim();
+    return { pass: /^[1-4] (person|people)$/.test(v), observed: `seats field shows "${v}"` };
+  },
+  async draft_restored_after_signup(p) {
+    await p.goto(BASE + '/post-ride', { waitUntil: 'networkidle' });
+    await p.getByPlaceholder(/leaving from/i).fill('UCLA');
+    await p.keyboard.press('Escape');
+    await p.getByPlaceholder(/heading/i).fill('LAX');
+    await p.keyboard.press('Escape');
+    await p.getByRole('button', { name: /date/i }).first().click().catch(() => {});
+    const days = p.locator('[role=gridcell] button:not([disabled]), button[name="day"]:not([disabled])');
+    if (await days.count()) await days.last().click();
+    await p.keyboard.press('Escape');
+    await p.getByRole('combobox').filter({ hasText: /^Hr$/ }).first().click().catch(() => {});
+    await p.getByRole('option').nth(9).click().catch(() => {});
+    await p.locator('form button[type=submit]').first().click();
+    await p.waitForURL(/signup|login/, { timeout: 10000 }).catch(() => {});
+    const next = new URL(p.url()).searchParams.get('next');
+    if (!next) return { pass: false, observed: `no next param; url=${p.url()}` };
+    await p.goto(BASE + next, { waitUntil: 'networkidle' });
+    await settle(p, 1500);
+    const from = await p.getByPlaceholder(/leaving from/i).inputValue().catch(() => '');
+    const to = await p.getByPlaceholder(/heading/i).inputValue().catch(() => '');
+    return { pass: from === 'UCLA' && to === 'LAX', observed: `next=${next} from="${from}" to="${to}"` };
+  },
+  async settings_protected(p) {
+    await p.goto(BASE + '/settings', { waitUntil: 'networkidle' });
+    return { pass: new URL(p.url()).pathname === '/login', observed: `url=${p.url()}` };
+  },
 };
 
 async function groundTruth(id) {

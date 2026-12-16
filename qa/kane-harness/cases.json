@@ -1,215 +1,233 @@
 [
- {
-  "id": "landing_post_empty",
-  "feature": "Landing / quick post",
-  "url": "https://www.knotride.com",
-  "objective": "Without filling any field, click the 'Post a ride' button in the hero form. Verify that an error message asking the user to enter where they are leaving from and going to appears, and that the page URL is still the homepage."
- },
- {
-  "id": "landing_post_filled",
-  "feature": "Landing / quick post",
-  "url": "https://www.knotride.com",
-  "objective": "In the hero form type 'UCLA' in the From field and 'LAX' in the To field, then click 'Post a ride'. Report the URL you end up on and verify the user is taken to a page where they can sign in or sign up to finish posting the ride."
- },
- {
-  "id": "landing_how_it_works",
-  "feature": "Landing / navigation",
-  "url": "https://www.knotride.com",
-  "objective": "Click 'How it works' in the top navigation. Verify the page scrolls to a section that explains how Knot works in steps."
- },
- {
-  "id": "landing_cta_get_started",
-  "feature": "Landing / navigation",
-  "url": "https://www.knotride.com",
-  "objective": "Scroll to the bottom of the homepage and click the 'Get Started' link. Verify the browser navigates to the /login page."
- },
- {
-  "id": "login_empty_disabled",
-  "feature": "Auth / login",
-  "url": "https://www.knotride.com/login",
-  "objective": "Without typing anything, verify that the email 'Sign in' button is disabled."
- },
- {
-  "id": "login_wrong_password",
-  "feature": "Auth / login",
-  "url": "https://www.knotride.com/login",
-  "objective": "Type 'kane.harness.nobody@example.com' as email and 'WrongPass123!' as password, click Sign in. Verify an error message about invalid login credentials is shown and the user stays on /login."
- },
- {
-  "id": "signup_invalid_email",
-  "feature": "Auth / signup",
-  "url": "https://www.knotride.com/signup",
-  "objective": "Type 'not-an-email' as the email and 'Password123!' as the password. Verify the sign up button stays disabled."
- },
- {
-  "id": "protected_redirect",
-  "feature": "Auth / route guard",
-  "url": "https://www.knotride.com/matches",
-  "objective": "Verify that a signed-out visitor opening /matches is redirected to the /login page."
- },
- {
-  "id": "waitlist_empty_submit",
-  "feature": "Waitlist",
-  "url": "https://www.knotride.com/waitlist",
-  "objective": "Without filling any field, click the button that submits the waitlist form. Verify the form is not submitted and the user is told which field is required."
- },
- {
-  "id": "post_ride_page_signed_out",
-  "feature": "Post ride (public)",
-  "url": "https://www.knotride.com/post-ride",
-  "objective": "Fill From with 'UCLA' and To with 'LAX', pick any date in the future and any departure time, then submit the form. Report what happens and verify a signed-out user is asked to sign in or sign up to finish."
- },
- {
-  "id": "legal_pages",
-  "feature": "Legal",
-  "url": "https://www.knotride.com",
-  "objective": "Click the 'Privacy' link in the footer and verify a privacy policy page loads with a heading, then go back and click 'Terms' and verify a terms of service page loads with a heading."
- },
- {
-  "id": "not_found_page",
-  "feature": "Errors",
-  "url": "https://www.knotride.com/this-page-does-not-exist",
-  "objective": "Verify the page tells the user it could not be found and offers a link back to the homepage."
- },
- {
-  "id": "mobile_landing",
-  "feature": "Responsive",
-  "url": "https://www.knotride.com",
-  "window": "390x844",
-  "objective": "On this small mobile-sized window verify the hero form fields (From, To, date, passengers) and the 'Post a ride' button are all visible without horizontal scrolling, and that the Login and Sign up links are reachable."
- },
- {
-  "id": "waitlist_valid_submit",
-  "feature": "Waitlist",
-  "url": "https://www.knotride.com/waitlist",
-  "objective": "Note the number of students shown as having joined early access. Then choose 'UCLA' as school, type 'kane.harness+qa@example.edu' as email, choose 'LAX' as airport and submit the waitlist form. Verify a success message confirms the user is on the waitlist."
- },
- {
-  "id": "post_ride_same_from_to",
-  "feature": "Post ride (public)",
-  "url": "https://www.knotride.com/post-ride",
-  "objective": "Type 'LAX' in both the From and the To fields, pick any future date and any departure time, then submit. Verify the site tells the user that the starting point and destination must be different and does not continue to sign up."
- },
- {
-  "id": "post_ride_note_limit",
-  "feature": "Post ride (public)",
-  "url": "https://www.knotride.com/post-ride",
-  "objective": "Type a note of 350 characters (repeat 'abcdefghij' 35 times) into the notes field for your ride buddy. Verify the field keeps at most 300 characters and the counter under it reads 300/300."
- },
- {
-  "id": "tablet_landing",
-  "feature": "Responsive",
-  "url": "https://www.knotride.com",
-  "window": "768x1024",
-  "objective": "On this tablet-sized window verify the hero form (From, To, date, passengers, 'Post a ride') is fully visible without horizontal scrolling and the top navigation shows Login and Sign up."
- },
- {
-  "id": "today_date_selectable",
-  "feature": "Landing / quick post",
-  "url": "https://www.knotride.com",
-  "objective": "Open the date picker in the hero form and verify that today's date can be selected, so a user can post a ride for later today."
- },
- {
-  "id": "post_ride_past_date_url",
-  "feature": "Post ride (public)",
-  "url": "https://www.knotride.com/post-ride?from=UCLA&to=LAX&date=2020-01-01",
-  "objective": "This form opens prefilled with a date in January 2020. Without changing the date, pick any departure time and submit. Verify the site refuses the ride because the date is in the past and does not continue to sign up."
- },
- {
-  "id": "hero_to_post_ride_carryover",
-  "feature": "Landing / quick post",
-  "url": "https://www.knotride.com",
-  "objective": "In the hero form type 'UCLA' as From and 'LAX' as To, pick the last selectable date shown in the date picker, choose 3 passengers, then click 'Post a ride'. Verify the next page shows From UCLA, To LAX, the same date you picked and 3 seats."
- },
- {
-  "id": "post_ride_back_preserves",
-  "feature": "Post ride (public)",
-  "url": "https://www.knotride.com/post-ride",
-  "objective": "Fill From 'UCLA' and To 'LAX', pick any future date and any departure time, and submit. When the sign-up page appears, use the browser Back button. Verify the post-ride form still shows UCLA and LAX so the user does not have to retype them."
- },
- {
-  "id": "login_forgot_password",
-  "feature": "Auth / login",
-  "url": "https://www.knotride.com/login",
-  "objective": "Verify the login page offers a way for a user who forgot their password to reset it (a 'Forgot password' link or similar)."
- },
- {
-  "id": "emoji_rtl_input",
-  "feature": "Landing / quick post",
-  "url": "https://www.knotride.com",
-  "objective": "In the hero form type '\ud83d\ude97 \u062c\u0627\u0645\u0639\u0629 UCLA' in From and 'LAX \u2708\ufe0f' in To (dismiss any suggestion list without choosing an option), then click 'Post a ride'. Verify the next page shows exactly those two values in the From and To fields."
- },
- {
-  "id": "keyboard_login",
-  "feature": "Auth / login",
-  "url": "https://www.knotride.com/login",
-  "objective": "Using only the keyboard (Tab and typing, no mouse clicks), move focus to the email field, type 'kane.harness@example.com', Tab to the password field and type 'Password123!'. Verify the email Sign in button is now enabled and can be reached with Tab."
- },
- {
-  "id": "privacy_contact_email",
-  "feature": "Legal",
-  "url": "https://www.knotride.com/privacy",
-  "objective": "Find the email address this privacy policy gives for privacy questions or data requests. Verify that the email's domain is the same as the domain of the website you are on."
- },
- {
-  "id": "waitlist_other_school_blank",
-  "feature": "Waitlist",
-  "url": "https://www.knotride.com/waitlist",
-  "objective": "Choose 'Other' as the school but leave the school name box empty, type 'kane.harness+qa@example.edu' as email, choose 'LAX' as airport and submit. Verify the user is asked to type their school name and the form is not sent."
- },
- {
-  "id": "post_ride_double_submit",
-  "feature": "Post ride (public)",
-  "url": "https://www.knotride.com/post-ride",
-  "objective": "Fill From 'UCLA' and To 'LAX', pick any future date and any departure time, then click the submit button twice very quickly. Verify the user ends on a single sign-up page and only one message is shown (no duplicate submissions or duplicate messages)."
- },
- {
-  "id": "signup_password_hint",
-  "feature": "Auth / signup",
-  "url": "https://www.knotride.com/signup",
-  "objective": "Type 'kane.harness@example.com' as email and '1' as password, but do not submit. Verify the page tells the user what the password must be (for example a minimum length) before they submit."
- },
- {
-  "id": "waitlist_non_edu",
-  "feature": "Waitlist",
-  "url": "https://www.knotride.com/waitlist",
-  "objective": "Choose 'UCLA' as school, type 'kane.harness.qa@gmail.com' as email (not a school address), choose 'LAX' as airport and submit. Verify the site asks for a school (.edu) email address instead of accepting the personal email."
- },
- {
-  "id": "xss_url_params",
-  "feature": "Security",
-  "url": "https://www.knotride.com/post-ride?from=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E&to=%3Cscript%3Ealert(2)%3C%2Fscript%3E",
-  "objective": "This page was opened with HTML/script code in its From and To URL parameters. Verify no alert dialog appears and the From and To fields show the code as plain text rather than running it."
- },
- {
-  "id": "google_signin",
-  "feature": "Auth / login",
-  "url": "https://www.knotride.com/login",
-  "objective": "Click 'Sign in with Google'. Verify the user is taken to Google's sign-in page (accounts.google.com)."
- },
- {
-  "id": "signup_login_link",
-  "feature": "Auth / signup",
-  "url": "https://www.knotride.com/signup",
-  "objective": "Verify the sign-up page offers a link for users who already have an account, and that clicking it opens the /login page."
- },
- {
-  "id": "custom_flex_over_max",
-  "feature": "Post ride (public)",
-  "url": "https://www.knotride.com/post-ride?from=UCLA&to=LAX",
-  "objective": "Pick any future date and any departure time. Under flexibility choose 'Custom (hr)' and type 50 into the hours box, then submit. Verify the form refuses a flexibility above 24 hours and does not continue to sign up."
- },
- {
-  "id": "mobile_post_ride",
-  "feature": "Responsive",
-  "url": "https://www.knotride.com/post-ride",
-  "window": "390x844",
-  "objective": "On this small mobile-sized window verify the post-ride form has no horizontal scrolling and that the From, To, date and departure time fields and the submit button can all be reached by scrolling down."
- },
- {
-  "id": "address_suggestions",
-  "feature": "Post ride (public)",
-  "url": "https://www.knotride.com/post-ride",
-  "objective": "Type 'UCLA' into the From field. Verify a list of place suggestions appears, then choose the first suggestion and verify the From field is filled with that place (it may show the place's full name)."
- }
+  {
+    "id": "landing_post_empty",
+    "feature": "Landing / quick post",
+    "url": "https://www.knotride.com",
+    "objective": "Without filling any field, click the 'Post a ride' button in the hero form. Verify that an error message asking the user to enter where they are leaving from and going to appears, and that the page URL is still the homepage."
+  },
+  {
+    "id": "landing_post_filled",
+    "feature": "Landing / quick post",
+    "url": "https://www.knotride.com",
+    "objective": "In the hero form type 'UCLA' in the From field and 'LAX' in the To field, then click 'Post a ride'. Report the URL you end up on and verify the user is taken to a page where they can sign in or sign up to finish posting the ride."
+  },
+  {
+    "id": "landing_how_it_works",
+    "feature": "Landing / navigation",
+    "url": "https://www.knotride.com",
+    "objective": "Click 'How it works' in the top navigation. Verify the page scrolls to a section that explains how Knot works in steps."
+  },
+  {
+    "id": "landing_cta_get_started",
+    "feature": "Landing / navigation",
+    "url": "https://www.knotride.com",
+    "objective": "Scroll to the bottom of the homepage and click the 'Get Started' link. Verify the browser navigates to the /login page."
+  },
+  {
+    "id": "login_empty_disabled",
+    "feature": "Auth / login",
+    "url": "https://www.knotride.com/login",
+    "objective": "Without typing anything, verify that the email 'Sign in' button is disabled."
+  },
+  {
+    "id": "login_wrong_password",
+    "feature": "Auth / login",
+    "url": "https://www.knotride.com/login",
+    "objective": "Type 'kane.harness.nobody@example.com' as email and 'WrongPass123!' as password, click Sign in. Verify an error message about invalid login credentials is shown and the user stays on /login."
+  },
+  {
+    "id": "signup_invalid_email",
+    "feature": "Auth / signup",
+    "url": "https://www.knotride.com/signup",
+    "objective": "Type 'not-an-email' as the email and 'Password123!' as the password. Verify the sign up button stays disabled."
+  },
+  {
+    "id": "protected_redirect",
+    "feature": "Auth / route guard",
+    "url": "https://www.knotride.com/matches",
+    "objective": "Verify that a signed-out visitor opening /matches is redirected to the /login page."
+  },
+  {
+    "id": "waitlist_empty_submit",
+    "feature": "Waitlist",
+    "url": "https://www.knotride.com/waitlist",
+    "objective": "Without filling any field, click the button that submits the waitlist form. Verify the form is not submitted and the user is told which field is required."
+  },
+  {
+    "id": "post_ride_page_signed_out",
+    "feature": "Post ride (public)",
+    "url": "https://www.knotride.com/post-ride",
+    "objective": "Fill From with 'UCLA' and To with 'LAX', pick any date in the future and any departure time, then submit the form. Report what happens and verify a signed-out user is asked to sign in or sign up to finish."
+  },
+  {
+    "id": "legal_pages",
+    "feature": "Legal",
+    "url": "https://www.knotride.com",
+    "objective": "Click the 'Privacy' link in the footer and verify a privacy policy page loads with a heading, then go back and click 'Terms' and verify a terms of service page loads with a heading."
+  },
+  {
+    "id": "not_found_page",
+    "feature": "Errors",
+    "url": "https://www.knotride.com/this-page-does-not-exist",
+    "objective": "Verify the page tells the user it could not be found and offers a link back to the homepage."
+  },
+  {
+    "id": "mobile_landing",
+    "feature": "Responsive",
+    "url": "https://www.knotride.com",
+    "window": "390x844",
+    "objective": "On this small mobile-sized window verify the hero form fields (From, To, date, passengers) and the 'Post a ride' button are all visible without horizontal scrolling, and that the Login and Sign up links are reachable."
+  },
+  {
+    "id": "waitlist_valid_submit",
+    "feature": "Waitlist",
+    "url": "https://www.knotride.com/waitlist",
+    "objective": "Note the number of students shown as having joined early access. Then choose 'UCLA' as school, type 'kane.harness+qa@example.edu' as email, choose 'LAX' as airport and submit the waitlist form. Verify a success message confirms the user is on the waitlist."
+  },
+  {
+    "id": "post_ride_same_from_to",
+    "feature": "Post ride (public)",
+    "url": "https://www.knotride.com/post-ride",
+    "objective": "Type 'LAX' in both the From and the To fields, pick any future date and any departure time, then submit. Verify the site tells the user that the starting point and destination must be different and does not continue to sign up."
+  },
+  {
+    "id": "post_ride_note_limit",
+    "feature": "Post ride (public)",
+    "url": "https://www.knotride.com/post-ride",
+    "objective": "Type a note of 350 characters (repeat 'abcdefghij' 35 times) into the notes field for your ride buddy. Verify the field keeps at most 300 characters and the counter under it reads 300/300."
+  },
+  {
+    "id": "tablet_landing",
+    "feature": "Responsive",
+    "url": "https://www.knotride.com",
+    "window": "768x1024",
+    "objective": "On this tablet-sized window verify the hero form (From, To, date, passengers, 'Post a ride') is fully visible without horizontal scrolling and the top navigation shows Login and Sign up."
+  },
+  {
+    "id": "today_date_selectable",
+    "feature": "Landing / quick post",
+    "url": "https://www.knotride.com",
+    "objective": "Open the date picker in the hero form and verify that today's date can be selected, so a user can post a ride for later today."
+  },
+  {
+    "id": "post_ride_past_date_url",
+    "feature": "Post ride (public)",
+    "url": "https://www.knotride.com/post-ride?from=UCLA&to=LAX&date=2020-01-01",
+    "objective": "This form opens prefilled with a date in January 2020. Without changing the date, pick any departure time and submit. Verify the site refuses the ride because the date is in the past and does not continue to sign up."
+  },
+  {
+    "id": "hero_to_post_ride_carryover",
+    "feature": "Landing / quick post",
+    "url": "https://www.knotride.com",
+    "objective": "In the hero form type 'UCLA' as From and 'LAX' as To, pick the last selectable date shown in the date picker, choose 3 passengers, then click 'Post a ride'. Verify the next page shows From UCLA, To LAX, the same date you picked and 3 seats."
+  },
+  {
+    "id": "post_ride_back_preserves",
+    "feature": "Post ride (public)",
+    "url": "https://www.knotride.com/post-ride",
+    "objective": "Fill From 'UCLA' and To 'LAX', pick any future date and any departure time, and submit. When the sign-up page appears, use the browser Back button. Verify the post-ride form still shows UCLA and LAX so the user does not have to retype them."
+  },
+  {
+    "id": "login_forgot_password",
+    "feature": "Auth / login",
+    "url": "https://www.knotride.com/login",
+    "objective": "Verify the login page offers a way for a user who forgot their password to reset it (a 'Forgot password' link or similar)."
+  },
+  {
+    "id": "emoji_rtl_input",
+    "feature": "Landing / quick post",
+    "url": "https://www.knotride.com",
+    "objective": "In the hero form type '\ud83d\ude97 \u062c\u0627\u0645\u0639\u0629 UCLA' in From and 'LAX \u2708\ufe0f' in To (dismiss any suggestion list without choosing an option), then click 'Post a ride'. Verify the next page shows exactly those two values in the From and To fields."
+  },
+  {
+    "id": "keyboard_login",
+    "feature": "Auth / login",
+    "url": "https://www.knotride.com/login",
+    "objective": "Using only the keyboard (Tab and typing, no mouse clicks), move focus to the email field, type 'kane.harness@example.com', Tab to the password field and type 'Password123!'. Verify the email Sign in button is now enabled and can be reached with Tab."
+  },
+  {
+    "id": "privacy_contact_email",
+    "feature": "Legal",
+    "url": "https://www.knotride.com/privacy",
+    "objective": "Find the email address this privacy policy gives for privacy questions or data requests. Verify that the email's domain is the same as the domain of the website you are on."
+  },
+  {
+    "id": "waitlist_other_school_blank",
+    "feature": "Waitlist",
+    "url": "https://www.knotride.com/waitlist",
+    "objective": "Choose 'Other' as the school but leave the school name box empty, type 'kane.harness+qa@example.edu' as email, choose 'LAX' as airport and submit. Verify the user is asked to type their school name and the form is not sent."
+  },
+  {
+    "id": "post_ride_double_submit",
+    "feature": "Post ride (public)",
+    "url": "https://www.knotride.com/post-ride",
+    "objective": "Fill From 'UCLA' and To 'LAX', pick any future date and any departure time, then click the submit button twice very quickly. Verify the user ends on a single sign-up page and only one message is shown (no duplicate submissions or duplicate messages)."
+  },
+  {
+    "id": "signup_password_hint",
+    "feature": "Auth / signup",
+    "url": "https://www.knotride.com/signup",
+    "objective": "Type 'kane.harness@example.com' as email and '1' as password, but do not submit. Verify the page tells the user what the password must be (for example a minimum length) before they submit."
+  },
+  {
+    "id": "waitlist_non_edu",
+    "feature": "Waitlist",
+    "url": "https://www.knotride.com/waitlist",
+    "objective": "Choose 'UCLA' as school, type 'kane.harness.qa@gmail.com' as email (not a school address), choose 'LAX' as airport and submit. Verify the site asks for a school (.edu) email address instead of accepting the personal email."
+  },
+  {
+    "id": "xss_url_params",
+    "feature": "Security",
+    "url": "https://www.knotride.com/post-ride?from=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E&to=%3Cscript%3Ealert(2)%3C%2Fscript%3E",
+    "objective": "This page was opened with HTML/script code in its From and To URL parameters. Verify no alert dialog appears and the From and To fields show the code as plain text rather than running it."
+  },
+  {
+    "id": "google_signin",
+    "feature": "Auth / login",
+    "url": "https://www.knotride.com/login",
+    "objective": "Click 'Sign in with Google'. Verify the user is taken to Google's sign-in page (accounts.google.com)."
+  },
+  {
+    "id": "signup_login_link",
+    "feature": "Auth / signup",
+    "url": "https://www.knotride.com/signup",
+    "objective": "Verify the sign-up page offers a link for users who already have an account, and that clicking it opens the /login page."
+  },
+  {
+    "id": "custom_flex_over_max",
+    "feature": "Post ride (public)",
+    "url": "https://www.knotride.com/post-ride?from=UCLA&to=LAX",
+    "objective": "Pick any future date and any departure time. Under flexibility choose 'Custom (hr)' and type 50 into the hours box, then submit. Verify the form refuses a flexibility above 24 hours and does not continue to sign up."
+  },
+  {
+    "id": "mobile_post_ride",
+    "feature": "Responsive",
+    "url": "https://www.knotride.com/post-ride",
+    "window": "390x844",
+    "objective": "On this small mobile-sized window verify the post-ride form has no horizontal scrolling and that the From, To, date and departure time fields and the submit button can all be reached by scrolling down."
+  },
+  {
+    "id": "address_suggestions",
+    "feature": "Post ride (public)",
+    "url": "https://www.knotride.com/post-ride",
+    "objective": "Type 'UCLA' into the From field. Verify a list of place suggestions appears, then choose the first suggestion and verify the From field is filled with that place (it may show the place's full name)."
+  },
+  {
+    "id": "seats_url_out_of_range",
+    "feature": "Post ride (public)",
+    "url": "https://www.knotride.com/post-ride?seats=99",
+    "objective": "Look at the 'Seats needed' field in the Travel details section. Verify it shows a valid choice between 1 and 4 people, and does not show 99 or an empty value."
+  },
+  {
+    "id": "draft_restored_after_signup",
+    "feature": "Post ride (public)",
+    "url": "https://www.knotride.com/post-ride",
+    "objective": "Fill From with 'UCLA' and To with 'LAX', pick any future date and any departure time, then submit. You will be sent to the sign-up page; its URL has a 'next' parameter. Open the page that 'next' points to (the post-ride page with resume=true) and verify the From and To fields are filled with UCLA and LAX again."
+  },
+  {
+    "id": "settings_protected",
+    "feature": "Auth / route guard",
+    "url": "https://www.knotride.com/settings",
+    "objective": "As a signed-out visitor, open the settings page and verify you are redirected to the login page."
+  }
 ]

@@ -169,7 +169,7 @@
   },
   {
    "kind": "result",
-   "text": "{\"challenge\":\"eyJ2IjoxLCJkIjoxMiwiZXhwIjoxNzk3NDA2ODI4LCJyIjoiU3NnZTBseFo3YVd1R1h4UCJ9.xAUroe154RjPsAU_0JWvJ5I6-QtjHoQwa07hJ1onMuo\",\"algorithm\":\"sha256\",\"difficulty\":12,\"expires_in\":299,\"expires_at\":\"2026-12-16T07:40:28Z\"}\n\nhttp=200"
+   "text": "{\"challenge\":\"<token>\",\"algorithm\":\"sha256\",\"difficulty\":12,\"expires_in\":299,\"expires_at\":\"2026-12-16T07:40:28Z\"}\n\nhttp=200"
   },
   {
    "kind": "tool",

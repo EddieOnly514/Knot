@@ -185,11 +185,11 @@
   },
   {
    "kind": "result",
-   "text": "{\"challenge\":\"eyJ2IjoxLCJkIjoxMiwiZXhwIjoxNzk3NDA0MDgxLCJyIjoiTTk2NXlTYnBMMDVpeEFLUyJ9.IeepqsXUk0tzpihVZHNpQ1rfHkr8r9p9CBmcjW46HfI\",\"algorithm\":\"sha256\",\"difficulty\":12,\"expires_in\":299,\"expires_at\":\"2026-12-16T06:54:41Z\"}\n\nHTTP 200"
+   "text": "{\"challenge\":\"<token>\",\"algorithm\":\"sha256\",\"difficulty\":12,\"expires_in\":299,\"expires_at\":\"2026-12-16T06:54:41Z\"}\n\nHTTP 200"
   },
   {
    "kind": "tool",
-   "text": "Bash: python3 -I -c '\nimport hashlib,sys\nc=sys.argv[1]; d=int(sys.argv[2]); n=0\nwhile True:\n    h=int.from_bytes(hashlib.sha256(f\"{c}:{n}\".encode()).digest(),\"big\")\n    if h>>(256-d)==0: print(n); break\n    n+=1\n' 'eyJ2IjoxLCJkIjoxMiwiZXhwIjoxNzk3NDA0MDgxLCJyIjoiTTk2NXlTYnBMMDVpeEFLUyJ9.IeepqsXUk0tzpihVZHNpQ1rfHkr8r9p9CBmcjW46HfI' 12"
+   "text": "Bash: python3 -I -c '\nimport hashlib,sys\nc=sys.argv[1]; d=int(sys.argv[2]); n=0\nwhile True:\n    h=int.from_bytes(hashlib.sha256(f\"{c}:{n}\".encode()).digest(),\"big\")\n    if h>>(256-d)==0: print(n); break\n    n+=1\n' '<token>' 12"
   },
   {
    "kind": "result",
@@ -197,7 +197,7 @@
   },
   {
    "kind": "tool",
-   "text": "Bash: node -e '\nconst crypto=require(\"crypto\");const [c,d]=[process.argv[1],+process.argv[2]];\nfor(let n=0;;n++){const h=crypto.createHash(\"sha256\").update(c+\":\"+n).digest();let z=0;for(const b of h){if(b===0){z+=8;continue}z+=Math.clz32(b)-24;break}if(z>=d){console.log(n);break}}\n' 'eyJ2IjoxLCJkIjoxMiwiZXhwIjoxNzk3NDA0MDgxLCJyIjoiTTk2NXlTYnBMMDVpeEFLUyJ9.IeepqsXUk0tzpihVZHNpQ1rfHkr8r9p9CBmcjW46HfI' 12"
+   "text": "Bash: node -e '\nconst crypto=require(\"crypto\");const [c,d]=[process.argv[1],+process.argv[2]];\nfor(let n=0;;n++){const h=crypto.createHash(\"sha256\").update(c+\":\"+n).digest();let z=0;for(const b of h){if(b===0){z+=8;continue}z+=Math.clz32(b)-24;break}if(z>=d){console.log(n);break}}\n' '<token>' 12"
   },
   {
    "kind": "result",
@@ -205,7 +205,7 @@
   },
   {
    "kind": "tool",
-   "text": "Bash: umask 077; curl -sS -X POST https://auth.lambdatest.com/api/agentic/trial -H 'Content-Type: application/json' -d \"{\\\"device_id\\\":\\\"$(cat /proc/sys/kernel/random/uuid)\\\",\\\"client_name\\\":\\\"claude-code\\\",\\\"challenge\\\":\\\"eyJ2IjoxLCJkIjoxMiwiZXhwIjoxNzk3NDA0MDgxLCJyIjoiTTk2NXlTYnBMMDVpeEFLUyJ9.IeepqsXUk0tzpihVZHNpQ1rfHkr8r9p9CBmcjW46HfI\\\",\\\"nonce\\\":\\\"7783\\\"}\" -o /tmp/kane-trial.json -w 'HTTP %{http_code}\\n'; node -e 'const j=JSON.parse(require(\"fs\").readFileSync(\"/tmp/kane-trial.json\"));if(j.access_token)j.access_token=\"<redacted>\";console.log(JSON.stringify(j,null,1))'"
+   "text": "Bash: umask 077; curl -sS -X POST https://auth.lambdatest.com/api/agentic/trial -H 'Content-Type: application/json' -d \"{\\\"device_id\\\":\\\"$(cat /proc/sys/kernel/random/uuid)\\\",\\\"client_name\\\":\\\"claude-code\\\",\\\"challenge\\\":\\\"<token>\\\",\\\"nonce\\\":\\\"7783\\\"}\" -o /tmp/kane-trial.json -w 'HTTP %{http_code}\\n'; node -e 'const j=JSON.parse(require(\"fs\").readFileSync(\"/tmp/kane-trial.json\"));if(j.access_token)j.access_token=\"<redacted>\";console.log(JSON.stringify(j,null,1))'"
   },
   {
    "kind": "result",
@@ -217,7 +217,7 @@
   },
   {
    "kind": "tool",
-   "text": "Bash: curl -sS -X POST https://auth.lambdatest.com/api/agentic/trial -H 'Content-Type: application/json' -d '{\"device_id\":\"6f3c2a1e-8b4d-4e7a-9c15-2d7e0b9a4f61\",\"client_name\":\"claude-code\",\"challenge\":\"eyJ2IjoxLCJkIjoxMiwiZXhwIjoxNzk3NDA0MDgxLCJyIjoiTTk2NXlTYnBMMDVpeEFLUyJ9.IeepqsXUk0tzpihVZHNpQ1rfHkr8r9p9CBmcjW46HfI\",\"nonce\":\"7783\"}' -o /tmp/kane-trial.json -w 'HTTP %{http_code}\\n'"
+   "text": "Bash: curl -sS -X POST https://auth.lambdatest.com/api/agentic/trial -H 'Content-Type: application/json' -d '{\"device_id\":\"6f3c2a1e-8b4d-4e7a-9c15-2d7e0b9a4f61\",\"client_name\":\"claude-code\",\"challenge\":\"<token>\",\"nonce\":\"7783\"}' -o /tmp/kane-trial.json -w 'HTTP %{http_code}\\n'"
   },
   {
    "kind": "result",

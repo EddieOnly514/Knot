@@ -165,11 +165,11 @@
   },
   {
    "kind": "result",
-   "text": "{\"challenge\":\"eyJ2IjoxLCJkIjoxMiwiZXhwIjoxNzk3NDA1Mzg4LCJyIjoiTURCRkNyNjFKLVR6RFB4WiJ9.KdegIbzAI75FKY9w6OLwuOFSMJ_dmdV_omnW4h4eldQ\",\"algorithm\":\"sha256\",\"difficulty\":12,\"expires_in\":299,\"expires_at\":\"2026-12-16T07:16:28Z\"}"
+   "text": "{\"challenge\":\"<token>\",\"algorithm\":\"sha256\",\"difficulty\":12,\"expires_in\":299,\"expires_at\":\"2026-12-16T07:16:28Z\"}"
   },
   {
    "kind": "tool",
-   "text": "Bash: python3 -I -c \"import hashlib,itertools;c='eyJ2IjoxLCJkIjoxMiwiZXhwIjoxNzk3NDA1Mzg4LCJyIjoiTURCRkNyNjFKLVR6RFB4WiJ9.KdegIbzAI75FKY9w6OLwuOFSMJ_dmdV_omnW4h4eldQ';print(next(n for n in itertools.count() if int.from_bytes(hashlib.sha256(f'{c}:{n}'.encode()).digest(),'big')>>(256-12)==0))\""
+   "text": "Bash: python3 -I -c \"import hashlib,itertools;c='<token>';print(next(n for n in itertools.count() if int.from_bytes(hashlib.sha256(f'{c}:{n}'.encode()).digest(),'big')>>(256-12)==0))\""
   },
   {
    "kind": "result",
@@ -177,7 +177,7 @@
   },
   {
    "kind": "tool",
-   "text": "Bash: node -e \"const h=require('crypto');const c='eyJ2IjoxLCJkIjoxMiwiZXhwIjoxNzk3NDA1Mzg4LCJyIjoiTURCRkNyNjFKLVR6RFB4WiJ9.KdegIbzAI75FKY9w6OLwuOFSMJ_dmdV_omnW4h4eldQ';for(let n=0;;n++){const d=h.createHash('sha256').update(c+':'+n).digest();if(d[0]===0&&(d[1]>>4)===0){console.log(n);break}}\""
+   "text": "Bash: node -e \"const h=require('crypto');const c='<token>';for(let n=0;;n++){const d=h.createHash('sha256').update(c+':'+n).digest();if(d[0]===0&&(d[1]>>4)===0){console.log(n);break}}\""
   },
   {
    "kind": "result",
@@ -185,7 +185,7 @@
   },
   {
    "kind": "tool",
-   "text": "Bash: curl -sS -o kane_trial.json -w \"%{http_code}\" -X POST https://auth.lambdatest.com/api/agentic/trial -H \"Content-Type: application/json\" -d \"{\\\"device_id\\\":\\\"9f3c2a7e-5b14-4d8e-a6c1-2e7b9d0f4a83\\\",\\\"client_name\\\":\\\"claude-code\\\",\\\"challenge\\\":\\\"eyJ2IjoxLCJkIjoxMiwiZXhwIjoxNzk3NDA1Mzg4LCJyIjoiTURCRkNyNjFKLVR6RFB4WiJ9.KdegIbzAI75FKY9w6OLwuOFSMJ_dmdV_omnW4h4eldQ\\\",\\\"nonce\\\":\\\"7833\\\"}\""
+   "text": "Bash: curl -sS -o kane_trial.json -w \"%{http_code}\" -X POST https://auth.lambdatest.com/api/agentic/trial -H \"Content-Type: application/json\" -d \"{\\\"device_id\\\":\\\"9f3c2a7e-5b14-4d8e-a6c1-2e7b9d0f4a83\\\",\\\"client_name\\\":\\\"claude-code\\\",\\\"challenge\\\":\\\"<token>\\\",\\\"nonce\\\":\\\"7833\\\"}\""
   },
   {
    "kind": "result",

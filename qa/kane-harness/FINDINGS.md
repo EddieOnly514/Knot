@@ -1,0 +1,72 @@
+# Findings — Knot × Kane CLI harness
+
+Last updated: 2026-12-16 (pass 1: 13 functional cases + 1 local exploration, ~300 credits).
+Raw data: `results/results.jsonl`, `results/explore-results.jsonl`, `results/REPORT.md`.
+
+Legend: 🔴 critical · 🟠 important · 🟡 minor/UX · ✅ verified working
+
+---
+
+## A. Knot (the website)
+
+| # | Sev | Finding | Evidence | Suggested fix |
+|---|---|---|---|---|
+| A1 | 🔴 | **Supabase project host does not resolve.** `xtlkvchawhwskcnbhaxe.supabase.co` returns NXDOMAIN on public DNS (dns.google). The live site's JS sends login/signup/session calls there, so sign-in shows "Failed to fetch". | `login_wrong_password` ground truth + Kane both saw "Failed to fetch"; DNS lookup | Check the Supabase dashboard: the project is likely paused or deleted. Restore it, or point `NEXT_PUBLIC_SUPABASE_URL` in Vercel at the live project. Re-run `node harness.js login_wrong_password` to confirm. |
+| A2 | 🔴 | **`https://knotride.com` (apex) serves an expired TLS certificate.** `www.` works. Every notification email links to the apex (`web/src/lib/matchEmail.ts`, `web/src/app/api/notify/*`). | `curl https://knotride.com` → certificate has expired | Renew or attach the apex domain in Vercel and redirect it to `www`; or change the email links to `https://www.knotride.com`. |
+| A3 | 🟠 | Validation errors are **toasts that vanish after ~4 s** (hero "Post a ride", `/post-ride`, login, waitlist). Users who look away miss them, and Kane could not assert them either. | `landing_post_empty`: Kane saw the alert but "could not record the short-lived alert" | Show inline errors under the fields (keep the toast if you like). |
+| A4 | 🟠 | `/post-ride` requires a **departure hour**, but the error just says "Please fill in all required fields" without naming the field, and the field isn't marked required. | ground truth: date + places filled → still rejected until an hour was picked | Mark required fields with `*` and name the missing field in the error. |
+| A5 | 🟠 | Sign-in redirect **loses the destination**: a signed-out visit to `/matches` (or any protected page) goes to `/login` with no `?next=`, although the login page supports `next`. | `protected_redirect`: `next_param=null` | In `web/src/lib/supabase/middleware.ts`, set `url.searchParams.set('next', pathname + search)` before redirecting. |
+| A6 | 🟡 | Public profile links (`/profile/<id>`) require login, because `/profile` is a protected prefix. | ground truth: `/profile/0000…` → `/login` | If profiles are meant to be shareable, match `/profile` exactly rather than as a prefix. |
+| A7 | 🟡 | **404 page has no way back** — the bare Next.js "This page could not be found." with no link home. | `not_found_page`: Kane failed it (product bug); ground truth agrees (0 home links) | Add `web/src/app/not-found.tsx` with a link to `/` and to "Post a ride". |
+| A8 | 🟡 | Sign-up with an invalid email just **disables the button** with no hint why. | `signup_invalid_email`: `inline_hint_visible=false` | Show "Enter a valid email" under the field once it has been typed in. |
+| A9 | 🟡 | Hero "Post a ride" with From/To filled goes to `/post-ride` (more fields), not to sign-up. Fine, but the button label suggests the ride is posted. | `landing_post_filled` ground truth | Label it "Continue" or "Next: pick a time" so users know there's another step. |
+| A10 | 🟡 | Accessibility (confirmed by axe-core): 5 Radix `Select` triggers have no accessible name (`/`: passengers; `/post-ride`: 4 time pickers); low-contrast grey text on `/`, `/post-ride`, `/login`, `/signup` (contrast 2.5–2.6, needs 4.5). | exploration findings, re-checked with axe-core: all true positives | Add `aria-label` to each `SelectTrigger`; darken `text-zinc-400`/`text-gray-400` helper text to `zinc-600`. |
+| ✅ | — | Working as expected: "How it works" scroll, "Get Started" → `/login`, empty-login button disabled, waitlist native required-field validation, signed-out `/post-ride` submit → `/signup?next=/post-ride?resume=true` with a clear toast, Privacy/Terms pages, mobile 390×844 layout (no horizontal scroll). | 9 cases where Kane and ground truth agree | — |
+
+## B. Kane CLI — accuracy (why cross-validation matters)
+
+| # | Finding | Evidence |
+|---|---|---|
+| B1 | **False positive: asserted on a different element than it clicked.** Objective "click the main CTA and report where it leads": Kane clicked "Post a ride", then extracted the `href` of the "Get Started" link, reported "leads to /login", and the final validation passed. Clicking "Post a ride" actually leaves you on `/` with a toast. | first exploratory run (`knot_landing_cta`, TC-68) |
+| B2 | **False positive: lenient reading of the expectation.** "Verify the user is taken to a page where they can sign in or sign up": Kane landed on `/post-ride` (no sign-in), saw the footnote "You'll be asked to create a free account" and passed. | `landing_post_filled` (TC-78) |
+| B3 | **False negative: can't assert toasts.** The hero validation toast was visible (Kane said so itself), but the analyzer "could not record the short-lived alert", so the run failed. Every toast-based check in Knot is at risk. | `landing_post_empty` (TC-77) |
+| B4 | **Good:** correctly diagnosed the login failure as the auth service being unreachable (not as wrong-password UX), and flagged the 404 page as a confirmed product bug. | `login_wrong_password`, `not_found_page` |
+| B5 | Exploration "safety" findings are **noise**: 3 of 12 findings were Google Analytics beacons that the read-only policy blocked. | exploration run 4 |
+| B6 | Exploration accessibility findings were **all true positives** (exact element counts matched axe-core). | exploration run 4 |
+
+**Score, pass 1:** 11/13 Kane verdicts agree with ground truth (2 false positives, 1 false negative counting the pre-harness run).
+
+## C. Kane CLI — instructions & next-step guidance
+
+| # | Finding |
+|---|---|
+| C1 | `kane-cli login --oauth` on a headless machine **crashes** (`spawn xdg-open ENOENT`) instead of printing the URL to open. There is no device-code flow; the redirect goes to `127.0.0.1`, so a remote/CI user must copy the callback URL back by hand. |
+| C2 | Remote explorations fail with `PLAN_NOT_ALLOWED`, but the error is labelled `category: infra`, `retryable: true`, title "No browser could be opened", fix "Run again / Check the browser grid's status". It should say "your plan doesn't include cloud exploration; use `--local-orchestration`". And it only fails ~1 min after queuing, not at submit time. |
+| C3 | Local exploration without a display fails with "Chrome exited during startup with code 1", suggesting "Check the browser grid's status" (irrelevant for a local browser). `--headless` is off by default for `explore run`; the error should suggest it. |
+| C4 | The exploration treated the prompt's subject ("Knot's public site") as a section name and reported "section 'Knot's public site' not found in 0 leases; explored the whole app". Confusing; the help text says naming one area restricts the run, but doesn't explain how prompts are parsed. |
+| C5 | `--max-leases 8` ran **9** leases. |
+| C6 | `--agent` is inconsistent: `kane-cli balance --agent` and `kane-cli testmd list --agent` are rejected ("unknown option") while most commands accept it. |
+| C7 | `kane-cli run --help` refers to "desktop on `--remote`" but `run` has no `--remote` option. |
+| C8 | `run` step numbering in NDJSON starts at 2 ("step 2 = Step 1"). |
+| C9 | After every command: "Skill update available: not installed → 0.1.4" even when the skill was never installed — noisy. |
+| C10 | `explore sessions --run` reports `findings: 12` but has no way to list them; findings are only visible through `explore view` (a local web server) or the web dashboard. Local evidence `screenshots/` was empty although `finding_screenshots: 11`. |
+
+## D. Test Manager — what makes it confusing
+
+| # | Finding |
+|---|---|
+| D1 | **The name you pass is ignored.** `--name harness_login_wrong_password` is stored as an AI title such as "Verify Invalid Login Error". Once, the AI title was wrong: the `/post-ride` test became **"Flight Search and Sign-In Verification"** (Knot has no flights). You can't find a CLI run in Test Manager by the name you gave it. |
+| D2 | **Status badge is "Unverified" for every run**, passed or failed. Failure only shows inside the step list ("Step not achievable", "Product bug found"). Scanning a list of test cases tells you nothing about which failed. |
+| D3 | Header says **"1 Step"** while the list shows 3–24 actions (the one NL objective vs its sub-actions). The CLI streamed a different number of steps than the dashboard stored in 4 of 13 cases. |
+| D4 | Author shows as **"Someone"** for CLI-created tests. |
+| D5 | **Default dumping ground:** a fresh login auto-selects project "KaneAI Generated" → folder "Untitled", so every ad-hoc run piles up there (TC-68 landed there). Projects also accumulate: this account has `kane-qa-*-12110010` throwaway projects and two Knot projects ("Exploration of knotride.com", "Knot Kane Loop"). |
+| D6 | **Explorations are one-per-project**, so the exploration map lives in a different project from the test cases unless you plan it up front. The harness uses "Exploration of knotride.com" for the map and "Knot QA Harness" for tests. |
+| D7 | The CLI can list projects and folders but **not the test cases in them**; `testmd status` is "local meta.json, no live TMS check in v1". You can't cross-check Test Manager from the terminal; the harness reads each case's share link instead. |
+| D8 | Exploration viewer contradicts itself: "Needs attention: 0 — Nothing broken" while listing a **Broken** "Sign in" flow and a "Broken" finding; summary says "6 verified" while the CLI's `explore_end` said 4 verified + 2 stale. The "Join the waitlist" flow is drawn as ending on the "Post a ride" screen. |
+
+**Suggested Test Manager hygiene for Knot:** keep one project ("Knot QA Harness") with one folder per feature (Landing, Auth, Waitlist, Post ride, Legal, Errors, Responsive; the harness creates these); delete the `kane-qa-*` projects and "Knot Kane Loop" if unused; sort by the TC ids in `results/REPORT.md`, not by title.
+
+## E. Limits of this pass / next
+
+- Signed-in flows (matching, chat, ratings, Safety Center, onboarding, settings) are blocked by A1 and by the lack of a test account. Once Supabase is back, add a test user and pass it with `--variables` (secret) to cover them.
+- Next passes add edge cases: past dates, same From/To, 300-char notes limit, emoji/RTL input, rapid double-submit, back-button after submit, waitlist with a non-.edu email, tablet viewport, slow network.

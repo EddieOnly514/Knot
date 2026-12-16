@@ -1,0 +1,81 @@
+[
+ {
+  "id": "landing_post_empty",
+  "feature": "Landing / quick post",
+  "url": "https://www.knotride.com",
+  "objective": "Without filling any field, click the 'Post a ride' button in the hero form. Verify that an error message asking the user to enter where they are leaving from and going to appears, and that the page URL is still the homepage."
+ },
+ {
+  "id": "landing_post_filled",
+  "feature": "Landing / quick post",
+  "url": "https://www.knotride.com",
+  "objective": "In the hero form type 'UCLA' in the From field and 'LAX' in the To field, then click 'Post a ride'. Report the URL you end up on and verify the user is taken to a page where they can sign in or sign up to finish posting the ride."
+ },
+ {
+  "id": "landing_how_it_works",
+  "feature": "Landing / navigation",
+  "url": "https://www.knotride.com",
+  "objective": "Click 'How it works' in the top navigation. Verify the page scrolls to a section that explains how Knot works in steps."
+ },
+ {
+  "id": "landing_cta_get_started",
+  "feature": "Landing / navigation",
+  "url": "https://www.knotride.com",
+  "objective": "Scroll to the bottom of the homepage and click the 'Get Started' link. Verify the browser navigates to the /login page."
+ },
+ {
+  "id": "login_empty_disabled",
+  "feature": "Auth / login",
+  "url": "https://www.knotride.com/login",
+  "objective": "Without typing anything, verify that the email 'Sign in' button is disabled."
+ },
+ {
+  "id": "login_wrong_password",
+  "feature": "Auth / login",
+  "url": "https://www.knotride.com/login",
+  "objective": "Type 'kane.harness.nobody@example.com' as email and 'WrongPass123!' as password, click Sign in. Verify an error message about invalid login credentials is shown and the user stays on /login."
+ },
+ {
+  "id": "signup_invalid_email",
+  "feature": "Auth / signup",
+  "url": "https://www.knotride.com/signup",
+  "objective": "Type 'not-an-email' as the email and 'Password123!' as the password. Verify the sign up button stays disabled."
+ },
+ {
+  "id": "protected_redirect",
+  "feature": "Auth / route guard",
+  "url": "https://www.knotride.com/matches",
+  "objective": "Verify that a signed-out visitor opening /matches is redirected to the /login page."
+ },
+ {
+  "id": "waitlist_empty_submit",
+  "feature": "Waitlist",
+  "url": "https://www.knotride.com/waitlist",
+  "objective": "Without filling any field, click the button that submits the waitlist form. Verify the form is not submitted and the user is told which field is required."
+ },
+ {
+  "id": "post_ride_page_signed_out",
+  "feature": "Post ride (public)",
+  "url": "https://www.knotride.com/post-ride",
+  "objective": "Fill From with 'UCLA' and To with 'LAX', pick any date in the future and any departure time, then submit the form. Report what happens and verify a signed-out user is asked to sign in or sign up to finish."
+ },
+ {
+  "id": "legal_pages",
+  "feature": "Legal",
+  "url": "https://www.knotride.com",
+  "objective": "Click the 'Privacy' link in the footer and verify a privacy policy page loads with a heading, then go back and click 'Terms' and verify a terms of service page loads with a heading."
+ },
+ {
+  "id": "not_found_page",
+  "feature": "Errors",
+  "url": "https://www.knotride.com/this-page-does-not-exist",
+  "objective": "Verify the page tells the user it could not be found and offers a link back to the homepage."
+ },
+ {
+  "id": "mobile_landing",
+  "feature": "Responsive",
+  "url": "https://www.knotride.com",
+  "window": "390x844",
+  "objective": "On this small mobile-sized window verify the hero form fields (From, To, date, passengers) and the 'Post a ride' button are all visible without horizontal scrolling, and that the Login and Sign up links are reachable."
+ }
+]

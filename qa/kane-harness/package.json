@@ -1,0 +1,7 @@
+{
+  "name": "knot-kane-harness",
+  "private": true,
+  "description": "Kane CLI test + exploration harness for knotride.com with dashboard and Playwright cross-validation",
+  "scripts": { "test": "node harness.js", "explore": "node explore.js", "gt": "node groundtruth.js", "report": "node report.js" },
+  "dependencies": { "axe-core": "^4.10.0", "playwright": "^1.50.0" }
+}

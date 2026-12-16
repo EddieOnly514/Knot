@@ -83,3 +83,15 @@ I explained the toast timing and the `type=email` behaviour once, in plain Engli
 
 ### Sumo
 Kane CLI spend shows up in `_sourceCategory=prod_credit_transactions`, one row per model call. 05:40–06:40 UTC: **1,068 credits, 910 calls**, which matches the per-stage balance changes recorded locally (about 1,065). **[note]** Every row has `entity_type=test`, including extraction, design, evolve and reconcile, so the ledger can't separate test design from test runs. Queries are in `loop/sumo-queries.md`.
+
+### Baseline 3 (evolved tests): 7/14 passed, 569 s, 599 credits
+- **The evolve repair was correct on paper but failed in execution.** Evolved tests now say "submit… then immediately assert the error". In the run, the click step took 5 s and the "is the error displayed" check took 40 s, and the 4-second toast was gone. **[file] Kane can't reliably verify UI that stays on screen for less than about 5 seconds**, however the test is worded. That covers every toast, snackbar and brief inline flash. All 7 failures are this. Suggested fix: capture a DOM snapshot or screenshot right after each action and assert against it, rather than against the live page tens of seconds later.
+- **[file] A variable from evolve came back empty** (`app_invalid_email`). The run sent an empty email and the classifier called it `automation_bug`. It is right, but it doesn't say "variable not set", which would be the actionable message.
+- **Accidental finding: this baseline ran on a completely unstyled app.** My restart didn't stop the old `next-server`, which then served HTML pointing at CSS files a rebuild had deleted, so every stylesheet returned 500. **7 tests passed on a page with no styling at all, and Kane raised no visual concern.** **[file]** Kane's functional checks can't tell "works" from "looks broken". Even a cheap check like "page has no stylesheet / layout collapsed" would catch a broken-deploy class of bug that users see immediately.
+- Harness fixed: restart by port (`fuser`), plus a check that the stylesheet returns 200 after every rebuild.
+
+## Cycle 003: V1, font (expected: ignore)
+Plus Jakarta Sans at 15px, and Knot's `--font-sans` wiring fixed so the font actually applies. Visually obvious: every text metric changes.
+- **Result: 6/14** (baseline 7/14), 486 s, 680 credits. Replayed tests stayed fast (14–23 s). The 6 toast tests failed as before.
+- **One Kane false alarm: the onboarding-gate test.** Replay clicked "Sign up", marked the step done at once, and navigated to /home 5 s later before signup had finished, so it landed on /login. When authoring, Kane had waited for /onboarding; **[file] replay doesn't keep that wait.** **[file] Adaptive heal then re-ran the test from step 1 without resetting state**, signing up the same email again. "Already registered" left it stuck. A harmless font change turned into a failure through replay timing plus a heal that re-runs non-repeatable setup.
+- Heal saved 2 tests: the dashboard guidance test (219 s) and missing-first-name (199 s, still failed on the toast).

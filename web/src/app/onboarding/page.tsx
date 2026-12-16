@@ -14,13 +14,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from "@/components/ui/select";
 import { toast } from "sonner";
 import {
     Loader2,
@@ -312,16 +305,16 @@ function OnboardingContent() {
                             <Label className="text-xs text-zinc-600 flex items-center gap-1.5 mb-1.5">
                                 <MessageCircle className="w-3.5 h-3.5" /> Conversation
                             </Label>
-                            <Select value={conversationPref} onValueChange={setConversationPref}>
-                                <SelectTrigger className="h-11">
-                                    <SelectValue />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="chatty">Chatty</SelectItem>
-                                    <SelectItem value="chill">Chill</SelectItem>
-                                    <SelectItem value="quiet">Quiet</SelectItem>
-                                </SelectContent>
-                            </Select>
+                            <SegmentedChoice
+                                label="Conversation"
+                                value={conversationPref}
+                                onChange={setConversationPref}
+                                options={[
+                                    { value: "chatty", label: "Chatty" },
+                                    { value: "chill", label: "Chill" },
+                                    { value: "quiet", label: "Quiet" },
+                                ]}
+                            />
                         </div>
 
                         {/* Music */}
@@ -329,16 +322,16 @@ function OnboardingContent() {
                             <Label className="text-xs text-zinc-600 flex items-center gap-1.5 mb-1.5">
                                 <Music className="w-3.5 h-3.5" /> Music
                             </Label>
-                            <Select value={musicPref} onValueChange={setMusicPref}>
-                                <SelectTrigger className="h-11">
-                                    <SelectValue />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="yes">Yes please</SelectItem>
-                                    <SelectItem value="no">No thanks</SelectItem>
-                                    <SelectItem value="no_preference">Any music</SelectItem>
-                                </SelectContent>
-                            </Select>
+                            <SegmentedChoice
+                                label="Music"
+                                value={musicPref}
+                                onChange={setMusicPref}
+                                options={[
+                                    { value: "yes", label: "Yes please" },
+                                    { value: "no", label: "No thanks" },
+                                    { value: "no_preference", label: "Any music" },
+                                ]}
+                            />
                         </div>
 
                         {/* Gender */}
@@ -346,16 +339,16 @@ function OnboardingContent() {
                             <Label className="text-xs text-zinc-600 flex items-center gap-1.5 mb-1.5">
                                 <Users className="w-3.5 h-3.5" /> Gender preference
                             </Label>
-                            <Select value={genderPref} onValueChange={setGenderPref}>
-                                <SelectTrigger className="h-11">
-                                    <SelectValue />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="any">No preference</SelectItem>
-                                    <SelectItem value="male">Male</SelectItem>
-                                    <SelectItem value="female">Female</SelectItem>
-                                </SelectContent>
-                            </Select>
+                            <SegmentedChoice
+                                label="Gender preference"
+                                value={genderPref}
+                                onChange={setGenderPref}
+                                options={[
+                                    { value: "any", label: "No preference" },
+                                    { value: "male", label: "Male" },
+                                    { value: "female", label: "Female" },
+                                ]}
+                            />
                         </div>
                     </CardContent>
                 </Card>
@@ -390,5 +383,40 @@ export default function OnboardingPage() {
         <Suspense>
             <OnboardingContent />
         </Suspense>
+    );
+}
+
+/** Segmented single-choice control: every option visible, one selected. */
+function SegmentedChoice({
+    label,
+    value,
+    onChange,
+    options,
+}: {
+    label: string;
+    value: string;
+    onChange: (value: string) => void;
+    options: { value: string; label: string }[];
+}) {
+    return (
+        <div role="radiogroup" aria-label={label} className="grid grid-cols-3 gap-1 rounded-xl bg-zinc-100 p-1">
+            {options.map((o) => {
+                const selected = o.value === value;
+                return (
+                    <button
+                        key={o.value}
+                        type="button"
+                        role="radio"
+                        aria-checked={selected}
+                        onClick={() => onChange(o.value)}
+                        className={`h-10 rounded-lg text-sm font-medium transition-colors ${
+                            selected ? "bg-white text-indigo-700 shadow-sm" : "text-zinc-600 hover:text-zinc-900"
+                        }`}
+                    >
+                        {o.label}
+                    </button>
+                );
+            })}
+        </div>
     );
 }

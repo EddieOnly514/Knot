@@ -1,0 +1,27 @@
+# Knot web: responding to incoming ride requests
+
+Version: 2
+Product: Knot, web app built with Next.js and Supabase. When other riders want to share a ride with you, their requests appear on the Matches page, where you accept or decline them.
+
+## Environments
+
+- Production: https://knotride.com. Never run tests against production.
+- Local test environment: the address in the `start_url` variable. All tests start from `start_url` and navigate by path (`/matches`, `/messages`), never by a full production address.
+- Sign in as the returning rider `casey@knot-test.dev` (password in `knot_test_password`). The test data gives casey exactly five pending incoming requests: Ava S., Liam B., Sam L., Jamie P. and Morgan L.
+- Tests run in parallel on the same account. To keep them independent, **only accept Ava S. and only decline Liam B.**. Sam L., Jamie P. and Morgan L. are for read-only checks. Never accept or decline anyone else.
+
+## Messages
+
+- Success confirmations ("Request accepted! Starting chat...", "Request declined") are courtesy toasts. Their wording and timing are not acceptance criteria and must not be tested. Success is proven by what the page shows afterwards.
+
+## Scope
+
+Out of scope: sending requests, suggested matches and their sort tabs, withdrawing requests, the chat itself beyond the new group appearing, notifications and email.
+
+## R7. Respond to incoming requests
+
+- R7.1 "Matches" in the sidebar opens `/matches`, which has an "Incoming Requests" section with a count such as "5 pending".
+- R7.2 Each incoming request shows the requester as first name plus last initial (for example "Ava S."), their school, their pickup → destination, their departure time, "Party of N", and two buttons: "Decline" and "Accept".
+- R7.3 Declining a request removes it from Incoming Requests and lowers the pending count by one. No chat is started: `/messages` has no group with the declined requester (an empty Messages page, or one with only other groups, satisfies this).
+- R7.4 Accepting a request takes the rider to `/messages`, where a group with that requester appears, showing "<First name> <last initial>. joined the group." and the route of **casey's own ride** that the request was made for (casey's pickup → casey's destination, not the requester's).
+- R7.5 A declined or accepted request does not come back when `/matches` is opened again.

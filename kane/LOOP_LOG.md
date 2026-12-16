@@ -294,3 +294,17 @@ Two more rules in `context.md`: "check what you created, not something similar" 
 - **Run: 20/22.** 1,243 s, 1,080 credits (4 new post-ride tests authored, plus heals on the tests recorded against bugs in 025–027). The post page restyle was ignored. The new PM test (t-67) passes on the fixed build.
 - Failures, both Kane-side and both known: a frozen "unique" signup email replayed into "already registered" (`automation_bug` 0.97), and future-ride's "the matches page showed the requested route, but the final automated check still failed" (0.91), which is too vague to act on.
 - **Cost pattern:** recordings made against a buggy build make the next clean run expensive (heal again). Over cycles 021–028 the post-bug "recovery" runs cost 767–1,080 credits each, against 240–350 for a settled replay run.
+
+## Cycle 029: settled replay, no app change (steady-state cost)
+- **Run: 22/22 passed.** 426 s, **345 credits** with 2 residual heals. That's steady state for 22 tests: about 7 min and about 350 credits per full regression pass, roughly 16 credits per test.
+
+## Cycle 030: spec 3, "respond to incoming requests" (Matches page)
+New `spec/knot-matches.md` (R7.1–R7.5): accept → `/messages` group; decline → request removed and count drops by one. **Deliberately has no privacy requirement**, so a later leak can be tested first uncovered, then covered. To keep parallel tests independent, the spec assigns the seeded requesters: accept only Ava S., decline only Liam B.
+- Ingest + extract had no questions this time. Design: 3 tests (t-71…73), which **follow the requester assignment exactly**.
+- A trap I left in: the decline test asserts "pending count decreases by one", while the accept test removes Ava in parallel on the same account.
+- **Run: 23/25.** 594 s, 468 credits. The read-only request-details test passed on first authoring. Both failures teach something:
+  - **Accept Ava: a spec ambiguity I wrote.** R7.4 said the group shows "the ride's route". Knot shows *casey's* ride, and the test saved *Ava's* route from the card. Verdict `automation_bug` (0.9), which is reasonable. **[note]** Extraction asked two sharp gap questions on spec 2 but didn't ask "which ride's route?" here.
+  - **[file] Inverted absence check.** To verify "no chat is started" after declining Liam, the test tried to *inspect a group with Liam B*, found none, and failed: "no active group chats to inspect". Absence was treated as an inability to check, rather than as the pass condition.
+
+## Cycle 031: spec 3 v2 (R7.3 and R7.4 clarified) + reconcile
+R7.4 now says "the route of casey's own ride…, not the requester's". R7.3 now says "an empty Messages page, or one with only other groups, satisfies this". Reconcile redesigned uc-7 and replaced exactly the two failing tests (t-71/72 → t-74/75), keeping the read-only one (t-73).

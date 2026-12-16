@@ -1,0 +1,22 @@
+{"type":"ingested","v":1,"verb":"extract","source_id":"knot-matches","status":"created","cid":"sha256:dda130623d46d009b09420bfbca9ff1128d1c566ad48cc49de9e6c1931a91715"}
+{"type":"run_start","v":1,"verb":"extract","mode":"agent","trace":"/root/.testmuai/kaneai/assurance/ctx-06290e4951b5/logs/extract-as-20261216T1253-0xdc298u.log","session":"as-20261216T1253-0xdc298u"}
+{"type":"corpus","v":1,"verb":"extract","sources":[{"source_id":"knot-matches","cid":"sha256:dda130623d46d009b09420bfbca9ff1128d1c566ad48cc49de9e6c1931a91715"}],"skipped":[]}
+{"type":"source_start","v":1,"verb":"extract","source_id":"knot-matches","cid":"sha256:dda130623d46d009b09420bfbca9ff1128d1c566ad48cc49de9e6c1931a91715","index":1,"total":1,"resumed":false}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"thinking_done","label":"thought for 0.9s"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"tool","label":"→ list sources…"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"tool","label":"→ list a source's items…"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"tool","label":"→ find similar items…"}
+{"type":"usage","v":1,"verb":"extract","credits":1.29,"total_credits":1.29}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"decision","label":"checking which sources there are"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"tool","label":"✓ list sources"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"decision","label":"checking what came from a source"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"tool","label":"✓ list a source's items"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"decision","label":"checking a possible duplicate"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"tool","label":"✓ find similar items"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"thinking_done","label":"thought for 1.0s"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"tool","label":"→ propose use-cases…"}
+{"type":"usage","v":1,"verb":"extract","credits":1.84,"total_credits":3.13}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"decision","label":"putting the result together"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"tool","label":"✓ propose use-cases"}
+{"type":"commit","v":1,"verb":"extract","source_id":"knot-matches","proposal_id":"20261216T125300-knot-matches","trusted":0,"derived":1,"archived":0,"superseded":0,"assumed":0,"evidence_matched":0,"minted":[{"cid":"sha256:3478fcb16af644bd2d588d71b9aca7d1c024bae34f5bf680dc876c45d5266771","logical_id":"uc-7"}]}
+{"type":"done","v":1,"verb":"extract","status":"complete","exit_code":0}

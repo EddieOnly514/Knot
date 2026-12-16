@@ -1,0 +1,5 @@
+stage	exit	seconds	credits	command
+01-01-ingest-matches	0	14	3.13	kane-cli context ingest spec/knot-matches.md --mode agent --local
+02-02-review	0	1	0.0	kane-cli context review --approve uc-7 --json --mode agent
+03-03-design-uc-7	0	56	16.17	kane-cli design tests --use-case uc-7 --mode agent --max 5
+04-run-matches-baseline	1	594	468.28	kane-cli testrun run --from-context t-7,t-9,t-20,t-21,t-34,t-42,t-43,t-44,t-47,t-48,t-55,t-59,t-60,t-62,t-63,t-64,t-65,t-66,t-67,t-68,t-69,t-70,t-71,t-72,t-73 --parallel 4 --headless --on-failure continue --agent --name c030-matches-baseline

@@ -134,8 +134,8 @@ function LoginForm() {
           </div>
         )}
 
-        <form onSubmit={handleEmailSignIn} className="space-y-4">
-          <div className="space-y-3">
+        <form onSubmit={handleEmailSignIn} className="space-y-6">
+          <div className="space-y-5">
             <div className="relative">
               <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-zinc-400">
                 <Mail className="w-4 h-4" />

@@ -234,7 +234,7 @@ function OnboardingContent() {
                                     value={firstName}
                                     onChange={(e) => setFirstName(e.target.value)}
                                     placeholder="First name"
-                                    className="h-11"
+                                    className="h-12"
                                 />
                             </div>
                             <div>
@@ -245,7 +245,7 @@ function OnboardingContent() {
                                     value={lastName}
                                     onChange={(e) => setLastName(e.target.value)}
                                     placeholder="Last name"
-                                    className="h-11"
+                                    className="h-12"
                                 />
                             </div>
                         </div>
@@ -259,7 +259,7 @@ function OnboardingContent() {
                                 value={school}
                                 onChange={(e) => setSchool(e.target.value)}
                                 placeholder="e.g. UCLA, USC, Stanford..."
-                                className="h-11"
+                                className="h-12"
                             />
                         </div>
 
@@ -272,7 +272,7 @@ function OnboardingContent() {
                                 value={phone}
                                 onChange={(e) => setPhone(e.target.value)}
                                 placeholder="(555) 555-5555"
-                                className="h-11"
+                                className="h-12"
                             />
                         </div>
 

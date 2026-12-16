@@ -405,3 +405,14 @@ A rebrand-style change touching every page: headings switch to a serif display f
   - The one failure is the **parallel count race I left in at cycle 030**. Decline test baseline "4 pending" (Ava already approved by the accept test), then "2" after the decline: the accept test's effect landed inside the decline window. Heal restarted on consumed state, found no Liam, and the verdict said "reset or seed the test account" (`automation_bug` 0.97).
   - That test has now failed for a non-product reason in 033, 038 and 040, and for a product reason (B8) in 037/039 with the same "seed" wording. **A flaky test plus a misfiling verdict means its real catches look exactly like its noise.** That's the realistic way teams learn to ignore a test.
 - Kept the typography (a real product change). Next: fix the race at the test level.
+
+## Cycle 041: fix the count race (evolve) + B10, "Party of N" silently hidden for solo riders
+- **Evolve uc-7** (`--because`: "the count is shared with the parallel accept test… assert the count equals the visible rows; no baseline"): **replaced only t-79 → t-81**, retained t-77/t-80. The new step 4 reads exactly as asked. Third precise evolve in a row (027, 037, 041).
+- **B10, a "declutter" change:** incoming cards show "Party of N" only when N > 1. Every seeded requester is a party of 1, so the field disappears from all cards. R7.2 lists "Party of N" as a required field; only the read-only test (t-77, step 5) asserts it. It's an *omission*, which is the hardest kind for a visual checker.
+- **Prediction:** t-77 catches it on replay if its recorded analyze step really looks for "Party of" per row. Risk: the analyzer accepts the absence or treats "Party of N" as optional (the containment-style leniency of 032).
+- **Run: 23/25.** 775 s, 499 credits.
+  - **B10 caught:** t-77 failed `application_issue` (**0.99**): "The incoming request cards show the requester, school, route, time, and actions, but do not show the party size." It lists every field it *did* find, so the omission is unambiguous. Omissions are easier than redactions: there's nothing on screen to read leniently.
+  - **Race fixed:** the evolved decline test (t-81) passed on first authoring, and its step 4 compares the count with the visible rows.
+  - required-omissions failed with the known replay defect (cycle 018): "could not compare that count because the earlier baseline was not available". Replay skips value-storing steps, then heal (488 s) still can't get the baseline. `automation_bug` 0.98, correct.
+- Sumo, hourly kane-cli credits: 14h 2,441, 15h 2,066. About **23.5k credits today**; continuous looping runs at about 2.1–2.5k credits per hour.
+- Reverted B10.

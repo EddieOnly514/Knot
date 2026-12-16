@@ -52,6 +52,7 @@ Legend: 🔴 critical · 🟠 important · 🟡 minor/UX · ✅ verified working
 | C9 | After every command: "Skill update available: not installed → 0.1.4" even when the skill was never installed — noisy. |
 | C11 | The same finding is **reworded between runs** ("The page sent POST https://stats.g.doubleclick.net…" became "POST to unlisted host stats.g.doubleclick.net blocked by the read-only gate"), and the exploration's findings list is cumulative across runs, so you can't tell what a given run found or diff two runs. |
 | C12 | `explore view` ignores SIGTERM to its wrapper: killing `kane-cli explore view` leaves the server process running on its port. |
+| C13 | **Credit usage doesn't add up.** Balance went 49,042.8 → 46,050.5 (≈2,992) while the CLI's own `credits_consumed` for every run and exploration this session sums to ≈330. Suspects: the exploration "assurance context" job (on by default, runs on HyperExecute after each exploration), or other usage on the account. Each pass now logs balance before/after. |
 | C10 | `explore sessions --run` reports `findings: 12` but has no way to list them; findings are only visible through `explore view` (a local web server) or the web dashboard. Local evidence `screenshots/` was empty although `finding_screenshots: 11`. |
 
 ## D. Test Manager — what makes it confusing

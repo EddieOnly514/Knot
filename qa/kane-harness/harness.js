@@ -81,6 +81,8 @@ if (require.main === module) (async () => {
   const all = JSON.parse(fs.readFileSync(path.join(DIR, 'cases.json'), 'utf8'));
   const want = process.argv.slice(2);
   const cases = want.length ? all.filter((c) => want.includes(c.id)) : all;
+  const balance = () => Number((execFileSync('kane-cli', ['balance'], { encoding: 'utf8' }).match(/([\d.]+)\s*$/m) || [])[1]);
+  const bal0 = balance();
   execFileSync('kane-cli', ['config', 'project', PROJECT], { stdio: 'ignore' });
   const results = [];
   for (const c of cases) {
@@ -100,6 +102,10 @@ if (require.main === module) (async () => {
     fs.appendFileSync(path.join(OUT, 'results.jsonl'), JSON.stringify(r) + '\n');
   }
   execFileSync('kane-cli', ['config', 'set-window', '1920x1080'], { stdio: 'ignore' });
+  const bal1 = balance(); const reported = results.reduce((a, r) => a + (r.kane.credits || 0), 0);
+  const credit = { balance_before: bal0, balance_after: bal1, balance_delta: +(bal0 - bal1).toFixed(2), cli_reported: +reported.toFixed(2) };
+  process.stderr.write(`credits: ${JSON.stringify(credit)}\n`);
+  fs.appendFileSync(path.join(OUT, 'credits.jsonl'), JSON.stringify({ run: RUN_TAG, ...credit }) + '\n');
   fs.writeFileSync(path.join(RUN_DIR, 'summary.json'), JSON.stringify(results, null, 2));
   execFileSync('node', [path.join(DIR, 'report.js')], { stdio: 'inherit' });
 })();

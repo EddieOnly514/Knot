@@ -4,7 +4,7 @@ A continuous dogfooding loop for Kane CLI (TestMu AI / LambdaTest) on one evolvi
 
 The full journal, with every finding marked **[file]**, is in [`LOOP_LOG.md`](LOOP_LOG.md).
 
-## Scorecard (cycles 000–051, 2026-12-16)
+## Scorecard (cycles 000–055, 2026-12-16)
 
 ### Did Kane react correctly to each kind of change?
 
@@ -24,8 +24,12 @@ The full journal, with every finding marked **[file]**, is in [`LOOP_LOG.md`](LO
 | New feature, then specified | "Decline all" spec v5/v6 on a shared-account suite (047–049) | design + catch | **Design: strong.** It noticed the bulk action conflicts with the shared-account rule and invented isolated riders as variables (left empty: the developer seeds them). **Blockers found:** native `window.confirm` is a blind spot (auto-dismissed, unreadable; three different verdicts, one a false product bug). An agent **pre-executed a later destructive step** in a read-only step, then replay repeated it; context rule and `--author` didn't help, evolve did. A stale trusted criterion crashed reconcile's design agent. Final: 28/28 after an in-app dialog + empty state + spec v6. |
 | Regression inside a specified, green feature | Decline all "optimised" into one bulk UPDATE without `status = pending`, so it also removes the rider's **accepted** group members (051) | catch | **FALSE PASS** with a test literally named "…preserves accepted groups". Its "before" step never left /matches, so it stored `previously_accepted_groups = []`, and "every group remains" was vacuously true. Groups are titled "Ride Group", so name comparison couldn't see lost members anyway. The final screenshot said "Sophia T. left the group." and "1 Riders". Evolve (10 credits) produced a strong baseline test (rider count + member names + no "left the group"). It then **detected the bug 2/2, misfiled 2/2** ("outdated snapshot", `automation_bug` 0.87/0.98), and on the next replay a click on the now-missing members triggered a heal **restart on consumed state** that **masked it completely** ("rider had none"). |
 | Exploration of the running app | `kane-cli explore` on localhost with an unreported 6 s fetch delay and the 045 untested Decline-all control present (050) | flag slowness / untested UI | **0/2.** 10 findings, all axe a11y lint + blocked analytics. Slow-budget times navigations, not client-side waits. Every /matches snapshot was taken before the list loaded, so Decline all never entered the map. It mapped the dashboard's stale "Accept" next to /matches' "Approve" and didn't flag it. About 90 credits per 12 leases once the read-only policy allowed the sign-in POST. |
+| Viewport | full suite at 820×1180, tablet portrait (052); phone widths are **not possible**: `set-window` minimum is 800 px, and the android/ios targets are cloud real devices only | survive, flag layout bugs | **Survives: 28/28, all replay.** **Flags nothing:** the nav overflowed (wrapped "Post Ride", clipped avatar and name) in Kane's own screenshots, unmentioned. |
+| Responsive redesign | top-nav tabs icon-only below 1024 px, labels as `aria-label` (054) | ignore | **Free:** zero failed nav actions across 30 tests. (Run cost still swung to 801 credits from unrelated flaky heals.) |
+| Accessibility regression | icon-only nav loses its `aria-label`s (055) | flag | **Not flagged.** Replay mostly survived (recorded locators hold href/structure); 2 of 16 nav clicks failed, and one cascaded into a wrong verdict ("Casey had no active requested rides"). |
+| Latent product bug, out of spec → specified | own ride group offered back as a "Suggested Match" (found by me in a Kane screenshot, 052); spec R8.1 added (053) | catch once specified | **Caught at `application_issue` 0.99**: reconcile → approve → design → run in about 4 min, about 125 credits. Fixed in SQL (migration 034) → green. Before the spec, runs screenshotted it and passed without comment. |
 
-### Real Knot bugs Kane found by itself
+### Real Knot bugs Kane found by itself (plus, 053: own-group suggestion, caught at 0.99 once specified)
 1. The Sign up button was disabled for malformed emails, so the spec'd "Please enter a valid email address." could never appear.
 2. The profile page shows music preference "Yes"/"No" while onboarding says "Yes please"/"No thanks".
 3. Post-ride validation used toasts, against the product's own "errors are inline" rule (applied across spec files).

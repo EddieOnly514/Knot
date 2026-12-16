@@ -660,3 +660,20 @@ The top nav and mobile drawer label changed; `/post` is unchanged. Both specs na
   - **t-59 (hand-edited in 059) replayed cleanly** for the first time in 9 runs.
 - **Pattern confirmed:** whether a UI change is free or catastrophic depends on how each step happened to be recorded (href, aria-label or text), which the user can't see. Any failure after a signup step turns into a consumed-state cascade.
 - Product decision: revert (the specs are right). Rebuilt.
+
+## Cycle 061: silent regression: Seats needed offers 5 and 6 people (R6.4 says up to 4); plus a correction to 060
+A developer extended the dropdown "for bigger groups" (`[1…6]`, plus the URL-param whitelist). The spec and the group cap say 4. I ran only the post-ride tests to save credits.
+- **Prediction:** the seats test ("exactly 1, 2, 3 and 4 people… no 5 people choice") catches it as a product issue.
+- **Run (6 tests): caught.** `application_issue` **0.99**, "The Seats needed menu shows 5- and 6-person choices even though it should stop at 4 people." 451 s, 398 credits (two unrelated heals).
+- Reverted. Verify run: seats green.
+- **Correction to 060:** I wrote "t-59 replayed cleanly for the first time"; **wrong, t-59 didn't run at all in 060.** The chain:
+  1. Kane noticed my hand edit during 059's `--author` run, minted the edited file as a new version, and flagged it "review: edited on disk".
+  2. The 059 `context revert` had dropped the `t-59` slug ("slug unassignment unsupported, reassign manually"), so the new version was listed by **hash only** (`sha256:91f4180feeb2`).
+  3. My harness only recognised `t-N` ids, so `live_tests.py --prune` **deleted the file** before 060.
+  
+  The fix:
+  - `t-N` names are reserved, so `context name … t-59` is refused. Named it `required-omissions` and set the file's frontmatter id to match (otherwise `--from-context` says "no minted test file").
+  - `live_tests.py` now accepts any live id and only prunes when neither the id nor the title is live.
+  
+  **Takeaway:** reverts and on-disk edits work, but the bookkeeping they leave (lost slugs, review states, hash ids) breaks tooling built on the CLI's ids.
+- **Verify run:** `required-omissions` **passed in 146 s, almost all replay** (14 replayed / 1 authored), vs 440–830 s of healing in every run from 051 to 058. **The hand edit (no stored baselines) fixed the chronic flake.** The seats test passed. 162 s, 134 credits.

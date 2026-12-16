@@ -1,0 +1,3 @@
+Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
+
+error: --from-context: 'required-omissions' has no minted test file under /home/user/Knot/kane/ws/.testmuai/tests — re-run the design for this suite, or restore the deleted file

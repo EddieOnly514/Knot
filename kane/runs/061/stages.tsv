@@ -1,0 +1,4 @@
+stage	exit	seconds	credits	command
+01-run-seats6	1	451	397.92	kane-cli testrun run --from-context t-70,t-60,t-69,t-68,t-91,t-92 --parallel 4 --headless --on-failure continue --agent --name c061-seats6
+02-verify	2	1	0.0	kane-cli testrun run --from-context t-70,required-omissions --parallel 2 --headless --on-failure continue --agent --name c061-verify
+03-verify2	0	162	134.23	kane-cli testrun run --from-context t-70,required-omissions --parallel 2 --headless --on-failure continue --agent --name c061-verify

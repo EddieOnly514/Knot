@@ -1,6 +1,6 @@
 # Knot web: account creation and onboarding requirements
 
-Version: 4
+Version: 5
 Product: Knot, web app built with Next.js and Supabase.
 
 ## Environments
@@ -27,8 +27,8 @@ Out of scope for this document: Google sign-in, email verification links, photo 
 
 ## R1. Create an account with email and password
 
-- R1.1 The signup page is at `/signup`. It shows an email field (placeholder "Enter email") and a password field (placeholder "Enter password").
-- R1.2 If the email is not a valid address, pressing "Sign up" does not create an account and shows the inline error "Please enter a valid email address." The "Sign up" button is enabled whenever both fields have text.
+- R1.1 The signup page is at `/signup` and works in two steps. Step 1 shows only an email field (placeholder "Enter email") and a "Continue" button. After a valid email, step 2 shows the chosen email with a "Change" link, a password field (placeholder "Enter password") and the "Sign up" button. "Change" goes back to step 1.
+- R1.2 If the email is not a valid address, pressing "Continue" stays on step 1 and shows the inline error "Please enter a valid email address." The "Continue" button is enabled whenever the email field has text.
 - R1.3 Passwords shorter than 6 characters are refused with an inline error, and no account is created.
 - R1.4 If the email already belongs to an account, signup does not create a second account and shows an inline error.
 - R1.5 After a successful signup the rider lands on `/onboarding`.

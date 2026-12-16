@@ -1,0 +1,2 @@
+stage	exit	seconds	credits	command
+01-run-l5-two-step-signup	1	528	473.73	kane-cli testrun run --from-context t-7,t-8,t-9,t-12,t-20,t-21,t-30,t-31,t-32,t-34,t-35,t-38,t-39,t-40 --parallel 4 --headless --on-failure continue --agent --name c010-l5-two-step-signup

@@ -1,0 +1,16 @@
+Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
+
+[lock] run not committed (failed); discarding playground lock
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+
+coverage: 72% across this folder's 5 use-cases, from this run's tests
+  this run reached 5 use-cases: 55 criteria passed, 18 failed
+
+Evidence — view locally:
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/d34d00cd-f7e6-4398-9890-e92fb62669d5.evidence   # execution
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/d34d00cd-f7e6-4398-9890-e92fb62669d5.evidence   # .testmuai/tests/invalid-email-is-refused-at-continue_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/d34d00cd-f7e6-4398-9890-e92fb62669d5.evidence   # .testmuai/tests/five-character-password-fails-after-continue_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/d34d00cd-f7e6-4398-9890-e92fb62669d5.evidence   # .testmuai/tests/registered-email-fails-after-valid-email-continue_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/d34d00cd-f7e6-4398-9890-e92fb62669d5.evidence   # .testmuai/tests/fresh-rider-completes-two-step-signup_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/d34d00cd-f7e6-4398-9890-e92fb62669d5.evidence   # .testmuai/tests/change-corrects-the-selected-signup-email_test.md (authored)

@@ -677,3 +677,12 @@ A developer extended the dropdown "for bigger groups" (`[1…6]`, plus the URL-p
   
   **Takeaway:** reverts and on-disk edits work, but the bookkeeping they leave (lost slugs, review states, hash ids) breaks tooling built on the CLI's ids.
 - **Verify run:** `required-omissions` **passed in 146 s, almost all replay** (14 replayed / 1 authored), vs 440–830 s of healing in every run from 051 to 058. **The hand edit (no stored baselines) fixed the chronic flake.** The seats test passed. 162 s, 134 credits.
+
+## Cycle 062: steady state, no product change (after fixing required-omissions)
+- **Run: 30/31.** **609 s, 485 credits**, down from 801–1,284 s and 843–1,022 credits in 054–058. `required-omissions` replayed cleanly; t-21 passed (replay 5 / author 1).
+- **The one failure is a false product bug:** `expired-departure`, `application_issue` 0.97, "The Post Ride form accepted a departure time that had already passed." DB: the posted ride (rider Ari) was created at **23:09:01** with window **22:45–23:15** (11 PM ±15 min). R6.8 refuses only a window that has *already passed*; at 23:09 it hadn't. **The product was right.** The agent picks "an hour that has already passed" relative to the wall clock and ignores the flexibility it chose itself, so near the top of an hour it builds a still-open window and blames the app. Second occurrence (the README records one at 0.94). A time-of-day flake with a confident wrong verdict.
+- **Remaining heal tax (every run):**
+  - `past-date-choices` replays a recorded "Tuesday, December 15th" click, so **date-relative recordings rot daily** and heal each day.
+  - `exact-pickup` (24-hour) healed for 281 s.
+  - `expired-departure` as above.
+- **Steady-state cost after the cleanup: about 485 credits and 10 min for 31 tests**, of which about 60% is these three heals. The pure-replay floor is about 250 credits.

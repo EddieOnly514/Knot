@@ -1,0 +1,13 @@
+Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
+
+[lock] run not committed (commit did not land); discarding playground lock
+warn: discardLock failed: other (HTTP 409): Playground session has expired — call /playground to start a new session
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+
+coverage: 85% across this folder's 7 use-cases, from this run's tests
+  this run reached 7 use-cases: 117 criteria passed, 9 failed
+
+Evidence — view locally:
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/630f7440-a8f8-42d8-8c99-746e152eda85.evidence   # execution
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/630f7440-a8f8-42d8-8c99-746e152eda85.evidence   # .testmuai/tests/accept-ava-s-into-messages-and-show-casey-s-ride-route_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/630f7440-a8f8-42d8-8c99-746e152eda85.evidence   # .testmuai/tests/decline-liam-b-without-creating-his-messages-group_test.md (authored)

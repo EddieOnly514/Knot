@@ -1,0 +1,3 @@
+stage	exit	seconds	credits	command
+01-reconcile-matches-v3	0	76	26.48	kane-cli maintain reconcile --from spec/knot-matches.md --source-id knot-matches --mode override --json
+02-run-privacy-r76	1	743	524.62	kane-cli testrun run --from-context t-7,t-9,t-20,t-21,t-34,t-42,t-43,t-44,t-47,t-48,t-55,t-59,t-60,t-62,t-63,t-64,t-65,t-66,t-67,t-68,t-69,t-70,t-74,t-75,t-76 --parallel 4 --headless --on-failure continue --agent --name c033-privacy-r76

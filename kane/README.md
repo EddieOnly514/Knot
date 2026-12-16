@@ -4,7 +4,7 @@ A continuous dogfooding loop for Kane CLI (TestMu AI / LambdaTest) on one evolvi
 
 The full journal, with every finding marked **[file]**, is in [`LOOP_LOG.md`](LOOP_LOG.md).
 
-## Scorecard (cycles 000–027, 2026-12-16)
+## Scorecard (cycles 000–033, 2026-12-16)
 
 ### Did Kane react correctly to each kind of change?
 
@@ -18,6 +18,7 @@ The full journal, with every finding marked **[file]**, is in [`LOOP_LOG.md`](LO
 | Performance | +4 s on posting a ride | flag | **Invisible** (no spec time limit, and no "step got slower" signal surfaced). |
 | Spec change | inline errors (v3), toasts not tested (v4), two-step signup (v5), new spec: post a ride | reconcile / evolve | **Strong.** Reconcile rewrote exactly the affected tests twice. Evolve `--because` in plain English fixed test-design faults precisely. |
 | Silent regression | default pref (B2), missing CO2 tile (B6), silent login error (B4), dropped bio (B5), PM saved as AM (B7), redirect to /profile (B1), whitespace name (B3) | catch | **3/7 caught** with exact, ticket-ready diagnoses. **B5** was seen but filed as "test data issue". **B7** was missed by coverage, then **false-PASSED twice** once a test existed. **B1**: 6 tests false-PASSED because heal *clicked Dashboard* before asserting the URL. **B3**: missed (no edge-case input generated). |
+| Privacy leak (backend-only) | requester's full last name shown on /matches ("Ava Singh" vs "Ava S."), shipped as a new SQL migration | catch | **Spec v2 (positive wording, "first name plus last initial"): FALSE PASS.** The analyzer read "Sam Lopez" as containing "Sam L." (cycle 032), and heal logged "Accepting **Ava Singh**'s request" without comment. **Spec v3 (exact format + explicit counter-example): caught, `application_issue` 0.99** on the reconciled test (cycle 033). |
 
 ### Real Knot bugs Kane found by itself
 1. The Sign up button was disabled for malformed emails, so the spec'd "Please enter a valid email address." could never appear.
@@ -33,8 +34,10 @@ The full journal, with every finding marked **[file]**, is in [`LOOP_LOG.md`](LO
 3. **Bug classifier:** it blamed the app (0.94) for accepting a departure window that had not passed (the agent ignored the ±15 min it had chosen). It files spec drift as `automation_bug` ("the flow *intentionally* differs"), files real data loss as `test_data_issue`, and once told the developer to change product copy to match a test's own wording bug.
 4. **Replay and heal state:** replay **skips value-storing steps**, so any test that remembers a value (generated name, count, created id) passes when authored and fails on every replay. Recordings freeze "unique" values (signup emails). Heal re-runs non-repeatable setup and fails on "already registered". This only works because the harness resets the DB every run.
 5. **Coverage counts options, not behaviour.** "Offers AM and PM" is a criterion; "a PM ride is saved as PM" isn't. AC-121 was "proven" by a single AM case.
-6. **Test-design gaps that recur:** empty variable stubs that runs proceed with (2), substring "absence" checks, an email domain mistaken for the site URL, and no isolation between parallel tests sharing an account.
-7. **Lifecycle bookkeeping:** reconcile leaves replaced tests on disk with `stale_created: 0`. `evolve_diff` lists kept tests as both superseded and minted.
+6. **Containment semantics in checks.** "Shows first name and last initial" passes on "Sam Lopez", because the full value contains the redacted one. It hits every redaction, truncation and absence check unless the spec spells out the exact format and a counter-example (cycles 011, 032).
+7. **Test-design gaps that recur:** empty variable stubs that runs proceed with (2), substring "absence" checks, an email domain mistaken for the site URL, and no isolation between parallel tests sharing an account.
+8. **Heal on consumed state:** when a later check fails, heal restarts the whole test, but the earlier action (decline Liam) already changed server state, so it reports "request not present" (cycle 033).
+9. **Lifecycle bookkeeping:** reconcile leaves replaced tests on disk with `stale_created: 0`. `evolve_diff` lists kept tests as both superseded and minted.
 
 ### What a user can do today: context rules tested against live bugs
 | Failure mode | Rule added to `.testmuai/context.md` | Result |
@@ -70,7 +73,7 @@ Kane drives local headless Chrome against localhost; test runs upload to Test Ma
 
 | Path | What |
 |------|------|
-| `spec/` | Requirement documents Kane ingests: `knot-onboarding.md` (v5), `knot-post-ride.md` (v1) |
+| `spec/` | Requirement documents Kane ingests: `knot-onboarding.md` (v7), `knot-post-ride.md` (v1), `knot-matches.md` (v3) |
 | `ws/` | Kane's local context store (`--local`): use cases, criteria, tests, variables, `context.md` |
 | `changes/backlog.md` | Change catalogue by kind (visual / layout / spec / silent regression), with expected Kane outcome |
 | `changes/apply_*.py` | Scripted larger app changes (e.g. L5 two-step signup) |

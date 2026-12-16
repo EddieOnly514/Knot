@@ -48,5 +48,10 @@
     "value": "LAX",
     "secret": false,
     "description": "Destination text-box value for a test ride; choose a different location in the local Knot test environment."
+  },
+  "pending_requester_full_last_names": {
+    "value": "Singh, Brooks, Lopez, Patel, Lee",
+    "secret": false,
+    "description": "Independent fixture of the full last names of all pending requesters for the Casey test account, to detect surname disclosure anywhere on /matches."
   }
 }

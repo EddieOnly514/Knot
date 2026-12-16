@@ -1,11 +1,11 @@
 ---
 assurance:
-  id: t-73
-  base: sha256:02125a69c89d2e29aea94d7c283f15c7d3aae9a65a886c8796a25e23d8e1845c
+  id: t-76
+  base: sha256:7c82371dab0c3052ee5d029c6e71e6e1c93967a45f655a60666be6abe0bf9264
 ---
-# Inspect read-only incoming request details and pending count
+# Inspect read-only incoming request details and pre-acceptance privacy
 
-> Inspect the pending count and requester details and controls without changing any request.
+> Inspect the pending count, requester details, exact abbreviated names and absence of full surnames anywhere on /matches without responding.
 
 ## Step 1
 
@@ -26,3 +26,11 @@ In Incoming Requests, count the currently pending request rows independently and
 ## Step 5 @verifies ac-135, ac-136, ac-137, ac-138, ac-139, ac-140, ac-141
 
 In Incoming Requests, inspect every pending request row without responding, including Sam L., Jamie P. and Morgan L., then assert each row shows the requester's first name and last initial, the school, pickup → destination, departure time, Party of N, a Decline button, and an Accept button.
+
+## Step 6 @verifies ac-155
+
+On /matches, inspect the complete displayed name text of every pending requester in Incoming Requests before any response, then assert each name is exactly their first name, one space, a single uppercase last initial and a period, with no trailing surname or other characters.
+
+## Step 7 @verifies ac-154
+
+On /matches before accepting any request, inspect all visible text and rendered DOM text across the page against the independently supplied pending requester surnames in {{pending_requester_full_last_names}}, then assert none of those pending requesters' full last names appears anywhere on /matches.

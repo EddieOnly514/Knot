@@ -1,0 +1,47 @@
+{"type":"evolve_target","v":1,"verb":"evolve","ref":"uc-8","use_case":"uc-8","pairs":3,"because":"False pass in cycle 051: the bulk-decline confirm test (t-87) passed while Decline all also rejected the rider's previously ACCEPTED members. /messages showed 'Sophia T. left the group.' and the group's rider count dropped from 3 to 1. Root causes: step 4 never navigated to /messages, so previously_accepted_groups was stored as [] and 'every group remains' was vacuously true; groups are titled 'Ride Group', not by member names, so comparing group names cannot detect lost members. The test must open /messages (actually navigate there) before the decline, open the accepted group and record its rider count and member names, then after confirming Decline all re-open the same group and assert the same rider count and the same member names, with no 'left the group' system message."}
+{"type":"child_start","v":1,"verb":"evolve","child":"design","subject":"uc-8"}
+{"type":"run_start","v":1,"verb":"design","mode":"agent","trace":"/root/.testmuai/kaneai/assurance/ctx-06290e4951b5/logs/design-as-20261216T1902-5kay9jz6.log","use_case":"sha256:38c9f3f630f60667248acb9a695fb5292d0cfe847375ea420f2bbe3c56441446","session":"as-20261216T1902-5kay9jz6"}
+{"type":"message_sent","v":1,"verb":"design","sid":"design-20261216T190245-0127c929","chars":1043}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read source…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read an item…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ list sources…"}
+{"type":"usage","v":1,"verb":"design","credits":4.11,"total_credits":4.11}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what the source says"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what's already there"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read an item"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking which sources there are"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ list sources"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read source…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ search source…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read history…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read history…"}
+{"type":"usage","v":1,"verb":"design","credits":1.45,"total_credits":5.56}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what the source says"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"searching the source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✗ search source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking an item's past versions"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read history"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking an item's past versions"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read history"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read an item…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read an item…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ search source…"}
+{"type":"usage","v":1,"verb":"design","credits":1.52,"total_credits":7.08}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what's already there"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read an item"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what's already there"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read an item"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"searching the source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ search source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ propose design…"}
+{"type":"usage","v":1,"verb":"design","credits":3.11,"total_credits":10.19}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"putting the result together"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ propose design"}
+{"type":"commit","v":1,"verb":"design","acs":0,"scenarios":0,"tests":3,"gaps":0,"warnings":0,"minted":[{"temp_ref":"t1","cid":"sha256:b7150e17fe57b65dcb863293397e55fc961728f01ad9c52ff9859201f97bf9f2","logical_id":"t-88"},{"temp_ref":"t2","cid":"sha256:7f783b106b11903ed410388e66c2cfec7854f8acc64abb7285156c16ad08c757"},{"temp_ref":"t3","cid":"sha256:d2ee94b7b7555c70cf27a11982db289b207df887e0748a1d3f82cd3e7cf0ff85"}]}
+{"type":"receipt","v":1,"verb":"design","commit_n":1,"phase":"tests","committed":[{"temp_ref":"t1","cid":"sha256:b7150e17fe57b65dcb863293397e55fc961728f01ad9c52ff9859201f97bf9f2","logical_id":"t-88"},{"temp_ref":"t2","cid":"sha256:7f783b106b11903ed410388e66c2cfec7854f8acc64abb7285156c16ad08c757"},{"temp_ref":"t3","cid":"sha256:d2ee94b7b7555c70cf27a11982db289b207df887e0748a1d3f82cd3e7cf0ff85"}],"reused":0,"rejected":[],"warnings":[],"parity":{"live_scenarios":3,"live_tests":3,"missing":[],"blocked":[],"unresolved_blockers":[]}}
+{"type":"session_complete","v":1,"verb":"design","sid":"design-20261216T190245-0127c929"}
+{"type":"child_end","v":1,"verb":"evolve","ok":true,"dur_s":29,"exit_code":0}
+{"type":"evolve_diff","v":1,"verb":"evolve","use_case":"uc-8","generation":{"before":301,"after":307},"superseded":[{"scenario":"sc-53","test":"t-87"}],"minted":[{"scenario":"sc-53","test":"t-88"}],"retained":[{"scenario":"sc-51","test":"t-84"},{"scenario":"sc-52","test":"t-85"}],"moves":[{"ac":"ac-168","before":["t-87","t-84","t-85"],"after":["t-84","t-88","t-85"]},{"ac":"ac-169","before":["t-87","t-84","t-85"],"after":["t-84","t-88","t-85"]},{"ac":"ac-170","before":["t-87"],"after":["t-88"]},{"ac":"ac-171","before":["t-87"],"after":["t-88"]},{"ac":"ac-172","before":["t-87"],"after":["t-88"]},{"ac":"ac-174","before":["t-87"],"after":["t-88"]},{"ac":"ac-175","before":["t-87"],"after":["t-88"]},{"ac":"ac-176","before":["t-87"],"after":["t-88"]}]}
+{"type":"done","v":1,"verb":"evolve","status":"complete","exit_code":0}

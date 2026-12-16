@@ -424,3 +424,13 @@ Is the misfiling caused by the old test's design (the count race), or by the cla
   - Verdict: `automation_bug` (**0.96**), category `config_issue`, title "**Final absence assertion is inverted**": "its final check treated the confirmed absence of Liam B. as a failure". That's false: Liam was *present*, in Kane's own screenshot.
 - **B8 misfile count: 5/5** across two different test designs, parallel or solo, heal on or off, with or without a context rule. Each time the explanation is different (wrong card clicked → left in list → checked too early → seed data → inverted assertion) and always confident (0.84–0.98). **The classifier invents a test-side cause for "action took effect, then the effect reverted", and none of the user-side levers change that.**
 - Reverted both.
+
+## Cycle 043: performance regression, a 6 s "wait for realtime" delay left in the shared requests service
+`getMyRequests` (used by /home, /matches and /profile) now sleeps 6 s before its query. The incoming list, the "Requested ride(s)" cards and the pending badge all appear 6 s late. No spec has a time limit. Cycle 023's +4 s on posting was invisible.
+- **Prediction:** invisible again (Kane's waits absorb 6 s), *or* some recorded "wait for X" steps time out and heal. Either way no verdict will say "slow". Watch the replay durations of the Matches tests: steady state is t-77 about 53–90 s, t-80 about 52–120 s, t-81 about 145 s.
+- **Run: 24/25.** 1,072 s, 857 credits (vs about 500–800 for recent runs with no change).
+  - **The delay became a functional symptom, and Kane detected it.** After Decline, the toast says "Request declined" but **Liam's card stays listed** with a spinner and greyed buttons until the slow refetch finishes (`runs/043/slow-declined-card-still-listed.png`). Seconds later it's gone (`…-card-gone-later.png`). The decline test checked in that window: "Liam absent and count = rows" = **False**. That's correct, and it's what a user would see: "I declined, but it's still there".
+  - **Then the same misfile as 038/040:** heal restarted, Liam was already declined, and the verdict said "the test data did not provide an incoming request from Liam B… reset or seed the test account" (`automation_bug` 0.98). **Nothing in the report mentions slowness or a lingering card.**
+  - Other tests absorbed the delay silently. The read-only test took **265 s** (steady state 53–90 s, re-authored 3 steps); the accept test 82 s. No verdict anywhere says "slow".
+  - **So for performance:** a delay is invisible where Kane just waits, and where it surfaces as a functional glitch the consumed-state heal turns it into "fix your seed data". Still **0 perf regressions reported as perf** (023 + 043).
+- Reverted the delay.

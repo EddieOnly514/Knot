@@ -1,6 +1,6 @@
 # Knot web: responding to incoming ride requests
 
-Version: 7
+Version: 8
 Product: Knot, web app built with Next.js and Supabase. When other riders want to share a ride with you, their requests appear on the Matches page, where you accept or decline them.
 
 ## Environments
@@ -28,6 +28,7 @@ Out of scope: sending requests, the ranking and sort tabs of suggested matches (
 - R7.5 A declined or accepted request does not come back when `/matches` is opened again.
 - R7.7 When two or more requests are pending, the Incoming Requests header shows a "Decline all" button. Pressing it asks for confirmation ("Decline all N requests?"). Cancelling changes nothing. Confirming declines every pending request: the Incoming Requests section stays on the page, shows "0 pending" and the message "No pending requests", and no chat is started with any of them. Groups the rider already accepted are not affected.
 
+- R7.8 The dashboard (`/home`) also shows the rider's pending incoming requests. Each one there offers the same two actions with exactly the same labels as on `/matches`: "Decline" and "Approve" (never "Accept"). Check this read-only on casey's dashboard: look at the buttons on the cards for Sam L., Jamie P. or Morgan L. and do not press them.
 ## R8. Suggested matches
 
 - R8.1 The Suggested Matches list on `/matches` never offers the signed-in rider their own ride, and never offers the ride group they already belong to. A host whose group already has accepted members must not see a suggestion card carrying their own name (for example, the isolated rider in `bulk_decline_email`, whose name is David K., must never see a "David K." suggestion; the rider in `two_pending_email`, Maya R., must never see "Maya R."). Check this read-only: do not press Match Request, Approve or Decline in these checks.

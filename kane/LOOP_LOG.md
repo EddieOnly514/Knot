@@ -695,3 +695,7 @@ A developer extended the dropdown "for bigger groups" (`[1…6]`, plus the URL-p
   - t-82's assertion "…a **Decline button**, and an Approve button" **passed**. The visible label is gone, but the accessible name "Decline request" satisfies it.
   - Same containment semantics as the 032 privacy false pass: a quoted spec label passes on any accessible name containing it. Defensible for users, but visible-copy drift on a destructive control went unflagged. (Compare 035: "Accept" → "Approve" *was* caught, because the old word was gone entirely.)
 - Reverted (spec stands).
+
+## Cycle 064 (paused): spec v8 adds R7.8 (dashboard request labels must match /matches: "Decline"/"Approve", never "Accept")
+- Reconcile (75 s, 32 credits) added exactly one test, t-97, to uc-7 with no collateral.
+- Its run against the current dashboard (still "Accept") was stopped at the user's request before finishing. Resume: run t-97 on the current build, fix the dashboard label, confirm green.

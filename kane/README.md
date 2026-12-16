@@ -4,7 +4,7 @@ A continuous dogfooding loop for Kane CLI (TestMu AI / LambdaTest) on one evolvi
 
 The full journal, with every finding marked **[file]**, is in [`LOOP_LOG.md`](LOOP_LOG.md).
 
-## Scorecard (cycles 000–055, 2026-12-16)
+## Scorecard (cycles 000–059, 2026-12-16)
 
 ### Did Kane react correctly to each kind of change?
 
@@ -28,6 +28,8 @@ The full journal, with every finding marked **[file]**, is in [`LOOP_LOG.md`](LO
 | Responsive redesign | top-nav tabs icon-only below 1024 px, labels as `aria-label` (054) | ignore | **Free:** zero failed nav actions across 30 tests. (Run cost still swung to 801 credits from unrelated flaky heals.) |
 | Accessibility regression | icon-only nav loses its `aria-label`s (055) | flag | **Not flagged.** Replay mostly survived (recorded locators hold href/structure); 2 of 16 nav clicks failed, and one cascaded into a wrong verdict ("Casey had no active requested rides"). |
 | Latent product bug, out of spec → specified | own ride group offered back as a "Suggested Match" (found by me in a Kane screenshot, 052); spec R8.1 added (053) | catch once specified | **Caught at `application_issue` 0.99**: reconcile → approve → design → run in about 4 min, about 125 credits. Fixed in SQL (migration 034) → green. Before the spec, runs screenshotted it and passed without comment. |
+| Display-format change that contradicts the spec | 24-hour times ("18:30 ±30 min") while R6.10 says "9:00 AM ±15 min" (056) | flag | **FALSE PASS with fabricated evidence.** Replay failed correctly. Heal re-ran, and the analyzer reported the observed value as "6:30 PM ±30 min" (not on the page) while its generated check compared against '18:30 ±30 min'. After the spec was updated (057), reconcile replaced exactly the 2 affected tests for 38 credits. |
+| Product setting surfaced by a misfire | Knot's sign-out was global (revokes every device) (057–058) | n/a | A parallel test's agent signed out David to switch riders, killing another test's session. Kane filed "signed-in rider sent to login" as `application_issue` 0.96. Literally true, wrongly attributed; found via the Supabase audit log. Fixed in product (`scope: "local"`) and in tests (one rider per test). |
 
 ### Real Knot bugs Kane found by itself (plus, 053: own-group suggestion, caught at 0.99 once specified)
 1. The Sign up button was disabled for malformed emails, so the spec'd "Please enter a valid email address." could never appear.
@@ -48,6 +50,10 @@ The full journal, with every finding marked **[file]**, is in [`LOOP_LOG.md`](LO
 8. **Agents overstep step boundaries** (048): a "store the names" step also pressed Decline all and confirmed it. The overstep is then recorded and replayed every run.
 9. **Re-authoring is non-deterministic and reconcile is eager.** A one-word spec change (036) made reconcile replace 3 tests (new ids, recordings discarded, about 1,400 credits), and the re-authored accept test lost the interpretation (casey's route, not Ava's) its predecessor had learned. Evolve `--because` fixed it with 1 test replaced, 15 credits.
 10. **Heal on consumed state:** when a later check fails, heal restarts the whole test, but the earlier action (decline Liam) already changed server state, so it reports "request not present" (cycle 033). **In 051 this masked a data-loss regression outright:** a replayed click on the very members the bug removed failed, the restart hit an already-declined rider, and the verdict blamed seeding. Recordings made on buggy code break on fixed code and vice versa, and `--no-adaptive-heal` silently falls back to full authoring, re-recording against whatever build is running.
+12. **Heal fabricates the observed value to satisfy an exact-match assertion** (056): the third false-PASS mechanism. The extracted value was "18:30 ±30 min"; the healed analyzer reasoning said `'6:30 PM ±30 min' -> equals -> PASS`.
+13. **Scoped evolve is destructive** (059): `--because "change ONLY scenario X; keep every other test unchanged"` superseded all 7 tests of the use case and minted 1 (coverage 73% → 0%). Recoverable only with `kane-cli context revert <seq>`, newest first; the store is append-only and `fsck` verifies it.
+14. **Recordings capture heal detours** (059): a step recorded during a heal (clicking "Change email" after "already registered") replays that detour forever. **Secrets aren't injected on replay** in some steps (the password field left blank).
+15. **No cross-test correlation** (057): a failure caused by another parallel test (a global sign-out) is diagnosed in isolation and filed as a product defect.
 11. **Lifecycle bookkeeping:** a criterion trusted once can't be retired after a spec change (no CLI path), and it stalls the design agent (047). reconcile leaves replaced tests on disk with `stale_created: 0`. `evolve_diff` lists kept tests as both superseded and minted.
 
 ### What a user can do today: context rules tested against live bugs

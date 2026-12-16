@@ -1,2 +1,5 @@
 node_modules/
-results/*/*.png
+results/**/*.png
+results/**/.testmuai/evidence/
+results/**/.testmuai/tests/output-*/
+results/**/*.evidence

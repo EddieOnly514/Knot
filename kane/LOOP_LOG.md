@@ -628,3 +628,22 @@ Ride times on the dashboard, /matches and the match-detail dialog switched from 
   - `required-omissions-do-not-post-a-ride` healed for 801 s, the 4th run in a row. It's about 60% of wall time and an estimated 300+ credits per run.
   - The signup-email test.
   - Without them, the suite replays in about 7 min for about 250 credits (as in 051 and 052). **Next: retire or redesign those two instead of paying for heals every run.**
+
+## Cycle 059: try to fix the two chronic flakes; a scoped evolve deletes six unrelated tests
+Goal: stop paying 300–800 credits per run for `required-omissions` (t-59) and the onboarding guidance test (t-21).
+- **Diagnosis:**
+  - **t-21:** step 4's recording **starts with "Clicking the Change email address button"**, an old heal detour (recovering from "already registered") recorded into the step. Every replay clicks a button that doesn't exist on /onboarding, heals, restarts, and re-signs-up a consumed email. **A recording poisoned by its own heal.**
+  - **t-59:** four "capture baseline count" steps whose stored values are lost when a run switches between replay and heal, plus a literal "abcdef" password.
+- **`maintain evolve uc-6 --because "Change ONLY the scenario 'required omissions'…; keep every other uc-6 test unchanged…"`** (57 s, 22 credits) → **superseded all 7 uc-6 tests and minted 1.** That deleted:
+  - the two 24-hour tests reconcile had just made (t-91, t-92)
+  - expired departure, past dates, seats, the notes cap
+  
+  uc-6 coverage: 73% → **0%, "not run", 7 of 26 criteria designed**. Kane's most destructive bug in 59 cycles. Explicit scope instructions in `--because` are ignored, and the `evolve_diff` (`retained: []`) is the only warning.
+- **Recovery worked:** `.context` is git-ignored, but `kane-cli context revert 352 --yes` then `revert 351` (newest first) undid it. `context fsck`: 354 records verified, projection in parity. `git checkout` restored the test files. uc-6 back to 73% with all 7 tests live. **Kane's append-only store plus revert is a real safety net**; it just has to be known about.
+- **Hand edit instead** (what a developer would do): rewrote t-59's markdown. Dropped the 4 baseline steps (19 → 15); the check is now "a brand-new rider's /home lists no requested rides"; `{{knot_test_password}}` instead of the literal. Kane accepted the edited file.
+  - `--author` both (477 s, 394 credits): **t-21 green.** t-59: the new absence check passed twice, then read `true` the third time. Verdict `automation_bug` 0.99, "the dashboard correctly showed no requested rides, but the check treated that correct result as a failure". The DB confirms the new rider has 0 rides. **Correct attribution, flaky absence check.**
+  - Replay both (270 s, 116 credits): **both fail.** t-21: "the password field stayed blank". The secret `{{knot_test_password}}` typed fine while authoring but **isn't injected on replay**. t-59: the same absence-check flip.
+- **Conclusion:** about 530 credits spent; neither flake is fixable with current Kane tools.
+  - Signup-based tests that need a fresh account are structurally fragile: a frozen email, a secret not injected on replay, and heal-restart after signup.
+  - Absence checks ("lists no rides") are non-deterministic.
+  - I'm keeping both tests in the suite (the finding is that they can't be stabilized), and the README cost figures will say how much of each run they consume.

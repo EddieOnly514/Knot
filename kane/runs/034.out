@@ -1,0 +1,32 @@
+rebuilt and restarted http://localhost:3000
+live tests: t-7,t-9,t-20,t-21,t-34,t-42,t-43,t-44,t-47,t-48,t-55,t-59,t-60,t-62,t-63,t-64,t-65,t-66,t-67,t-68,t-69,t-70,t-74,t-75,t-76
+[01-run-topnav] exit=1 1308s credits=919.25 -> kane/runs/034/01-run-topnav.ndjson
+{"type":"testrun_done","execution_id":"f6ca41cc-f798-4c17-a7ab-a7183d81575b","overall_status":"failed","coverage":{"status":"written","pct":90},"v":1,"ts":"2026-12-16T14:07:09.770Z"}
+24/25 passed  (run: failed)
+FAIL exact-pickup-6-30-pm-ride-departure-on-dashboard (82s, replay 3/author 1)
+    why: The matching requested-ride card showed 12:30 PM, while the check expected 6:30 PM.
+    verdict: automation_bug (0.9): The matching requested-ride card showed 12:30 PM, while the check expected 6:30 PM.
+PASS accept-ava-s-into-messages-and-show-casey-s-ride-route (52s, replay 8/author 0)
+PASS bio-overflow-is-ignored-at-the-160-character-cap (20s, replay 2/author 0)
+PASS change-corrects-the-selected-signup-email-2 (25s, replay 5/author 0)
+PASS complete-profile-choices-persist-after-setup-2 (121s, replay 4/author 0)
+PASS correct-credentials-take-a-returning-rider-home-2 (47s, replay 2/author 0)
+PASS decline-liam-b-without-creating-his-messages-group (131s, replay 4/author 3)
+PASS expired-departure-does-not-post-a-ride (233s, replay 2/author 5)
+PASS first-name-only-setup-uses-defaults-and-reaches-home (284s, replay 4/author 0 healed)
+PASS five-character-password-fails-after-continue (25s, replay 5/author 0)
+PASS fresh-rider-completes-two-step-signup (25s, replay 5/author 0)
+PASS future-ride-reaches-matches-and-requested-rides-2 (58s, replay 4/author 0)
+PASS incomplete-rider-access-to-guarded-app-pages-reaches (30s, replay 10/author 0)
+PASS inspect-read-only-incoming-request-details-and-pre (162s, replay 5/author 2)
+PASS invalid-email-is-refused-at-continue (20s, replay 3/author 0)
+PASS missing-first-name-rejects-profile-setup-with-persistent-2 (33s, replay 5/author 0)
+PASS new-rider-sees-first-dashboard-guidance-after-onboarding-2 (24s, replay 6/author 0)
+PASS past-date-choices-in-the-posting-calendar (189s, replay 2/author 0 healed)
+PASS registered-email-fails-after-valid-email-continue-2 (32s, replay 4/author 0)
+PASS required-omissions-do-not-post-a-ride (915s, replay 19/author 0 healed)
+PASS returning-completed-rider-avoids-onboarding-at-later-sign-in (51s, replay 2/author 0)
+PASS seats-needed-choices-through-four (25s, replay 3/author 0)
+PASS signed-out-access-to-guarded-app-pages-reaches-login (24s, replay 7/author 0)
+PASS special-notes-cap-and-counter (41s, replay 3/author 0)
+PASS wrong-password-keeps-a-returning-rider-signed-out (36s, replay 5/author 0)

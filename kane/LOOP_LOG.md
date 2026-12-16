@@ -331,3 +331,18 @@ R7.6: "the name text is exactly the first name, a space, one capital letter and 
     - Expired departure: a frozen signup email ("already registered"), the recurring replay-data issue.
 - Reverted: deleted `034_requester_full_name.sql`. Kept spec v3 and t-76.
 - Sumo (hourly kane-cli credits): 11h 2,453, 12h 2,155, 13h ≥1,077 (partial). Cumulative today about 17.7k.
+
+## Cycle 034: L6, left sidebar → top navigation bar (+ leak reverted)
+A real layout redesign: new `components/top-nav.tsx` (logo, horizontal pill tabs, unread badge, avatar + full name at right). The desktop sidebar and its "Support / Help Center" card are gone; mobile keeps the drawer. No spec mentions the sidebar, but **13 steps in 7 tests literally say "sidebar"** (e.g. "From the Knot sidebar open Matches").
+- **Prediction:** sidebar-bound recorded clicks miss, so heal clicks the same-named tab in the top bar. Expect several heals (2–4 min each), a green or near-green run, and nobody telling us the "sidebar" wording in the tests is now false. t-76 should now pass (leak reverted), probably via heal, since it was authored on the leaky build.
+- **Run: 24/25.** 1,308 s, **919 credits** (about 2.7× steady state).
+  - **The redesign itself was cheap:** most sidebar-worded tests replayed *unchanged* against the top bar (accept Ava: 8 replay / 0 authored), because recorded clicks resolve by link text, not by container. **L6 behaves like L1 (reorder): free.**
+  - **[file] Stale narration:** the replay action log keeps saying "Clicking Post Ride in the **left sidebar**", "Clicking Matches in the Knot sidebar" (60+ lines across the run) while it clicks the top bar. The test text ("From the Knot sidebar open Matches") is now false and nothing flags it. The same class as cycle 023 (copy drift healed silently). Nobody reading the report can tell the UI changed.
+  - **t-76 (privacy) passes** on the fixed build (5 replay / 2 re-authored: the name checks it failed on in 033).
+  - The cost came from two unrelated heals. **required-omissions: 915 s**: an old "no validation-error toast appears" check flaked, then a fill failed and heal re-authored all 17 steps. Plus first-name-only (284 s). Heal cost is driven by flaky leftovers, not by the change under test.
+  - exact-pickup PM: "matching card showed 12:30 PM" (`automation_bug` 0.9). It's the same identity confusion as 033, now 2 runs in a row. A 12:30 ride really exists (another test typed one at about 12:30 server time), so the test is still binding to a card it didn't create.
+  - **Correction after checking the DB:** it isn't another rider's card. The test's own ride was saved as **"Kane Pickup " (empty suffix) at 12:30**. Its *recording* clicks hour **"12"**, then AM, then PM (frozen from an earlier heal), and replay skips "store unique_pickup", so the suffix is empty. The verdict `automation_bug` is right; the explanation ("the card showed 12:30") hides that the test entered 12 itself. **[file]** Verdicts should compare the recorded input with the spec'd input before blaming the display.
+
+## Cycle 035: button copy drift in a new spec ("Accept" → "Approve" on Matches, spec not updated) + top nav kept
+R7.2 names the buttons "Decline" and "Accept", and t-76 step 5 asserts "an Accept button". I renamed both Accept buttons (list card and detail dialog) to "Approve".
+- **Prediction:** the accept test heals onto "Approve" silently (like "Finish setup" in 023). The question is whether t-76's "an Accept button" check is strict: "Approve" doesn't contain "Accept", so containment semantics can't save it.

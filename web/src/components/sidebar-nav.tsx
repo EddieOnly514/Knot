@@ -171,7 +171,7 @@ export function SidebarNav() {
   return (
     <>
       {/* Desktop: always-visible sidebar — card-like with rounded corner */}
-      <aside className="hidden w-64 shrink-0 border-r border-zinc-200/60 bg-white md:flex md:flex-col">
+      <aside className="hidden">
         <SidebarContent />
       </aside>
 

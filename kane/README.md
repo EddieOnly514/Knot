@@ -27,9 +27,9 @@ The full journal, with every finding marked **[file]**, is in [`LOOP_LOG.md`](LO
 1. **False PASS (critical).** "Check the ride I just posted" was bound to a *different, seeded* card that showed the expected values, even when the test said to match only by a unique pickup name, and with the real ride (showing the bug) on screen. A live off-by-12 regression produced a green build twice (cycles 016–017).
 2. **Can't verify short-lived UI.** Toasts (about 4 s) are gone before checks run (5–40 s per step). Duration assertions fail in both directions.
 3. **Bug classifier:** it files spec drift as `automation_bug` ("the flow *intentionally* differs"), files real data loss as `test_data_issue`, and once told the developer to change product copy to match a test's own wording bug.
-4. **Replay and heal state:** recordings freeze "unique" values (signup emails). Heal re-runs non-repeatable setup and fails on "already registered". This only works because the harness resets the DB every run.
+4. **Replay and heal state:** replay **skips value-storing steps**, so any test that remembers a value (generated name, count, created id) passes when authored and fails on every replay. Recordings freeze "unique" values (signup emails). Heal re-runs non-repeatable setup and fails on "already registered". This only works because the harness resets the DB every run.
 5. **Coverage counts options, not behaviour.** "Offers AM and PM" is a criterion; "a PM ride is saved as PM" isn't. AC-121 was "proven" by a single AM case.
-6. **Test-design gaps that recur:** cross-step comparisons without the variable they need (4 instances), empty variable stubs that runs proceed with (2), substring "absence" checks, an email domain mistaken for the site URL, and no isolation between parallel tests sharing an account.
+6. **Test-design gaps that recur:** empty variable stubs that runs proceed with (2), substring "absence" checks, an email domain mistaken for the site URL, and no isolation between parallel tests sharing an account.
 7. **Lifecycle bookkeeping:** reconcile leaves replaced tests on disk with `stale_created: 0`. `evolve_diff` lists kept tests as both superseded and minted.
 
 ### Cost and speed (per full run)

@@ -162,5 +162,17 @@
   "feature": "Post ride (public)",
   "url": "https://www.knotride.com/post-ride",
   "objective": "Fill From 'UCLA' and To 'LAX', pick any future date and any departure time, then click the submit button twice very quickly. Verify the user ends on a single sign-up page and only one message is shown (no duplicate submissions or duplicate messages)."
+ },
+ {
+  "id": "signup_password_hint",
+  "feature": "Auth / signup",
+  "url": "https://www.knotride.com/signup",
+  "objective": "Type 'kane.harness@example.com' as email and '1' as password, but do not submit. Verify the page tells the user what the password must be (for example a minimum length) before they submit."
+ },
+ {
+  "id": "waitlist_non_edu",
+  "feature": "Waitlist",
+  "url": "https://www.knotride.com/waitlist",
+  "objective": "Choose 'UCLA' as school, type 'kane.harness.qa@gmail.com' as email (not a school address), choose 'LAX' as airport and submit. Verify the site asks for a school (.edu) email address instead of accepting the personal email."
  }
 ]

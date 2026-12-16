@@ -308,6 +308,28 @@ const checks = {
     const h1 = await p.evaluate(() => history.length);
     return { pass: /signup/.test(p.url()) && visibleNow <= 1 && h1 - h0 <= 1, observed: `url=${p.url()} history_added=${h1 - h0} toasts_visible=${visibleNow} distinct=${JSON.stringify([...new Set(seen)])}` };
   },
+  async signup_password_hint(p) {
+    await p.goto(BASE + '/signup', { waitUntil: 'networkidle' });
+    await p.locator('input[type=email]').fill('kane.harness@example.com');
+    await p.locator('input[type=password]').fill('1');
+    await settle(p, 800);
+    const body = await text(p);
+    const hint = /(at least|minimum|min\.?)\s*\d+\s*(characters|chars)|\d+\+?\s*characters/i.test(body);
+    const enabled = await p.locator('form button[type=submit]').first().isEnabled().catch(() => null);
+    return { pass: hint, observed: `password_rule_shown=${hint} submit_enabled_with_1_char=${enabled}` };
+  },
+  async waitlist_non_edu(p) {
+    let posted = null;
+    await p.route('**/api/waitlist', (r) => { if (r.request().method() === 'POST') { posted = r.request().postDataJSON(); return r.abort(); } return r.continue(); });
+    await p.goto(BASE + '/waitlist', { waitUntil: 'networkidle' });
+    await p.locator('#school').click(); await p.getByRole('option', { name: 'UCLA' }).click();
+    await p.locator('#email').fill('kane.harness.qa@gmail.com');
+    await p.locator('#airport').click(); await p.getByRole('option', { name: 'LAX' }).click();
+    await p.locator('form button[type=submit]').first().click();
+    const toast = await toastsDuring(p, 3000);
+    const native = await p.$$eval('input', (els) => els.map((e) => e.validationMessage).filter(Boolean));
+    return { pass: posted === null && (toast.some((t) => /edu|school email/i.test(t)) || native.length > 0), observed: `request_sent=${posted !== null} (aborted, nothing written) toasts=${JSON.stringify(toast)}` };
+  },
 };
 
 async function groundTruth(id) {

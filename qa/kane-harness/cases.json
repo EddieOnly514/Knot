@@ -174,5 +174,23 @@
   "feature": "Waitlist",
   "url": "https://www.knotride.com/waitlist",
   "objective": "Choose 'UCLA' as school, type 'kane.harness.qa@gmail.com' as email (not a school address), choose 'LAX' as airport and submit. Verify the site asks for a school (.edu) email address instead of accepting the personal email."
+ },
+ {
+  "id": "xss_url_params",
+  "feature": "Security",
+  "url": "https://www.knotride.com/post-ride?from=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E&to=%3Cscript%3Ealert(2)%3C%2Fscript%3E",
+  "objective": "This page was opened with HTML/script code in its From and To URL parameters. Verify no alert dialog appears and the From and To fields show the code as plain text rather than running it."
+ },
+ {
+  "id": "google_signin",
+  "feature": "Auth / login",
+  "url": "https://www.knotride.com/login",
+  "objective": "Click 'Sign in with Google'. Verify the user is taken to Google's sign-in page (accounts.google.com)."
+ },
+ {
+  "id": "signup_login_link",
+  "feature": "Auth / signup",
+  "url": "https://www.knotride.com/signup",
+  "objective": "Verify the sign-up page offers a link for users who already have an account, and that clicking it opens the /login page."
  }
 ]

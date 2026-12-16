@@ -330,6 +330,31 @@ const checks = {
     const native = await p.$$eval('input', (els) => els.map((e) => e.validationMessage).filter(Boolean));
     return { pass: posted === null && (toast.some((t) => /edu|school email/i.test(t)) || native.length > 0), observed: `request_sent=${posted !== null} (aborted, nothing written) toasts=${JSON.stringify(toast)}` };
   },
+  async xss_url_params(p) {
+    let dialogs = 0; p.on('dialog', (d) => { dialogs++; d.dismiss().catch(() => {}); });
+    await p.goto(BASE + '/post-ride?from=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E&to=%3Cscript%3Ealert(2)%3C%2Fscript%3E', { waitUntil: 'networkidle' });
+    await settle(p, 1500);
+    const from = await p.getByPlaceholder(/leaving from/i).inputValue().catch(() => '');
+    const to = await p.getByPlaceholder(/heading/i).inputValue().catch(() => '');
+    const injected = await p.locator('img[src="x"]').count();
+    return { pass: dialogs === 0 && injected === 0 && from.includes('<img') && to.includes('<script'), observed: `dialogs=${dialogs} injected_img=${injected} from=${JSON.stringify(from)} to=${JSON.stringify(to)}` };
+  },
+  async google_signin(p) {
+    await p.goto(BASE + '/login', { waitUntil: 'networkidle' });
+    const nav = p.waitForURL(/accounts\.google\.com|supabase\.co/, { timeout: 8000 }).then(() => true).catch(() => false);
+    await p.getByRole('button', { name: /google/i }).first().click();
+    const toast = await toastsDuring(p, 4000);
+    const went = await nav;
+    return { pass: /accounts\.google\.com/.test(p.url()), observed: `navigated=${went} url=${p.url().slice(0, 90)} toasts=${JSON.stringify(toast)}` };
+  },
+  async signup_login_link(p) {
+    await p.goto(BASE + '/signup', { waitUntil: 'networkidle' });
+    const link = p.locator('a[href^="/login"]').first();
+    const n = await p.locator('a[href^="/login"]').count();
+    const label = n ? await link.innerText() : '';
+    if (n) { await link.click(); await p.waitForURL(/\/login/, { timeout: 8000 }).catch(() => {}); }
+    return { pass: n > 0 && /\/login/.test(p.url()), observed: `login_links=${n} label="${label}" url=${p.url()}` };
+  },
 };
 
 async function groundTruth(id) {

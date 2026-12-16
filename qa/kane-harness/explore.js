@@ -18,7 +18,7 @@ const LEASES = opt('--leases', '8');
 const PROMPT = opt('--prompt', 'Map every public screen and flow of the Knot website: the landing hero form, how it works, login, signup, waitlist, post-ride, privacy and terms. Look for broken flows, confusing copy and missing next steps.');
 const OUT = path.join(__dirname, 'results', 'explore-' + new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19));
 fs.mkdirSync(OUT, { recursive: true });
-const ANALYTICS = /(google-analytics|analytics\.google|doubleclick|googletagmanager|www\.google\.com\/g\/collect|vercel-insights|vitals\.vercel)/;
+const ANALYTICS = /(google-analytics|analytics\.google|doubleclick|googletagmanager|www\.google\.com\/g\/collect|vercel-insights|vitals\.vercel|play\.google\.com\/log|ogads-pa\.clients6\.google\.com)/;
 
 function run(cmd, args, file) {
   return new Promise((res) => {

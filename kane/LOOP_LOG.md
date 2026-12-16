@@ -244,3 +244,16 @@ Prediction, written before the run: B1 caught by several tests (they assert /hom
 - The one failure (required-omissions) called the spec'd inline alert "optional" in its verdict. The spec says errors *are* inline.
 
 ## Cycle 022: B1 and B3 reverted (L1 + S2 kept). Did heal bake its workaround into the recordings?
+- **Run: 21/22.** 1,088 s, 767 credits. All three onboarding-path tests **healed again** on the fixed build (203–243 s each), and the post-ride tests too. The recordings healed against the buggy build in 021 didn't replay on the correct one.
+- **[note] Heal ping-pong:** the regression run cost 1,004 credits and the fix run 767, against about 250–350 for a replay-only run. One redirect regression plus its fix cost about 1,200 extra credits, and the regression run was a false green. (I couldn't test directly whether a healed workaround would mask the *next* B1, because 022 re-healed the recordings.)
+- expired-departure failed again (fifth run in a row, a new reason: "submitted without entering the ride details").
+
+## Cycle 023: S1 copy drift ("Complete Setup" → "Finish setup", spec NOT updated) + a 4 s latency regression on posting a ride
+Prediction: S1 heals quietly (the button is found by role and context), and maybe one test that asserts R2.1's button text flags it. The 4 s delay is invisible, because no spec states a time limit.
+- **Run: 22/22 passed** (`overall_status: passed`). 1,156 s, 838 credits.
+- **Copy drift was absorbed silently.** In 6 tests whose steps say "submit Complete Setup", heal clicked "Finish setup" ("Clicking Finish setup to complete the onboarding"). **No verdict, summary or warning mentions that the button the spec names (R2.1, "a 'Complete Setup' button") no longer exists.** **[file]** A pass after heal should report *what* healed: "the step's target 'Complete Setup' was not found; used 'Finish setup'". That is the change log a developer needs, and here it would also be a spec violation.
+- **The 4 s latency regression on posting a ride was invisible** (as predicted: no spec states a time limit). Post-ride tests healed, and required-omissions took 778 s. Kane records step durations, so a "this step got 4 s slower than its recording" signal is available but not surfaced.
+- The 7 `testrun_investigations_wait` entries ran on *passing* (healed) tests. Their output doesn't appear in the NDJSON stream. **[note] The investigation results aren't in the agent-mode stream.**
+- Cost: heal on 6 tests (197–778 s each) for a change that, as far as Kane reported, changed nothing.
+
+## Cycle 024: spec v7 (R2.1 → "Finish setup") + reconcile; latency hack removed

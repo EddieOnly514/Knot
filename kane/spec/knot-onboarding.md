@@ -1,6 +1,6 @@
 # Knot web: account creation and onboarding requirements
 
-Version: 6
+Version: 7
 Product: Knot, web app built with Next.js and Supabase.
 
 ## Environments
@@ -36,14 +36,14 @@ Out of scope for this document: Google sign-in, email verification links, photo 
 
 ## R2. Set up a profile (onboarding)
 
-- R2.1 The onboarding page is at `/onboarding`. It shows the heading "Knot", the line "Set up your profile to start matching with ride partners", and a "Complete Setup" button.
+- R2.1 The onboarding page is at `/onboarding`. It shows the heading "Knot", the line "Set up your profile to start matching with ride partners", and a "Finish setup" button.
 - R2.2 Fields: First name (required, marked with *), Last name, School / company, Phone (optional), Bio (optional).
 - R2.3 The bio is limited to 160 characters. A counter under the field shows the number used, as "N/160", and typing past 160 has no effect.
 - R2.4 Ride preferences, each with a default:
   - Conversation: Chatty, Chill (default), Quiet
   - Music: Yes please, No thanks, Any music (default)
   - Gender preference: No preference (default), Male, Female
-- R2.5 If the rider presses "Complete Setup" without a first name, nothing is saved, the First name field is marked invalid and the inline error "Please enter your first name" appears directly under it. They stay on the onboarding page.
+- R2.5 If the rider presses "Finish setup" without a first name, nothing is saved, the First name field is marked invalid and the inline error "Please enter your first name" appears directly under it. They stay on the onboarding page.
 - R2.6 If a first name is given, the profile is saved and the rider lands on the dashboard at `/home`.
 - R2.7 The page says "You can always update these later in your profile settings."
 - R2.8 Values entered during onboarding show up on the rider's profile page at `/profile` (first name, last name, school, bio, and the three preferences).

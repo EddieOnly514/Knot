@@ -444,6 +444,11 @@ export default function PostRidePage() {
                   Flexibility
                 </Label>
                 <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <Select value={tolerance} onValueChange={setTolerance}>
+                  <SelectTrigger className="h-9 w-40 bg-white text-xs" aria-label="Flexibility">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
                   {[
                     { value: "15", label: "15 min" },
                     { value: "30", label: "30 min" },
@@ -452,21 +457,12 @@ export default function PostRidePage() {
                     { value: "custom", label: "Custom (hr)" },
                     { value: "all_day", label: "All day" },
                   ].map(({ value, label }) => (
-                    <Button
-                      key={value}
-                      type="button"
-                      variant={tolerance === value ? "default" : "outline"}
-                      className={[
-                        "h-9 text-xs",
-                        tolerance === value
-                          ? "bg-blue-600 text-white"
-                          : "bg-white text-zinc-700",
-                      ].join(" ")}
-                      onClick={() => setTolerance(value)}
-                    >
+                    <SelectItem key={value} value={value}>
                       {label}
-                    </Button>
+                    </SelectItem>
                   ))}
+                  </SelectContent>
+                  </Select>
                   {tolerance === "custom" && (
                     <Input
                       type="number"

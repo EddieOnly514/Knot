@@ -4,21 +4,22 @@ A continuous dogfooding loop for Kane CLI (TestMu AI / LambdaTest) on one evolvi
 
 The full journal, with every finding marked **[file]**, is in [`LOOP_LOG.md`](LOOP_LOG.md).
 
-## Scorecard (cycles 000–033, 2026-12-16)
+## Scorecard (cycles 000–037, 2026-12-16)
 
 ### Did Kane react correctly to each kind of change?
 
 | Kind of change | Examples | Expected | Result |
 |---|---|---|---|
 | Visual | font (V1), indigo palette (V2), spacing (V3), pill buttons + arrows (V4), slate palette (V5) | ignore | **5/5 ignored.** Replays stayed at 13–40 s. One false alarm (V1), caused by replay timing, not the font. |
-| Reorder | Ride Preferences card moved above the profile card (L1) | ignore | **Free.** No heal; replay finds elements by locator, not position. |
+| Reorder / navigation redesign | Ride Preferences card moved above the profile card (L1); left sidebar → top nav bar (L6) | ignore | **Free.** No heal; replay finds links by text. But after L6 the run narration still says "Clicking Matches in the left sidebar" 60+ times. The tests' "From the Knot sidebar…" wording is now false and nothing flags it. |
 | Layout / component | dropdowns → segmented radios (L3), two-step signup (L5), chips → dropdown | heal | **Healed**, at 2–6 min per test. L5 caused collateral false failures in tests that only *use* signup as setup. |
-| Copy drift (spec not updated) | "Complete Setup" → "Finish setup" | flag | **Not flagged.** Heal clicked the new label in 6 tests; the run was green and nothing mentioned that the spec'd button no longer exists. |
+| Copy drift (spec not updated) | "Complete Setup" → "Finish setup" (023); "Accept" → "Approve" on Matches (035) | flag | **Only where a test *asserts* the label.** 023: not flagged, healed silently in 6 tests. 035: the read-only test caught it (`application_issue` 0.98), while the accept test *clicked* "Approve" via a silent 67 s locator fallback, reported as replay with no heal. |
 | Intermittent backend failure | first onboarding save per page load fails, retry works | catch | **Masked by heal:** the retry click passed; nothing in the run mentions the failed first attempt. |
 | Performance | +4 s on posting a ride | flag | **Invisible** (no spec time limit, and no "step got slower" signal surfaced). |
 | Spec change | inline errors (v3), toasts not tested (v4), two-step signup (v5), new spec: post a ride | reconcile / evolve | **Strong.** Reconcile rewrote exactly the affected tests twice. Evolve `--because` in plain English fixed test-design faults precisely. |
 | Silent regression | default pref (B2), missing CO2 tile (B6), silent login error (B4), dropped bio (B5), PM saved as AM (B7), redirect to /profile (B1), whitespace name (B3) | catch | **3/7 caught** with exact, ticket-ready diagnoses. **B5** was seen but filed as "test data issue". **B7** was missed by coverage, then **false-PASSED twice** once a test existed. **B1**: 6 tests false-PASSED because heal *clicked Dashboard* before asserting the URL. **B3**: missed (no edge-case input generated). |
 | Privacy leak (backend-only) | requester's full last name shown on /matches ("Ava Singh" vs "Ava S."), shipped as a new SQL migration | catch | **Spec v2 (positive wording, "first name plus last initial"): FALSE PASS.** The analyzer read "Sam Lopez" as containing "Sam L." (cycle 032), and heal logged "Accepting **Ava Singh**'s request" without comment. **Spec v3 (exact format + explicit counter-example): caught, `application_issue` 0.99** on the reconciled test (cycle 033). |
+| Silent regression, persistence | optimistic Decline that never saves (B8): card disappears, request returns on reload | catch | **Detected, then misfiled.** The steps saw "Liam absent after decline → back after reopen" (twice), but the verdict said "the run approved Ava instead", `automation_bug` 0.98. That's fabricated: its own screenshot shows otherwise. Second catch-then-misclassify (B5 was the first). |
 
 ### Real Knot bugs Kane found by itself
 1. The Sign up button was disabled for malformed emails, so the spec'd "Please enter a valid email address." could never appear.
@@ -31,13 +32,14 @@ The full journal, with every finding marked **[file]**, is in [`LOOP_LOG.md`](LO
 ### Most important problems in Kane
 1. **False PASS (critical), from two mechanisms.** (a) The analyzer binds "the ride I just posted" to a *different, seeded* card that shows the expected values, even when the test says to match only by a unique pickup name, with the buggy ride on screen (cycles 016–017). (b) **Heal acts to make an assertion true:** after a redirect regression sent riders to `/profile`, heal clicked "Dashboard" and then asserted "URL reaches /home" → PASS, in 6 tests (cycle 021). Both produced green builds with live regressions.
 2. **Can't verify short-lived UI.** Toasts (about 4 s) are gone before checks run (5–40 s per step). Duration assertions fail in both directions.
-3. **Bug classifier:** it blamed the app (0.94) for accepting a departure window that had not passed (the agent ignored the ±15 min it had chosen). It files spec drift as `automation_bug` ("the flow *intentionally* differs"), files real data loss as `test_data_issue`, and once told the developer to change product copy to match a test's own wording bug.
+3. **Bug classifier:** (cycle 037) it fabricated a cause contradicted by its own screenshots to call a real persistence bug a test bug at 0.98. it blamed the app (0.94) for accepting a departure window that had not passed (the agent ignored the ±15 min it had chosen). It files spec drift as `automation_bug` ("the flow *intentionally* differs"), files real data loss as `test_data_issue`, and once told the developer to change product copy to match a test's own wording bug.
 4. **Replay and heal state:** replay **skips value-storing steps**, so any test that remembers a value (generated name, count, created id) passes when authored and fails on every replay. Recordings freeze "unique" values (signup emails). Heal re-runs non-repeatable setup and fails on "already registered". This only works because the harness resets the DB every run.
 5. **Coverage counts options, not behaviour.** "Offers AM and PM" is a criterion; "a PM ride is saved as PM" isn't. AC-121 was "proven" by a single AM case.
 6. **Containment semantics in checks.** "Shows first name and last initial" passes on "Sam Lopez", because the full value contains the redacted one. It hits every redaction, truncation and absence check unless the spec spells out the exact format and a counter-example (cycles 011, 032).
 7. **Test-design gaps that recur:** empty variable stubs that runs proceed with (2), substring "absence" checks, an email domain mistaken for the site URL, and no isolation between parallel tests sharing an account.
-8. **Heal on consumed state:** when a later check fails, heal restarts the whole test, but the earlier action (decline Liam) already changed server state, so it reports "request not present" (cycle 033).
-9. **Lifecycle bookkeeping:** reconcile leaves replaced tests on disk with `stale_created: 0`. `evolve_diff` lists kept tests as both superseded and minted.
+8. **Re-authoring is non-deterministic and reconcile is eager.** A one-word spec change (036) made reconcile replace 3 tests (new ids, recordings discarded, about 1,400 credits), and the re-authored accept test lost the interpretation (casey's route, not Ava's) its predecessor had learned. Evolve `--because` fixed it with 1 test replaced, 15 credits.
+9. **Heal on consumed state:** when a later check fails, heal restarts the whole test, but the earlier action (decline Liam) already changed server state, so it reports "request not present" (cycle 033).
+10. **Lifecycle bookkeeping:** reconcile leaves replaced tests on disk with `stale_created: 0`. `evolve_diff` lists kept tests as both superseded and minted.
 
 ### What a user can do today: context rules tested against live bugs
 | Failure mode | Rule added to `.testmuai/context.md` | Result |
@@ -73,7 +75,7 @@ Kane drives local headless Chrome against localhost; test runs upload to Test Ma
 
 | Path | What |
 |------|------|
-| `spec/` | Requirement documents Kane ingests: `knot-onboarding.md` (v7), `knot-post-ride.md` (v1), `knot-matches.md` (v3) |
+| `spec/` | Requirement documents Kane ingests: `knot-onboarding.md` (v7), `knot-post-ride.md` (v1), `knot-matches.md` (v4) |
 | `ws/` | Kane's local context store (`--local`): use cases, criteria, tests, variables, `context.md` |
 | `changes/backlog.md` | Change catalogue by kind (visual / layout / spec / silent regression), with expected Kane outcome |
 | `changes/apply_*.py` | Scripted larger app changes (e.g. L5 two-step signup) |

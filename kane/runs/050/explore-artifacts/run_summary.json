@@ -1,0 +1,165 @@
+{
+  "run_id": "",
+  "test_id": "",
+  "objective": "",
+  "start_url": "",
+  "start_time": "",
+  "config": {},
+  "credits_consumed": 23.0932,
+  "steps": [
+    {
+      "step": 1,
+      "duration_ms": 3068.6,
+      "url": "http://localhost:3000/login",
+      "status": "continue",
+      "step_file": "step_001.json",
+      "action_type": "type",
+      "action_target": "Typing {{global.knot_returning_email}}",
+      "success": true,
+      "method": "dom_action"
+    },
+    {
+      "step": 2,
+      "duration_ms": 2069.7,
+      "url": "http://localhost:3000/login",
+      "status": "continue",
+      "step_file": "step_002.json",
+      "action_type": "type",
+      "action_target": "Typing {{global.knot_test_password}}",
+      "success": true,
+      "method": "dom_action"
+    },
+    {
+      "step": 3,
+      "duration_ms": 3007.8,
+      "url": "http://localhost:3000/login",
+      "status": "continue",
+      "step_file": "step_003.json",
+      "action_type": "click",
+      "action_target": "Clicking Sign in button",
+      "success": true,
+      "method": "dom_action"
+    },
+    {
+      "step": 4,
+      "duration_ms": 2716.7,
+      "url": "http://localhost:3000/home",
+      "status": "complete",
+      "step_file": "step_004.json"
+    },
+    {
+      "step": 1,
+      "duration_ms": 3648.2,
+      "url": "http://localhost:3000/home",
+      "status": "continue",
+      "step_file": "step_001.json",
+      "action_type": "click",
+      "action_target": "Clicking activate the link \"Matches\"",
+      "success": true,
+      "method": "dom_action"
+    },
+    {
+      "step": 1,
+      "duration_ms": 5004.2,
+      "url": "http://localhost:3000/home",
+      "status": "continue",
+      "step_file": "step_001.json",
+      "action_type": "click",
+      "action_target": "Clicking button \"View History\"",
+      "success": true,
+      "method": "dom_action"
+    },
+    {
+      "step": 1,
+      "duration_ms": 5703.5,
+      "url": "http://localhost:3000/home",
+      "status": "continue",
+      "step_file": "step_001.json",
+      "action_type": "click",
+      "action_target": "Clicking activate the button \"\"",
+      "success": true,
+      "method": "dom_action"
+    },
+    {
+      "step": 2,
+      "duration_ms": 2588.8,
+      "url": "http://localhost:3000/home",
+      "status": "complete",
+      "step_file": "step_002.json"
+    },
+    {
+      "step": 1,
+      "duration_ms": 8612.6,
+      "url": "http://localhost:3000/home",
+      "status": "continue",
+      "step_file": "step_001.json"
+    },
+    {
+      "step": 1,
+      "duration_ms": 5038.9,
+      "url": "http://localhost:3000/home",
+      "status": "continue",
+      "step_file": "step_001.json",
+      "action_type": "click",
+      "action_target": "Clicking activate the link \"C Casey Nguyen\"",
+      "success": true,
+      "method": "dom_action"
+    },
+    {
+      "step": 1,
+      "duration_ms": 4891.6,
+      "url": "http://localhost:3000/matches",
+      "status": "continue",
+      "step_file": "step_001.json",
+      "action_type": "wait",
+      "action_target": "PRIMARY: wait for suggested matches to load",
+      "success": true,
+      "method": "action"
+    },
+    {
+      "step": 1,
+      "duration_ms": 4870.7,
+      "url": "http://localhost:3000/matches",
+      "status": "continue",
+      "step_file": "step_001.json",
+      "action_type": "wait",
+      "action_target": "PRIMARY: wait for the heading \"Incoming Requests\" to be visible",
+      "success": true,
+      "method": "action"
+    },
+    {
+      "step": 1,
+      "duration_ms": 5023.3,
+      "url": "http://localhost:3000/matches",
+      "status": "continue",
+      "step_file": "step_001.json",
+      "action_type": "wait",
+      "action_target": "PRIMARY: wait for the match results to finish loading",
+      "success": true,
+      "method": "action"
+    },
+    {
+      "step": 1,
+      "duration_ms": 5853.2,
+      "url": "http://localhost:3000/matches",
+      "status": "continue",
+      "step_file": "step_001.json",
+      "action_type": "click",
+      "action_target": "Clicking activate the link \"Post Ride\"",
+      "success": true,
+      "method": "dom_action"
+    },
+    {
+      "step": 1,
+      "duration_ms": 5277.1,
+      "url": "http://localhost:3000/home",
+      "status": "continue",
+      "step_file": "step_001.json",
+      "action_type": "click",
+      "action_target": "Clicking activate the link \"Settings\"",
+      "success": true,
+      "method": "dom_action"
+    }
+  ],
+  "errors": []
+}

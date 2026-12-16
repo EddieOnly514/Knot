@@ -1,0 +1,9 @@
+Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
+
+[lock] run not committed (failed); discarding playground lock
+
+coverage: 3% across this folder's 7 use-cases, from this run's tests
+  this run reached 1 use-case: 5 criteria passed, 2 failed
+
+Evidence — view locally:
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/7d89174e-5454-453f-8d78-f5ebad384671.evidence   # execution

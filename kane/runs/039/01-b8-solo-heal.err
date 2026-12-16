@@ -1,0 +1,9 @@
+Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
+
+[lock] heartbeat failed (e74ca8b4-934c-4264-b730-e680a526bbab): session expired; continuing run
+
+coverage: 8% across this folder's 7 use-cases, from this run's tests
+  this run reached 1 use-case: 13 criteria passed
+
+Evidence — view locally:
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/cdfffd0e-5d3b-4385-91d2-944f053c4dd8.evidence   # execution

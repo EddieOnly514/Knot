@@ -1,0 +1,5 @@
+stage	exit	seconds	credits	command
+01-b8-solo-heal	0	185	91.5	kane-cli testrun run --from-context t-77 --headless --on-failure continue --agent --name c039-b8-solo-heal
+02-b8-solo-heal-t79	1	164	79.32	kane-cli testrun run --from-context t-79 --headless --on-failure continue --agent --name c039-b8-solo-heal
+03-b8-solo-noheal	1	82	21.53	kane-cli testrun run --from-context t-79 --headless --no-adaptive-heal --on-failure continue --agent --name c039-b8-solo-noheal
+04-b8-solo-noheal-rule	1	76	19.56	kane-cli testrun run --from-context t-79 --headless --no-adaptive-heal --on-failure continue --agent --name c039-b8-rule

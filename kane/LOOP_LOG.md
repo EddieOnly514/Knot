@@ -357,7 +357,7 @@ R7.2 names the buttons "Decline" and "Accept", and t-76 step 5 asserts "an Accep
 - Approving the new criteria: my filter approved **152** non-trusted criteria in one go, all older "derived" ones too, not just the Matches ones. `context review --approve` takes any list without confirmation, and `context list` doesn't mark which items reconcile just created. It's local bookkeeping only, but noted.
 - **`testrun run --from-context t-67 --author` fixed the poisoned recording this time:** 296 s, 159 credits, PASS, and the DB confirms "Kane Pickup 2026-12-16 14:31" at 18:30 (6:30 PM). In 027 the same flag kept a poisoned *check*; here the poison was in *actions*, which `--author` does redo.
 - **Run: 24/25.** 1,363 s, **1,219 credits** (3 fresh authorings). **Total cost of the one-word spec update: about 1,410 credits** (reconcile 29 + run 1,219 + t-67 re-author 159), against about 350 for a settled run.
-  - "Approve" is now accepted everywhere: t-79 (read-only + privacy) and t-77 (decline) re-authored and passed. The exact-pickup test passes on replay of its repaired recording (64 s).
+  - "Approve" is now accepted everywhere: t-77 (read-only + privacy) and t-79 (decline) re-authored and passed. The exact-pickup test passes on replay of its repaired recording (64 s).
   - **The new accept test (t-78) re-made the cycle-030 mistake.** On the home dashboard it read *Ava's* request route (West LA → LAX T5) and saved it as `casey_ride_route`, then saved the same value as `ava_request_route`, then asserted the group shows the first and "does not display the different" second. That's a self-contradictory check, and it failed. Verdict `automation_bug` (0.84), correct. Spec v2+ explicitly says "casey's own ride… not the requester's"; the v2 test (t-74) had learned it and replayed green in 032–035. **[file] Authoring is non-deterministic: a reconcile-triggered re-author can lose a correct interpretation an earlier authoring had found.** Reconcile is therefore not "free" even when the change is cosmetic.
 
 ## Cycle 037: B8 "optimistic decline" that never persists + evolve the accept test
@@ -381,3 +381,19 @@ A refactor moves the "N pending" badge to its own `incomingCount`, which counts 
   - **Detected, then misfiled again (decline test, the deterministic one):** the first attempt saw the bug ("Liam absent and count decreased by one" = **False**, count still "5 pending"). Heal then restarted the whole test, Liam was already declined (DB: Liam = rejected), and the verdict became `automation_bug` (**0.98**): "the starting test data placed Liam B. in Suggested Matches… reset or seed the test account". **Third catch-then-misclassify** (B5, B8, B9). The mechanism is the same as 033's consumed-state heal: the healing attempt's failure replaces the original, correct observation in the verdict.
   - **Pattern across 037–038:** for any bug in a *state-changing* flow, the first attempt is the only one that can see it, and the verdict is written from the heal attempt. The more a test changes server state, the less its verdict can be trusted.
 - Reverted B9.
+
+## Cycle 039: controlled experiment, is the B8 misfile caused by parallel tests, by heal, or by the classifier?
+B8 (optimistic decline that never saves) re-applied. Only the decline test (t-79) runs, alone, on a fresh DB each time. (I first ran t-77 by mistake; my 036 entry had the ids swapped, now corrected: t-77 = read-only, t-79 = decline.)
+
+| Run | Setup | What the steps saw | Verdict |
+|---|---|---|---|
+| 037 | full suite, parallel, heal on | absent after decline ✓, back after reopen ✗ | `automation_bug` 0.98, "applied to Ava instead" (fabricated) |
+| 039a | **solo**, heal on | same | `automation_bug` 0.84, `agent_misstep`: "Liam B. was left in Incoming Requests" |
+| 039b | solo, **heal off** (`--no-adaptive-heal`) | same | `automation_bug` 0.98: "checked that Liam was no longer pending even though the page still showed Liam" |
+| 039c | solo, heal off, **+ context rule** ("a change that undoes itself is an app bug… report persistence") | decline step: "Liam B. is absent… decreased by one" = **True**; reopen: **False** | `automation_bug` 0.98: "the run did not establish that his pending request had been handled first" |
+
+- **Result: B8 is misfiled 4/4, whatever the setup.** Parallelism only changed *how wild* the story was (037 invented an Ava click). Heal is not the cause either. The classifier blames the test even when a **passed assertion in the same run** proves the action took effect.
+- **Context rules don't reach the classifier.** The rules that fixed heal behaviour (026, 027) work because heal is the agent that reads `context.md`. The verdict step apparently doesn't, so there's no user-side fix for this class.
+- **[file, critical] The bug classifier does not use the run's own earlier passed assertions as evidence.** "X verified true at step 5, X false at step 7 with no test action on X in between" should classify as an app persistence bug, every time.
+- Cost of the experiment: 3 solo runs at 20–90 credits each (heal off: 82 s, 22 credits; heal on: 164 s, 79 credits).
+- Removed the ineffective rule (keeps the context comparable across cycles). Reverted B8.

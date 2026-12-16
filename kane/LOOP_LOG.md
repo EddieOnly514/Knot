@@ -95,3 +95,17 @@ Plus Jakarta Sans at 15px, and Knot's `--font-sans` wiring fixed so the font act
 - **Result: 6/14** (baseline 7/14), 486 s, 680 credits. Replayed tests stayed fast (14–23 s). The 6 toast tests failed as before.
 - **One Kane false alarm: the onboarding-gate test.** Replay clicked "Sign up", marked the step done at once, and navigated to /home 5 s later before signup had finished, so it landed on /login. When authoring, Kane had waited for /onboarding; **[file] replay doesn't keep that wait.** **[file] Adaptive heal then re-ran the test from step 1 without resetting state**, signing up the same email again. "Already registered" left it stuck. A harmless font change turned into a failure through replay timing plus a heal that re-runs non-repeatable setup.
 - Heal saved 2 tests: the dashboard guidance test (219 s) and missing-first-name (199 s, still failed on the toast).
+
+## Cycle 004: V2, blue → indigo palette (expected: ignore)
+All primary blues on login, signup, onboarding, sidebar and home changed to indigo.
+- **Result: 7/14, exactly the reference set.** 413 s, 347 credits. Correctly ignored. Replays stayed at 12–27 s with no re-authoring. A colour change costs nothing in Kane.
+
+## Cycle 005: L3, preference dropdowns → segmented radio buttons (expected: heal)
+The three `<Select>` dropdowns (Conversation, Music, Gender preference) are now a segmented `role=radiogroup` control: a different widget type, but the same labels.
+- **Result: 7/14, the reference set again.** 527 s, 393 credits.
+- **Heal handled the widget swap.** "Complete profile choices persist" (Chatty / Yes please / Female) healed past the new control in 245 s and got as far as the same toast check as before. "First-name-only uses defaults" re-authored 2 steps and read the defaults (Chill / Any music / No preference) from the selected state. Both now fail only on the known toast limit, so no new false alarm.
+- The dashboard-guidance test healed again (289 s against about 20 s for a clean replay). **[note] Any DOM change on the onboarding path costs about 4–5 minutes of re-authoring per test that passes through it.** That is fine in CI, but it adds up when every PR touches onboarding.
+- **[note]** missing-first-name now fails with "expected wording does not match the validation message". The message didn't change. The check was still reading a faded toast, and the explanation is worded as a mismatch rather than as timing.
+
+### Sumo cross-check, 06:40–07:30 UTC
+2,065 credits, 1,951 model calls. That breaks down into baseline 3 (about 600, finished by 06:56) plus cycles 003–005 (680 + 347 + 393 = 1,420), which leaves about 45 unaccounted for: a rounding gap. Peak 5-minute bucket: 451 credits (cycle 003's heal-heavy run). **Change cost so far: ignore-class changes cost about 350 credits per full run; heal-class changes cost about 400–680.**

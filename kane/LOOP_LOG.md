@@ -434,3 +434,12 @@ Is the misfiling caused by the old test's design (the count race), or by the cla
   - Other tests absorbed the delay silently. The read-only test took **265 s** (steady state 53–90 s, re-authored 3 steps); the accept test 82 s. No verdict anywhere says "slow".
   - **So for performance:** a delay is invisible where Kane just waits, and where it surfaces as a functional glitch the consumed-state heal turns it into "fix your seed data". Still **0 perf regressions reported as perf** (023 + 043).
 - Reverted the delay.
+
+## Cycle 044: copy drift in an *asserted* error message (spec not updated)
+/post validation error "Please fill in all required fields" → "Some required fields are missing." Spec R6.7 quotes the old text exactly, and the required-omissions test asserts it verbatim several times.
+- **Prediction:** caught as `application_issue` (the quoted text is gone), unless the analyzer accepts "an error with the same meaning". Earlier analogues: "Finish setup" (023) was only *clicked*, so it healed silently; "Approve" (035) was *asserted* and caught at 0.98.
+- **Run: 23/25.** 642 s, 350 credits.
+  - **Caught:** required-omissions failed `application_issue` (0.9, `validation_defect`, confirmed). The verdict quotes the new text as its excerpt ("Some required fields are missing.") and asks for the exact spec text. **Exact-quote checks stay exact**: no "same meaning" leniency for quoted copy (it matches "Approve" in 035).
+  - **But the fix suggestion over-reaches:** title "…uses the wrong message **and placement**", suggestion "show a red inline alert **beside the Pickup location field**". The spec allows "next to the form *or* field", and the alert's position didn't change. **[file]** The verdict adds requirements the spec doesn't state; a developer following it literally would do unnecessary work. That's the same family as cycle 007 (classifier told the developer to change product copy to match a test's wording).
+  - The other failure: frozen signup email replayed ("already registered"), the recurring replay-data issue (`automation_bug` 0.96, correct).
+- Reverted the copy change.

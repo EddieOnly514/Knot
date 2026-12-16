@@ -38,5 +38,15 @@
     "value": "rider@knot",
     "secret": false,
     "description": "A test address accepted by browser type=email validation but rejected by Knot's application email validation; must not belong to an existing account."
+  },
+  "pickup_location": {
+    "value": "",
+    "secret": false,
+    "description": "Pickup text-box value for a test ride; choose a distinct location in the local Knot test environment."
+  },
+  "destination_location": {
+    "value": "",
+    "secret": false,
+    "description": "Destination text-box value for a test ride; choose a different location in the local Knot test environment."
   }
 }

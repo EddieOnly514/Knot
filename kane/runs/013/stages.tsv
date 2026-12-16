@@ -1,0 +1,5 @@
+stage	exit	seconds	credits	command
+01-01-ingest-post	3	12	2.52	kane-cli context ingest spec/knot-post-ride.md --mode agent --local
+02-02-extract-answer	0	17	2.43	kane-cli context extract --resume ext-20261216T084704-d5803db7-knot-post-ride --mode agent --answer q1=Typing past 300 characters in Special notes has no effect (the field stops at 300). Seats needed is a dropdown that only offers 1 to 4 people, so more than four cannot be chosen. --answer q2=1
+03-03-review	0	1	0.0	kane-cli context review --approve uc-6 --json --mode agent
+04-04-design-uc-6	0	106	29.16	kane-cli design tests --use-case uc-6 --mode agent --max 6

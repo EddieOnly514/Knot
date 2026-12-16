@@ -9,3 +9,4 @@
 - Address fields are plain text boxes locally (no Google autocomplete).
 - Toast messages appear at the top of the page and fade after a few seconds. Check them right after the action.
 - NEVER use the yellow developer panel on /login or /signup ("Seed test data", "Sign in as Casey/David/Maya", mock login buttons). It reseeds the shared database and breaks other tests running at the same time. Always sign in by typing the email and password into the normal form.
+- `knot-test.dev` is ONLY the email domain of test riders. It is not a website: never open or navigate to knot-test.dev. The app is always at `{{start_url}}`.

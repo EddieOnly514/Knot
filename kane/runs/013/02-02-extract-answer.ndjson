@@ -1,0 +1,14 @@
+{"type":"panel_resolved","v":1,"verb":"extract","id":"q1","by":"user","via":"flag"}
+{"type":"panel_resolved","v":1,"verb":"extract","id":"q2","by":"user","via":"flag"}
+{"type":"run_start","v":1,"verb":"extract","mode":"agent","trace":"/root/.testmuai/kaneai/assurance/ctx-06290e4951b5/logs/extract-as-20261216T0847-pf65v3ko.log","session":"as-20261216T0847-pf65v3ko"}
+{"type":"corpus","v":1,"verb":"extract","sources":[{"source_id":"knot-post-ride","cid":"sha256:76146de53f6c0f07f5356f125f1b5a1a57e08ff5ab77c03ae9bb4d75b7a274e1"}],"skipped":[]}
+{"type":"source_start","v":1,"verb":"extract","source_id":"knot-post-ride","cid":"sha256:76146de53f6c0f07f5356f125f1b5a1a57e08ff5ab77c03ae9bb4d75b7a274e1","index":1,"total":1,"resumed":true}
+{"type":"message_sent","v":1,"verb":"extract","sid":"ext-20261216T084704-d5803db7-knot-post-ride","chars":563}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"thinking_done","label":"thought for 0.9s"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"tool","label":"→ propose use-cases…"}
+{"type":"usage","v":1,"verb":"extract","credits":2.43,"total_credits":4.95}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"decision","label":"putting the result together"}
+{"type":"agent_activity","v":1,"verb":"extract","kind":"tool","label":"✓ propose use-cases"}
+{"type":"commit","v":1,"verb":"extract","source_id":"knot-post-ride","proposal_id":"20261216T084729-knot-post-ride","trusted":0,"derived":1,"archived":0,"superseded":0,"assumed":0,"evidence_matched":0,"minted":[{"cid":"sha256:a2cc22a4fd9f840fafba871374e7ae0602f36714931590af20ec6f6a8983a7b5","logical_id":"uc-6"}]}
+{"type":"session_complete","v":1,"verb":"extract","sid":"ext-20261216T084704-d5803db7-knot-post-ride","source_id":"knot-post-ride"}
+{"type":"done","v":1,"verb":"extract","status":"complete","exit_code":0}

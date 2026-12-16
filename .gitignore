@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Kane loop: local-only state
+kane/.context/
+kane/**/output-*/
+kane/stack/supabase/.temp/
+kane/stack/supabase/.branches/

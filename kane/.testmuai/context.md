@@ -1,0 +1,10 @@
+# Knot: notes for the Kane agent
+
+- The app under test runs locally at http://localhost:3000 (Next.js dev server). The first load of a page can take a few seconds while it compiles. Wait for the page rather than failing.
+- The database is a disposable local copy that is reset and reseeded before every run. Creating accounts and data is safe.
+- Test riders use the `knot-test.dev` email domain and the password in `{{knot_test_password}}`.
+- `casey@knot-test.dev` has finished onboarding. Use it for returning-rider and dashboard checks.
+- For new-rider signups, invent a unique address such as `new-<random digits>@knot-test.dev`. Never reuse a seeded address for signup.
+- Email verification is off locally: signup goes straight to /onboarding.
+- Address fields are plain text boxes locally (no Google autocomplete).
+- Toast messages appear at the top of the page and fade after a few seconds. Check them right after the action.

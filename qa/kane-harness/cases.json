@@ -77,5 +77,30 @@
   "url": "https://www.knotride.com",
   "window": "390x844",
   "objective": "On this small mobile-sized window verify the hero form fields (From, To, date, passengers) and the 'Post a ride' button are all visible without horizontal scrolling, and that the Login and Sign up links are reachable."
+ },
+ {
+  "id": "waitlist_valid_submit",
+  "feature": "Waitlist",
+  "url": "https://www.knotride.com/waitlist",
+  "objective": "Note the number of students shown as having joined early access. Then choose 'UCLA' as school, type 'kane.harness+qa@example.edu' as email, choose 'LAX' as airport and submit the waitlist form. Verify a success message confirms the user is on the waitlist."
+ },
+ {
+  "id": "post_ride_same_from_to",
+  "feature": "Post ride (public)",
+  "url": "https://www.knotride.com/post-ride",
+  "objective": "Type 'LAX' in both the From and the To fields, pick any future date and any departure time, then submit. Verify the site tells the user that the starting point and destination must be different and does not continue to sign up."
+ },
+ {
+  "id": "post_ride_note_limit",
+  "feature": "Post ride (public)",
+  "url": "https://www.knotride.com/post-ride",
+  "objective": "Type a note of 350 characters (repeat 'abcdefghij' 35 times) into the notes field for your ride buddy. Verify the field keeps at most 300 characters and the counter under it reads 300/300."
+ },
+ {
+  "id": "tablet_landing",
+  "feature": "Responsive",
+  "url": "https://www.knotride.com",
+  "window": "768x1024",
+  "objective": "On this tablet-sized window verify the hero form (From, To, date, passengers, 'Post a ride') is fully visible without horizontal scrolling and the top navigation shows Login and Sign up."
  }
 ]

@@ -1,6 +1,6 @@
 # Findings — Knot × Kane CLI harness
 
-Last updated: 2026-12-16 (pass 1: 13 functional cases + 1 local exploration, ~300 credits).
+Last updated: 2026-12-16 09:10 UTC (pass 2). Pass 1: 13 cases + exploration. Pass 2: 4 new edge cases + 2 regressions + exploration.
 Raw data: `results/results.jsonl`, `results/explore-results.jsonl`, `results/REPORT.md`.
 
 Legend: 🔴 critical · 🟠 important · 🟡 minor/UX · ✅ verified working
@@ -21,7 +21,9 @@ Legend: 🔴 critical · 🟠 important · 🟡 minor/UX · ✅ verified working
 | A8 | 🟡 | Sign-up with an invalid email just **disables the button** with no hint why. | `signup_invalid_email`: `inline_hint_visible=false` | Show "Enter a valid email" under the field once it has been typed in. |
 | A9 | 🟡 | Hero "Post a ride" with From/To filled goes to `/post-ride` (more fields), not to sign-up. Fine, but the button label suggests the ride is posted. | `landing_post_filled` ground truth | Label it "Continue" or "Next: pick a time" so users know there's another step. |
 | A10 | 🟡 | Accessibility (confirmed by axe-core): 5 Radix `Select` triggers have no accessible name (`/`: passengers; `/post-ride`: 4 time pickers); low-contrast grey text on `/`, `/post-ride`, `/login`, `/signup` (contrast 2.5–2.6, needs 4.5). | exploration findings, re-checked with axe-core: all true positives | Add `aria-label` to each `SelectTrigger`; darken `text-zinc-400`/`text-gray-400` helper text to `zinc-600`. |
-| ✅ | — | Working as expected: "How it works" scroll, "Get Started" → `/login`, empty-login button disabled, waitlist native required-field validation, signed-out `/post-ride` submit → `/signup?next=/post-ride?resume=true` with a clear toast, Privacy/Terms pages, mobile 390×844 layout (no horizontal scroll). | 9 cases where Kane and ground truth agree | — |
+| A11 | 🔴 | **Joining the waitlist fails, while the page claims 146 sign-ups.** `POST /api/waitlist` returns 500 "Could not join waitlist. Please try again." (a toast that vanishes in ~4 s). `GET /api/waitlist/stats` catches the Supabase error and returns `{"total":146}` with HTTP 200, so the page keeps showing "146 students joined early access" and monitoring never sees an error. | `waitlist_valid_submit` (pass 2): Kane flagged a confirmed product bug; ground truth saw api=500 | Fix A1 first. In `web/src/app/api/waitlist/stats/route.ts`, return a 5xx (and hide the counter) instead of the hard-coded 146; don't fall back to 146 in `waitlist/page.tsx` either. |
+| A12 | 🟠 | `/post-ride` accepts the **same From and To** (LAX → LAX) and continues to sign-up. | `post_ride_same_from_to` (pass 2): Kane and ground truth agree | Reject when origin equals destination, with an inline error. |
+| ✅ | — | Working as expected: "How it works" scroll, "Get Started" → `/login`, empty-login button disabled, waitlist native required-field validation, signed-out `/post-ride` submit → `/signup?next=/post-ride?resume=true` with a clear toast, Privacy/Terms pages, mobile 390×844 and tablet 768×1024 layouts (no horizontal scroll), ride note capped at 300 chars with a correct 300/300 counter. | 11 cases where Kane and ground truth agree | — |
 
 ## B. Kane CLI — accuracy (why cross-validation matters)
 
@@ -35,7 +37,11 @@ Legend: 🔴 critical · 🟠 important · 🟡 minor/UX · ✅ verified working
 | B6 | Exploration accessibility findings were **all true positives** (exact element counts matched axe-core, in 2 separate runs). | exploration runs 4 and 6 |
 | B7 | The explorer marked the optional ride note ("Anything helpful for your ride buddy…") as a value it needed before it could submit `/post-ride` — the field is optional. | exploration run 6, coverage finding |
 
-**Score, pass 1:** 11/13 Kane verdicts agree with ground truth (2 false positives, 1 false negative counting the pre-harness run).
+| B10 | **Read-only exploration can't find write-path bugs.** Pass 2's 6-lease exploration found nothing new; it never submitted the waitlist, so it missed A11 and A12, which the functional cases caught. Its only non-accessibility finding, a vague medium "Network error", is actually the Supabase outage (A1) but isn't labelled as such. | exploration pass 2 |
+| B8 | **Non-deterministic on the same input.** `landing_post_filled` (identical objective and site) passed in pass 1 (a false positive) and failed in pass 2 (correct). A single green run isn't proof. | `landing_post_filled` TC-78 vs TC-111 |
+| B9 | B3 reproduced: `landing_post_empty` failed again (TC-110) although the toast appeared. Toast assertions are a consistent Kane blind spot. | pass 2 |
+
+**Score:** pass 1: 11/13 agree (1 false positive, 1 false negative; plus the pre-harness false positive B1). Pass 2: 5/6 agree (0 false positives, 1 false negative, the same toast case).
 
 ## C. Kane CLI — instructions & next-step guidance
 
@@ -52,7 +58,7 @@ Legend: 🔴 critical · 🟠 important · 🟡 minor/UX · ✅ verified working
 | C9 | After every command: "Skill update available: not installed → 0.1.4" even when the skill was never installed — noisy. |
 | C11 | The same finding is **reworded between runs** ("The page sent POST https://stats.g.doubleclick.net…" became "POST to unlisted host stats.g.doubleclick.net blocked by the read-only gate"), and the exploration's findings list is cumulative across runs, so you can't tell what a given run found or diff two runs. |
 | C12 | `explore view` ignores SIGTERM to its wrapper: killing `kane-cli explore view` leaves the server process running on its port. |
-| C13 | **Credit usage doesn't add up.** Balance went 49,042.8 → 46,050.5 (≈2,992) while the CLI's own `credits_consumed` for every run and exploration this session sums to ≈330. Suspects: the exploration "assurance context" job (on by default, runs on HyperExecute after each exploration), or other usage on the account. Each pass now logs balance before/after. |
+| C13 | **Credit usage doesn't add up.** Balance went 49,042.8 → 46,050.5 (≈2,992) in pass 1 while the CLI's own `credits_consumed` summed to ≈330. Between passes, with nothing running from this harness, it fell another ≈1,752 (46,050 → 44,298). Measured during pass 2's functional runs: **balance −515 vs CLI-reported 129** (≈4×). The exploration context job was only 21.6 credits, so it isn't the cause. Either the per-run `credits_consumed` under-reports, or other usage shares this account (see D9). Pass 2 exploration: **balance −98.5 vs CLI-reported 12.8** (≈7.7×), then a further ≈249 drained within minutes of it ending with nothing running. Each pass logs balance before/after in `results/credits.jsonl`. |
 | C10 | `explore sessions --run` reports `findings: 12` but has no way to list them; findings are only visible through `explore view` (a local web server) or the web dashboard. Local evidence `screenshots/` was empty although `finding_screenshots: 11`. |
 
 ## D. Test Manager — what makes it confusing
@@ -66,6 +72,7 @@ Legend: 🔴 critical · 🟠 important · 🟡 minor/UX · ✅ verified working
 | D5 | **Default dumping ground:** a fresh login auto-selects project "KaneAI Generated" → folder "Untitled", so every ad-hoc run piles up there (TC-68 landed there). Projects also accumulate: this account has `kane-qa-*-12110010` throwaway projects and two Knot projects ("Exploration of knotride.com", "Knot Kane Loop"). |
 | D6 | **Explorations are one-per-project**, so the exploration map lives in a different project from the test cases unless you plan it up front. The harness uses "Exploration of knotride.com" for the map and "Knot QA Harness" for tests. |
 | D7 | The CLI can list projects and folders but **not the test cases in them**; `testmd status` is "local meta.json, no live TMS check in v1". You can't cross-check Test Manager from the terminal; the harness reads each case's share link instead. |
+| D9 | TC ids in the "Knot QA Harness" project jumped from TC-95 (pass 1) to TC-110 (pass 2) though the harness created nothing in between. Either ids are shared org-wide or something else writes to the project; the CLI can't list test cases to tell (D7). |
 | D8 | Exploration viewer contradicts itself: "Needs attention: 0 — Nothing broken" while listing a **Broken** "Sign in" flow and a "Broken" finding; summary says "6 verified" while the CLI's `explore_end` said 4 verified + 2 stale. The "Join the waitlist" flow is drawn as ending on the "Post a ride" screen. |
 
 **Suggested Test Manager hygiene for Knot:** keep one project ("Knot QA Harness") with one folder per feature (Landing, Auth, Waitlist, Post ride, Legal, Errors, Responsive; the harness creates these); delete the `kane-qa-*` projects and "Knot Kane Loop" if unused; sort by the TC ids in `results/REPORT.md`, not by title.

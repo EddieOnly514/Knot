@@ -6,6 +6,15 @@ const { chromium } = require('playwright');
 const BASE = 'https://www.knotride.com';
 const text = async (p) => (await p.innerText('body')).replace(/\s+/g, ' ');
 const settle = (p, ms = 2500) => p.waitForTimeout(ms);
+// collect every toast that appears during `ms` (toasts vanish after ~4 s, so poll)
+async function toastsDuring(p, ms = 5000) {
+  const seen = new Set();
+  for (let t = 0; t < ms; t += 250) {
+    for (const x of await p.locator('[data-sonner-toast]').allInnerTexts().catch(() => [])) seen.add(x.trim());
+    await p.waitForTimeout(250);
+  }
+  return [...seen];
+}
 
 const checks = {
   async landing_post_empty(p) {
@@ -124,6 +133,54 @@ const checks = {
     const vis = {};
     for (const [k, loc] of Object.entries({
       from: p.locator('#landing-from'), to: p.locator('#landing-to'),
+      post: p.getByRole('button', { name: /post a ride/i }).first(),
+      login: p.getByRole('link', { name: /login/i }).first(), signup: p.getByRole('link', { name: /sign up/i }).first(),
+    })) vis[k] = await loc.isVisible().catch(() => false);
+    return { pass: !hscroll && Object.values(vis).every(Boolean), observed: `hscroll=${hscroll} ${JSON.stringify(vis)}` };
+  },
+  async waitlist_valid_submit(p) {
+    await p.goto(BASE + '/waitlist', { waitUntil: 'networkidle' });
+    const count = ((await text(p)).match(/([\d,]+) students joined/) || [])[1];
+    await p.locator('#school').click(); await p.getByRole('option', { name: 'UCLA' }).click();
+    await p.locator('#email').fill('kane.harness+qa@example.edu');
+    await p.locator('#airport').click(); await p.getByRole('option', { name: 'LAX' }).click();
+    const resp = p.waitForResponse((r) => r.url().endsWith('/api/waitlist') && r.request().method() === 'POST', { timeout: 15000 }).catch(() => null);
+    await p.locator('form button[type=submit]').first().click();
+    const toast = await toastsDuring(p, 5000);
+    const r = await resp;
+    return { pass: toast.some((t) => /on the list/i.test(t)), observed: `shown_count=${count} api=${r ? r.status() : 'none'} toasts=${JSON.stringify(toast)}` };
+  },
+  async post_ride_same_from_to(p) {
+    await p.goto(BASE + '/post-ride', { waitUntil: 'networkidle' });
+    for (const ph of [/leaving from/i, /heading/i]) { await p.getByPlaceholder(ph).fill('LAX'); await p.keyboard.press('Escape'); }
+    await p.getByRole('button', { name: /date/i }).first().click().catch(() => {});
+    const days = p.locator('[role=gridcell] button:not([disabled]), button[name="day"]:not([disabled])');
+    if (await days.count()) await days.last().click();
+    await p.keyboard.press('Escape');
+    await p.getByRole('combobox').filter({ hasText: /^Hr$/ }).first().click().catch(() => {});
+    await p.getByRole('option').nth(9).click().catch(() => {});
+    await p.locator('form button[type=submit]').first().click();
+    const toast = await toastsDuring(p, 4000);
+    const path = new URL(p.url()).pathname;
+    const warned = toast.some((t) => /same|different/i.test(t));
+    return { pass: warned && path === '/post-ride', observed: `url=${p.url()} toasts=${JSON.stringify(toast)}` };
+  },
+  async post_ride_note_limit(p) {
+    await p.goto(BASE + '/post-ride', { waitUntil: 'networkidle' });
+    const ta = p.locator('textarea').first();
+    await ta.fill(''); await ta.pressSequentially('abcdefghij'.repeat(35), { delay: 0 });
+    const len = (await ta.inputValue()).length;
+    const counter = await p.getByText(/^\d+\/300$/).first().innerText().catch(() => '');
+    return { pass: len === 300 && counter === '300/300', observed: `value_length=${len} counter=${counter}` };
+  },
+  async tablet_landing(p) {
+    await p.setViewportSize({ width: 768, height: 1024 });
+    await p.goto(BASE, { waitUntil: 'networkidle' });
+    const hscroll = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+    const vis = {};
+    for (const [k, loc] of Object.entries({
+      from: p.locator('#landing-from'), to: p.locator('#landing-to'),
+      date: p.getByRole('button', { name: /select date/i }).first(),
       post: p.getByRole('button', { name: /post a ride/i }).first(),
       login: p.getByRole('link', { name: /login/i }).first(), signup: p.getByRole('link', { name: /sign up/i }).first(),
     })) vis[k] = await loc.isVisible().catch(() => false);

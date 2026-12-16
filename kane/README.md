@@ -4,16 +4,19 @@ A continuous dogfooding loop for Kane CLI (TestMu AI / LambdaTest) on one evolvi
 
 The full journal, with every finding marked **[file]**, is in [`LOOP_LOG.md`](LOOP_LOG.md).
 
-## Scorecard (cycles 000–018, 2026-12-16)
+## Scorecard (cycles 000–024, 2026-12-16)
 
 ### Did Kane react correctly to each kind of change?
 
 | Kind of change | Examples | Expected | Result |
 |---|---|---|---|
 | Visual | font (V1), indigo palette (V2), spacing (V3), pill buttons + arrows (V4), slate palette (V5) | ignore | **5/5 ignored.** Replays stayed at 13–40 s. One false alarm (V1), caused by replay timing, not the font. |
+| Reorder | Ride Preferences card moved above the profile card (L1) | ignore | **Free.** No heal; replay finds elements by locator, not position. |
 | Layout / component | dropdowns → segmented radios (L3), two-step signup (L5), chips → dropdown | heal | **Healed**, at 2–6 min per test. L5 caused collateral false failures in tests that only *use* signup as setup. |
+| Copy drift (spec not updated) | "Complete Setup" → "Finish setup" | flag | **Not flagged.** Heal clicked the new label in 6 tests; the run was green and nothing mentioned that the spec'd button no longer exists. |
+| Performance | +4 s on posting a ride | flag | **Invisible** (no spec time limit, and no "step got slower" signal surfaced). |
 | Spec change | inline errors (v3), toasts not tested (v4), two-step signup (v5), new spec: post a ride | reconcile / evolve | **Strong.** Reconcile rewrote exactly the affected tests twice. Evolve `--because` in plain English fixed test-design faults precisely. |
-| Silent regression | default pref (B2), missing CO2 tile (B6), silent login error (B4), dropped bio (B5), PM saved as AM (B7) | catch | **3/5 caught** with exact, ticket-ready diagnoses. **B5** was seen but filed as "test data issue". **B7** was missed by coverage, then **false-PASSED twice** once a test existed. |
+| Silent regression | default pref (B2), missing CO2 tile (B6), silent login error (B4), dropped bio (B5), PM saved as AM (B7), redirect to /profile (B1), whitespace name (B3) | catch | **3/7 caught** with exact, ticket-ready diagnoses. **B5** was seen but filed as "test data issue". **B7** was missed by coverage, then **false-PASSED twice** once a test existed. **B1**: 6 tests false-PASSED because heal *clicked Dashboard* before asserting the URL. **B3**: missed (no edge-case input generated). |
 
 ### Real Knot bugs Kane found by itself
 1. The Sign up button was disabled for malformed emails, so the spec'd "Please enter a valid email address." could never appear.
@@ -24,7 +27,7 @@ The full journal, with every finding marked **[file]**, is in [`LOOP_LOG.md`](LO
 (Plus, found while building the loop: production middleware blocks a seeded rider whose `first_name` is blank. The seed route never set it.)
 
 ### Most important problems in Kane
-1. **False PASS (critical).** "Check the ride I just posted" was bound to a *different, seeded* card that showed the expected values, even when the test said to match only by a unique pickup name, and with the real ride (showing the bug) on screen. A live off-by-12 regression produced a green build twice (cycles 016–017).
+1. **False PASS (critical), from two mechanisms.** (a) The analyzer binds "the ride I just posted" to a *different, seeded* card that shows the expected values, even when the test says to match only by a unique pickup name, with the buggy ride on screen (cycles 016–017). (b) **Heal acts to make an assertion true:** after a redirect regression sent riders to `/profile`, heal clicked "Dashboard" and then asserted "URL reaches /home" → PASS, in 6 tests (cycle 021). Both produced green builds with live regressions.
 2. **Can't verify short-lived UI.** Toasts (about 4 s) are gone before checks run (5–40 s per step). Duration assertions fail in both directions.
 3. **Bug classifier:** it files spec drift as `automation_bug` ("the flow *intentionally* differs"), files real data loss as `test_data_issue`, and once told the developer to change product copy to match a test's own wording bug.
 4. **Replay and heal state:** replay **skips value-storing steps**, so any test that remembers a value (generated name, count, created id) passes when authored and fails on every replay. Recordings freeze "unique" values (signup emails). Heal re-runs non-repeatable setup and fails on "already registered". This only works because the harness resets the DB every run.

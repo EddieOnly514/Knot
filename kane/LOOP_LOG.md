@@ -572,3 +572,14 @@ Below `lg` the top-nav tabs show only their icon (the label kept as `aria-label`
     - The past-date calendar test healed a recorded "Tuesday, December 15th" click.
     - **Run cost varies 3× with no product change**: 280 → 488 → 801 credits for essentially the same suite, driven by which flaky tests decide to heal.
   - **t-88 failed again on the replay/heal variable-scope bug:** "the saved list of pending requesters was missing". Once a heal happens mid-test, variables stored by earlier *replayed* steps are gone. This is the second time (051). t-88 is green only when the whole run replays cleanly.
+
+## Cycle 055: accessibility regression: the icon-only nav loses its accessible names (820×1180, Matches tests only)
+A careless "cleanup" removed the "redundant" `aria-label` / `title` from the icon-only tabs, so below 1024 px the nav links have no accessible name at all. I ran only the 8 Matches tests (t-80…t-90), which all navigate via the top nav.
+- **Prediction:** heals on every nav click (no text, no name), possibly visual icon recognition; nothing flags the a11y regression.
+- **Run: 6/8.** 954 s, **377 credits**, 4–5× the usual cost for these 8 tests.
+  - **Replay mostly survived without names:** 14 of 16 nav clicks replayed successfully ("Clicking Matches in the top navigation" ✓), so recorded locators carry href or structure, not just the accessible name.
+  - 2 clicks failed ("Matches in the top navigation bar", "Dashboard in the main navigation"). The Dashboard failure in t-80 cascaded into a heal that went looking elsewhere and returned a **wrong verdict**: "Casey had no active requested rides… could not be saved" (`automation_bug` 0.9). Her ride was there; the agent couldn't reach the Dashboard.
+  - t-88 failed on a different fragile step (group-baseline locator `header >> has-text "Sophia, Alex3Westwood Gateway"`, i.e. text concatenated across elements), `automation_bug` 0.82.
+  - **No agent remarked that the navigation had lost its labels.** Kane's runner treats accessibility as out of scope. Only `explore` runs axe (050 flagged "Buttons must have discernible text" on other pages).
+  - Narration is still stale: "Clicking Matches in the left sidebar" (the sidebar was removed in 034).
+- Reverted (labels restored) and rebuilt.

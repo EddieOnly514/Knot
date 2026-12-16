@@ -178,17 +178,17 @@ function OnboardingContent() {
     };
 
     return (
-        <div className="min-h-screen bg-zinc-50">
+        <div className="min-h-screen bg-slate-50">
             <main className="max-w-lg mx-auto px-4 py-10 space-y-6">
                 {/* Header */}
                 <div className="text-center space-y-2">
                     <h1 className="text-3xl font-semibold text-indigo-600">
                         Knot
                     </h1>
-                    <p className="text-xs text-zinc-400">
+                    <p className="text-xs text-slate-400">
                         Welcome to Knot
                     </p>
-                    <p className="text-sm text-zinc-500">
+                    <p className="text-sm text-slate-500">
                         Set up your profile to start matching with ride partners
                     </p>
                 </div>
@@ -225,12 +225,12 @@ function OnboardingContent() {
                 </div>
 
                 {/* Profile form */}
-                <Card className="border-zinc-200 bg-white shadow-sm">
+                <Card className="border-slate-200 bg-white shadow-md">
                     <CardContent className="p-5 space-y-5">
                         {/* Name */}
                         <div className="grid grid-cols-2 gap-3">
                             <div>
-                                <Label className="text-xs text-zinc-600 mb-1.5 block">
+                                <Label className="text-xs text-slate-600 mb-1.5 block">
                                     First name *
                                 </Label>
                                 <Input
@@ -247,7 +247,7 @@ function OnboardingContent() {
                                 ) : null}
                             </div>
                             <div>
-                                <Label className="text-xs text-zinc-600 mb-1.5 block">
+                                <Label className="text-xs text-slate-600 mb-1.5 block">
                                     Last name
                                 </Label>
                                 <Input
@@ -261,7 +261,7 @@ function OnboardingContent() {
 
                         {/* School */}
                         <div>
-                            <Label className="text-xs text-zinc-600 flex items-center gap-1.5 mb-1.5">
+                            <Label className="text-xs text-slate-600 flex items-center gap-1.5 mb-1.5">
                                 <GraduationCap className="w-3.5 h-3.5" /> School / company
                             </Label>
                             <Input
@@ -274,7 +274,7 @@ function OnboardingContent() {
 
                         {/* Phone */}
                         <div>
-                            <Label className="text-xs text-zinc-600 flex items-center gap-1.5 mb-1.5">
+                            <Label className="text-xs text-slate-600 flex items-center gap-1.5 mb-1.5">
                                 <Phone className="w-3.5 h-3.5" /> Phone (optional)
                             </Label>
                             <Input
@@ -287,31 +287,31 @@ function OnboardingContent() {
 
                         {/* Bio */}
                         <div>
-                            <Label className="text-xs text-zinc-600 mb-1.5 block">
+                            <Label className="text-xs text-slate-600 mb-1.5 block">
                                 Bio (optional)
                             </Label>
                             <textarea
                                 value={bio}
                                 onChange={(e) => setBio(e.target.value.slice(0, 240))}
                                 placeholder="A short bio so riders know who they're sharing a ride with."
-                                className="w-full min-h-[80px] rounded-md border border-zinc-200 bg-white px-3 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-1"
+                                className="w-full min-h-[80px] rounded-md border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-1"
                                 maxLength={240}
                             />
-                            <p className="mt-1 text-[11px] text-zinc-400">{bio.length}/240</p>
+                            <p className="mt-1 text-[11px] text-slate-400">{bio.length}/240</p>
                         </div>
                     </CardContent>
                 </Card>
 
                 {/* Ride Preferences */}
-                <Card className="border-zinc-200 bg-white shadow-sm">
+                <Card className="border-slate-200 bg-white shadow-md">
                     <CardContent className="p-5 space-y-5">
-                        <h3 className="text-sm font-semibold text-zinc-900">
+                        <h3 className="text-sm font-semibold text-slate-900">
                             Ride Preferences
                         </h3>
 
                         {/* Conversation */}
                         <div>
-                            <Label className="text-xs text-zinc-600 flex items-center gap-1.5 mb-1.5">
+                            <Label className="text-xs text-slate-600 flex items-center gap-1.5 mb-1.5">
                                 <MessageCircle className="w-3.5 h-3.5" /> Conversation
                             </Label>
                             <SegmentedChoice
@@ -328,7 +328,7 @@ function OnboardingContent() {
 
                         {/* Music */}
                         <div>
-                            <Label className="text-xs text-zinc-600 flex items-center gap-1.5 mb-1.5">
+                            <Label className="text-xs text-slate-600 flex items-center gap-1.5 mb-1.5">
                                 <Music className="w-3.5 h-3.5" /> Music
                             </Label>
                             <SegmentedChoice
@@ -345,7 +345,7 @@ function OnboardingContent() {
 
                         {/* Gender */}
                         <div>
-                            <Label className="text-xs text-zinc-600 flex items-center gap-1.5 mb-1.5">
+                            <Label className="text-xs text-slate-600 flex items-center gap-1.5 mb-1.5">
                                 <Users className="w-3.5 h-3.5" /> Gender preference
                             </Label>
                             <SegmentedChoice
@@ -382,7 +382,7 @@ function OnboardingContent() {
                     )}
                 </Button>
 
-                <p className="text-center text-[11px] text-zinc-400">
+                <p className="text-center text-[11px] text-slate-400">
                     You can always update these later in your profile settings.
                 </p>
             </main>
@@ -411,7 +411,7 @@ function SegmentedChoice({
     options: { value: string; label: string }[];
 }) {
     return (
-        <div role="radiogroup" aria-label={label} className="grid grid-cols-3 gap-1 rounded-xl bg-zinc-100 p-1">
+        <div role="radiogroup" aria-label={label} className="grid grid-cols-3 gap-1 rounded-xl bg-slate-100 p-1">
             {options.map((o) => {
                 const selected = o.value === value;
                 return (
@@ -422,7 +422,7 @@ function SegmentedChoice({
                         aria-checked={selected}
                         onClick={() => onChange(o.value)}
                         className={`h-10 rounded-lg text-sm font-medium transition-colors ${
-                            selected ? "bg-white text-indigo-700 shadow-sm" : "text-zinc-600 hover:text-zinc-900"
+                            selected ? "bg-white text-indigo-700 shadow-md" : "text-slate-600 hover:text-slate-900"
                         }`}
                     >
                         {o.label}

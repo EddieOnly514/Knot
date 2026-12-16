@@ -103,9 +103,9 @@ function SignupForm() {
   };
 
   return (
-    <Card className="border-zinc-200 bg-white/90 shadow-xl backdrop-blur rounded-3xl">
+    <Card className="border-slate-200 bg-white/90 shadow-xl backdrop-blur rounded-3xl">
       <CardHeader className="text-center pb-2">
-        <CardTitle className="text-zinc-900 text-xl">
+        <CardTitle className="text-slate-900 text-xl">
           Create your account
         </CardTitle>
       </CardHeader>
@@ -119,7 +119,7 @@ function SignupForm() {
         {step === "email" ? (
         <form onSubmit={handleContinue} noValidate className="space-y-6">
           <div className="relative">
-            <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-zinc-400">
+            <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-slate-400">
               <Mail className="w-4 h-4" />
             </span>
             <Input
@@ -128,7 +128,7 @@ function SignupForm() {
               value={email}
               autoFocus
               onChange={(e) => { setEmail(e.target.value); setFormError(null); }}
-              className="h-12 w-full rounded-full bg-white border-zinc-200 pl-10 pr-4 text-base text-zinc-900 placeholder:text-zinc-400 md:text-sm"
+              className="h-12 w-full rounded-full bg-white border-slate-200 pl-10 pr-4 text-base text-slate-900 placeholder:text-slate-400 md:text-sm"
             />
           </div>
 
@@ -145,8 +145,8 @@ function SignupForm() {
         </form>
         ) : (
         <form onSubmit={handleEmailSignUp} noValidate className="space-y-6">
-          <div className="flex items-center justify-between rounded-full border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm">
-            <span className="truncate text-zinc-700">{email}</span>
+          <div className="flex items-center justify-between rounded-full border border-slate-200 bg-slate-50 px-4 py-3 text-sm">
+            <span className="truncate text-slate-700">{email}</span>
             <button
               type="button"
               className="ml-3 shrink-0 font-semibold text-[#0052FF] hover:underline"
@@ -157,7 +157,7 @@ function SignupForm() {
             </button>
           </div>
           <div className="relative">
-            <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-zinc-400">
+            <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-slate-400">
               <Lock className="w-4 h-4" />
             </span>
             <Input
@@ -166,7 +166,7 @@ function SignupForm() {
               value={password}
               autoFocus
               onChange={(e) => { setPassword(e.target.value); setFormError(null); }}
-              className="h-12 w-full rounded-full bg-white border-zinc-200 pl-10 pr-4 text-base text-zinc-900 placeholder:text-zinc-400 md:text-sm"
+              className="h-12 w-full rounded-full bg-white border-slate-200 pl-10 pr-4 text-base text-slate-900 placeholder:text-slate-400 md:text-sm"
               disabled={isLoading}
             />
           </div>
@@ -188,8 +188,8 @@ function SignupForm() {
         )}
 
         <div className="relative">
-          <Separator className="bg-zinc-100" />
-          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-zinc-400 text-xs px-2">
+          <Separator className="bg-slate-100" />
+          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-slate-400 text-xs px-2">
             or
           </span>
         </div>
@@ -197,7 +197,7 @@ function SignupForm() {
         <Button
           variant="outline"
           size="lg"
-          className="w-full h-12 rounded-full bg-white hover:bg-zinc-50 text-zinc-900 border-zinc-200 text-sm"
+          className="w-full h-12 rounded-full bg-white hover:bg-slate-50 text-slate-900 border-slate-200 text-sm"
           onClick={handleGoogleSignIn}
           disabled={isLoading}
         >
@@ -209,12 +209,12 @@ function SignupForm() {
           Sign up with Google
         </Button>
 
-        <p className="text-center text-zinc-400 text-[11px]">
+        <p className="text-center text-slate-400 text-[11px]">
           By continuing, you agree to Knot&apos;s Terms of Service and Privacy
           Policy.
         </p>
 
-        <p className="text-center text-xs text-zinc-500">
+        <p className="text-center text-xs text-slate-500">
           Already have an account?{" "}
           <Link
             href="/login"
@@ -244,7 +244,7 @@ function SignupForm() {
 export default function SignupPage() {
   return (
     <div
-      className="min-h-screen bg-zinc-50 flex items-center justify-center px-4 py-6"
+      className="min-h-screen bg-slate-50 flex items-center justify-center px-4 py-6"
       style={{
         paddingLeft: "max(1rem, env(safe-area-inset-left))",
         paddingRight: "max(1rem, env(safe-area-inset-right))",
@@ -255,7 +255,7 @@ export default function SignupPage() {
           <h1 className="text-3xl font-semibold tracking-tight text-indigo-600">
             Knot
           </h1>
-          <p className="text-sm text-zinc-500">
+          <p className="text-sm text-slate-500">
             Split rides. Stay safe. Save money.
           </p>
         </div>

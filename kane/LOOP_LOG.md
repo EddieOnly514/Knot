@@ -211,3 +211,11 @@ Knot: the date picker allows today (`d < startOfToday`), and post-ride errors ar
 - The analyzer's own query reads "whether **the exact-pickup card with UCLA Ackerman Union, LAX Terminal B**…". It picked the seeded card *one row below* the real one, then "verified" destination `LAX Terminal B` (the test submitted `LAX`), `6:30 PM` and `30 min` on it. All PASS.
 - **[file, severity: critical] Kane's checkpoint analyzer can bind "the card I just created" to a different element that satisfies the expected values, even when the test explicitly forbids it and the right element is on screen.** In two consecutive runs a live off-by-12 regression produced a green build. Every other failure mode in this log costs time or credits. This one ships bugs.
 - Suggested fixes for Kane: resolve the target element first (by the stored identity) and *then* read values from that element only. Record which element was used in the evidence. Flag when the identity variable and the inspected element's text disagree ("unique_pickup not found on the inspected card").
+
+## Cycle 018: B7 fixed + V5 slate palette and heavier shadows on the auth pages
+- **Run: 20/22.** 539 s, 343 credits. V5 was ignored (all 15 onboarding and signup tests green). With B7 fixed, the PM test passes legitimately ("6:30 PM ±30 min" is now on the right card).
+- **[file, high] Replay doesn't re-run value-storing steps, so stored variables are empty on every replay.** Both failures passed when authored in 017 and failed on replay in 018:
+  - 017 (authoring): `analyzer_type: literal … "Kane Pickup <current timestamp>" is stored as {{unique_pickup}} (stored, no comparison)`.
+  - 018 (replay): no literal step at all, then "unique_pickup value is absent from stored memory, so no card can be identified". Heal re-authored the UI steps but not the store.
+  - **This is the real cause of every "no saved baseline count" failure since cycle 014** (014, 015, 018). I had logged them as design faults. Any test that remembers a value (a generated name, a count, a created id) passes once and then fails on every replay.
+- On the positive side, with the identity rule in place, Kane **refused to substitute** another card when its variable was missing ("cannot be identified without substituting"), so it failed honestly instead of false-passing.

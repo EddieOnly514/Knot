@@ -109,9 +109,9 @@ function LoginForm() {
   };
 
   return (
-    <Card className="border-zinc-200 bg-white/90 shadow-xl backdrop-blur rounded-3xl">
+    <Card className="border-slate-200 bg-white/90 shadow-xl backdrop-blur rounded-3xl">
       <CardHeader className="text-center pb-2">
-        <CardTitle className="text-zinc-900 text-xl">Welcome back</CardTitle>
+        <CardTitle className="text-slate-900 text-xl">Welcome back</CardTitle>
       </CardHeader>
       <CardContent className="space-y-5 pt-2">
         {error && (
@@ -139,7 +139,7 @@ function LoginForm() {
         <form onSubmit={handleEmailSignIn} className="space-y-6">
           <div className="space-y-5">
             <div className="relative">
-              <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-zinc-400">
+              <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-slate-400">
                 <Mail className="w-4 h-4" />
               </span>
               <Input
@@ -147,12 +147,12 @@ function LoginForm() {
                 placeholder="Enter email"
                 value={email}
                 onChange={(e) => { setEmail(e.target.value); setFormError(null); }}
-                className="h-12 w-full rounded-full bg-white border-zinc-200 pl-10 pr-4 text-base text-zinc-900 placeholder:text-zinc-400 md:text-sm"
+                className="h-12 w-full rounded-full bg-white border-slate-200 pl-10 pr-4 text-base text-slate-900 placeholder:text-slate-400 md:text-sm"
                 disabled={isLoading}
               />
             </div>
             <div className="relative">
-              <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-zinc-400">
+              <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-slate-400">
                 <Lock className="w-4 h-4" />
               </span>
               <Input
@@ -160,7 +160,7 @@ function LoginForm() {
                 placeholder="Enter password"
                 value={password}
                 onChange={(e) => { setPassword(e.target.value); setFormError(null); }}
-                className="h-12 w-full rounded-full bg-white border-zinc-200 pl-10 pr-4 text-base text-zinc-900 placeholder:text-zinc-400 md:text-sm"
+                className="h-12 w-full rounded-full bg-white border-slate-200 pl-10 pr-4 text-base text-slate-900 placeholder:text-slate-400 md:text-sm"
                 disabled={isLoading}
               />
             </div>
@@ -187,8 +187,8 @@ function LoginForm() {
         </form>
 
         <div className="relative">
-          <Separator className="bg-zinc-100" />
-          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-zinc-400 text-xs px-2">
+          <Separator className="bg-slate-100" />
+          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-slate-400 text-xs px-2">
             or
           </span>
         </div>
@@ -196,7 +196,7 @@ function LoginForm() {
         <Button
           variant="outline"
           size="lg"
-          className="w-full h-12 rounded-full bg-white hover:bg-zinc-50 text-zinc-900 border-zinc-200 text-sm"
+          className="w-full h-12 rounded-full bg-white hover:bg-slate-50 text-slate-900 border-slate-200 text-sm"
           onClick={handleGoogleSignIn}
           disabled={isLoading}
         >
@@ -208,12 +208,12 @@ function LoginForm() {
           Sign in with Google
         </Button>
 
-        <p className="text-center text-zinc-400 text-[11px]">
+        <p className="text-center text-slate-400 text-[11px]">
           By continuing, you agree to Knot&apos;s Terms of Service and Privacy
           Policy.
         </p>
 
-        <p className="text-center text-xs text-zinc-500">
+        <p className="text-center text-xs text-slate-500">
           New to Knot?{" "}
           <Link
             href="/signup"
@@ -301,7 +301,7 @@ function LoginForm() {
 export default function LoginPage() {
   return (
     <div
-      className="min-h-screen bg-zinc-50 flex items-center justify-center px-4 py-6"
+      className="min-h-screen bg-slate-50 flex items-center justify-center px-4 py-6"
       style={{
         paddingLeft: "max(1rem, env(safe-area-inset-left))",
         paddingRight: "max(1rem, env(safe-area-inset-right))",
@@ -312,7 +312,7 @@ export default function LoginPage() {
           <h1 className="text-3xl font-semibold tracking-tight text-indigo-600">
             Knot
           </h1>
-          <p className="text-sm text-zinc-500">
+          <p className="text-sm text-slate-500">
             Welcome back. Sign in to keep splitting rides.
           </p>
         </div>

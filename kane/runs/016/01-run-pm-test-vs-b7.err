@@ -1,0 +1,13 @@
+Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
+
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+
+coverage: 87% across this folder's 6 use-cases, from this run's tests
+  this run reached 6 use-cases: 95 criteria passed, 2 failed
+
+Evidence — view locally:
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/5c880a7d-3b21-4fcb-bd35-a35e85cc7bab.evidence   # execution
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/5c880a7d-3b21-4fcb-bd35-a35e85cc7bab.evidence   # .testmuai/tests/future-6-30-pm-ride-displays-exact-flexible-departure_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/5c880a7d-3b21-4fcb-bd35-a35e85cc7bab.evidence   # .testmuai/tests/expired-departure-does-not-post-a-ride-2_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/5c880a7d-3b21-4fcb-bd35-a35e85cc7bab.evidence   # .testmuai/tests/required-omissions-do-not-post-a-ride-2_test.md (authored)

@@ -188,3 +188,20 @@ New spec `spec/knot-post-ride.md` (R6.1–R6.10). It repeats the product rule "e
 
 ## Cycle 014: fixes for everything 013 found
 Knot: the date picker allows today (`d < startOfToday`), and post-ride errors are now an inline `role="alert"` that clears when the rider changes a field. Kane side: filled the two location variables and evolved the gate test.
+- **Run: 20/21.** 436 s, 421 credits. The fixes all held: the expired-departure test passes now that today can be picked, the future-ride test passes with its variables filled, and the evolved gate test passes (t-55).
+- The last failure: "could not compare the requested-rides count because no earlier count was saved". **[file] (second instance, after cycle 011's Change-link test) Design writes cross-step comparisons without saving the earlier value to a variable.** This is now a pattern.
+
+## Cycle 015: post-ride Flexibility chips → dropdown (L) + B7, PM departures saved as AM
+**Before the run, Kane's coverage view (`cover gaps uc-6`) already shows the blind spot.** AC-95 is "The Departure time control *offers* AM and PM": not designed. **There is no criterion for "a PM departure is saved and shown as PM" at all.** AC-121 ("the new ride appears with its departure time") is marked *proven* on a single 9:00 AM case. The spec says what controls exist, so extraction produces "offers X" criteria, not "X works end to end" criteria. **[file] Kane's coverage measures the presence of options, not the behaviour of each option.** An off-by-12 bug on PM has no criterion to fail.
+- **Run: 19/21.** 258 s, 187 credits. **B7 missed, as coverage predicted:** no test posts a PM ride. The future-ride test replayed straight through the chips → dropdown swap (61 s, no re-authoring), because it keeps the default and never touches the control. Both failures are the "no saved baseline count" design flaw (third and fourth instances).
+- **The response a team would make: add the case.** `evolve uc-6 --because "(1) store the ride count in a variable before comparing; (2) add a 6:30 PM / 30 min ride and assert the dashboard shows exactly '6:30 PM ±30 min'"`. That minted t-56 (PM end to end), t-57 and t-58 (count-baseline fixes).
+- **[note] The `evolve_diff` for this evolve lists t-51…t-54 as both superseded and minted, with the same ids** (new scenario ids sc-38…41). Any tool that trusts `superseded[]`, as my first live-test script did, would delete four live tests.
+
+## Cycle 016: the new PM test vs B7 (still in the build): a FALSE PASS
+- **Run: 20/22.** 503 s, 428 credits. **The new 6:30 PM test PASSED with the off-by-12 bug live.**
+- Proof: the DB row for Kane's ride (UCLA → LAX, Dec 17, created 09:22:37) has `departure_preferred 06:30`. My own Playwright repro posted 6:30 PM and Home showed "6:30 **AM** ±15 min", and Home listed Kane's ride as "6:30 AM ±30 min".
+- What Kane did: the check's generated code looked for a card containing **"UCLA Ackerman Union… LAX Terminal B… Thu, Dec 17"** and a badge with "6:30 PM". That is casey's *seeded* ride, which really is 6:30 PM ±30 min on Dec 17. Kane's own ride showed "UCLA / LAX / 6:30 AM". **[file] "Assert the newly submitted ride shows X" was resolved to whichever existing card showed X. The authoring agent, seeing its own ride didn't match, went with a card that did, and wrote that into the check.** That is a confirmation-biased false pass on a real regression, the worst outcome for a regression tool. (The values I asked for in the evolve happened to equal a seeded ride. A real app with real data makes such collisions routine.)
+- The count tests now save a baseline, then fail on races: "expected two requested rides, found three". The future-ride and PM tests post as casey *in parallel*. **[file] Kane runs tests in parallel against the same account without any notion of isolation.** The verdict (`automation_bug` 0.88) is right, but it never says "another test changed this data".
+- Response: `evolve uc-6` with an isolation rule. Posting tests use a unique pickup "Kane Pickup <timestamp>" and match *only* on it. Counting tests sign up their own fresh rider.
+
+## Cycle 017: isolated tests vs B7 (still in the build)

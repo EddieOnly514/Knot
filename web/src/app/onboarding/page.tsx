@@ -224,6 +224,66 @@ function OnboardingContent() {
                     />
                 </div>
 
+                {/* Ride Preferences */}
+                <Card className="border-slate-200 bg-white shadow-md">
+                    <CardContent className="p-5 space-y-5">
+                        <h3 className="text-sm font-semibold text-slate-900">
+                            Ride Preferences
+                        </h3>
+
+                        {/* Conversation */}
+                        <div>
+                            <Label className="text-xs text-slate-600 flex items-center gap-1.5 mb-1.5">
+                                <MessageCircle className="w-3.5 h-3.5" /> Conversation
+                            </Label>
+                            <SegmentedChoice
+                                label="Conversation"
+                                value={conversationPref}
+                                onChange={setConversationPref}
+                                options={[
+                                    { value: "chatty", label: "Chatty" },
+                                    { value: "chill", label: "Chill" },
+                                    { value: "quiet", label: "Quiet" },
+                                ]}
+                            />
+                        </div>
+
+                        {/* Music */}
+                        <div>
+                            <Label className="text-xs text-slate-600 flex items-center gap-1.5 mb-1.5">
+                                <Music className="w-3.5 h-3.5" /> Music
+                            </Label>
+                            <SegmentedChoice
+                                label="Music"
+                                value={musicPref}
+                                onChange={setMusicPref}
+                                options={[
+                                    { value: "yes", label: "Yes please" },
+                                    { value: "no", label: "No thanks" },
+                                    { value: "no_preference", label: "Any music" },
+                                ]}
+                            />
+                        </div>
+
+                        {/* Gender */}
+                        <div>
+                            <Label className="text-xs text-slate-600 flex items-center gap-1.5 mb-1.5">
+                                <Users className="w-3.5 h-3.5" /> Gender preference
+                            </Label>
+                            <SegmentedChoice
+                                label="Gender preference"
+                                value={genderPref}
+                                onChange={setGenderPref}
+                                options={[
+                                    { value: "any", label: "No preference" },
+                                    { value: "male", label: "Male" },
+                                    { value: "female", label: "Female" },
+                                ]}
+                            />
+                        </div>
+                    </CardContent>
+                </Card>
+
                 {/* Profile form */}
                 <Card className="border-slate-200 bg-white shadow-md">
                     <CardContent className="p-5 space-y-5">
@@ -292,72 +352,12 @@ function OnboardingContent() {
                             </Label>
                             <textarea
                                 value={bio}
-                                onChange={(e) => setBio(e.target.value.slice(0, 240))}
+                                onChange={(e) => setBio(e.target.value.slice(0, 160))}
                                 placeholder="A short bio so riders know who they're sharing a ride with."
                                 className="w-full min-h-[80px] rounded-md border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-1"
-                                maxLength={240}
+                                maxLength={160}
                             />
-                            <p className="mt-1 text-[11px] text-slate-400">{bio.length}/240</p>
-                        </div>
-                    </CardContent>
-                </Card>
-
-                {/* Ride Preferences */}
-                <Card className="border-slate-200 bg-white shadow-md">
-                    <CardContent className="p-5 space-y-5">
-                        <h3 className="text-sm font-semibold text-slate-900">
-                            Ride Preferences
-                        </h3>
-
-                        {/* Conversation */}
-                        <div>
-                            <Label className="text-xs text-slate-600 flex items-center gap-1.5 mb-1.5">
-                                <MessageCircle className="w-3.5 h-3.5" /> Conversation
-                            </Label>
-                            <SegmentedChoice
-                                label="Conversation"
-                                value={conversationPref}
-                                onChange={setConversationPref}
-                                options={[
-                                    { value: "chatty", label: "Chatty" },
-                                    { value: "chill", label: "Chill" },
-                                    { value: "quiet", label: "Quiet" },
-                                ]}
-                            />
-                        </div>
-
-                        {/* Music */}
-                        <div>
-                            <Label className="text-xs text-slate-600 flex items-center gap-1.5 mb-1.5">
-                                <Music className="w-3.5 h-3.5" /> Music
-                            </Label>
-                            <SegmentedChoice
-                                label="Music"
-                                value={musicPref}
-                                onChange={setMusicPref}
-                                options={[
-                                    { value: "yes", label: "Yes please" },
-                                    { value: "no", label: "No thanks" },
-                                    { value: "no_preference", label: "Any music" },
-                                ]}
-                            />
-                        </div>
-
-                        {/* Gender */}
-                        <div>
-                            <Label className="text-xs text-slate-600 flex items-center gap-1.5 mb-1.5">
-                                <Users className="w-3.5 h-3.5" /> Gender preference
-                            </Label>
-                            <SegmentedChoice
-                                label="Gender preference"
-                                value={genderPref}
-                                onChange={setGenderPref}
-                                options={[
-                                    { value: "any", label: "No preference" },
-                                    { value: "male", label: "Male" },
-                                    { value: "female", label: "Female" },
-                                ]}
-                            />
+                            <p className="mt-1 text-[11px] text-slate-400">{bio.length}/160</p>
                         </div>
                     </CardContent>
                 </Card>

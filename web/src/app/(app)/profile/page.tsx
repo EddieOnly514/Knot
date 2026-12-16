@@ -324,13 +324,13 @@ export default function ProfilePage() {
               <Textarea
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
-                maxLength={240}
+                maxLength={160}
                 placeholder="Add a short intro so other riders know you a bit better."
                 className="mt-0.5 text-sm"
                 rows={3}
               />
               <p className="text-[11px] text-zinc-400 text-right">
-                {bio.length}/240
+                {bio.length}/160
               </p>
             </div>
           ) : (

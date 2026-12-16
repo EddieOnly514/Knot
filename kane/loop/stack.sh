@@ -79,10 +79,18 @@ seeder_up() {
 }
 
 app_stop() {
-  pkill -f "next start -p 3000" 2>/dev/null || true
-  pkill -f "next-server.*3000" 2>/dev/null || true
-  pkill -f "next dev --turbopack -p 3000" 2>/dev/null || true
-  for _ in $(seq 20); do curl -s -o /dev/null -m 2 "$APP_URL/" || return 0; sleep 1; done
+  # `next start` renames itself to `next-server`, so kill by port, not by command line.
+  fuser -k -TERM 3000/tcp >/dev/null 2>&1 || true
+  for _ in $(seq 20); do fuser 3000/tcp >/dev/null 2>&1 || return 0; sleep 1; done
+  fuser -k -KILL 3000/tcp >/dev/null 2>&1 || true
+}
+
+# Fail loudly if the app serves HTML whose stylesheet does not load (stale server, broken build).
+app_check() {
+  local css code
+  css=$(curl -s "$APP_URL/login" | grep -oE '/_next/static/[^"]*\.css' | head -1)
+  code=$(curl -s -o /dev/null -w "%{http_code}" "$APP_URL$css")
+  [ -n "$css" ] && [ "$code" = 200 ] || { echo "app check failed: stylesheet '$css' -> $code" >&2; exit 1; }
 }
 
 # Build and (re)start the app under test. Call after every code change.
@@ -92,7 +100,7 @@ app_rebuild() {
   (cd "$ROOT/web" && npx next build >"$LOGS/build.log" 2>&1) || { echo "next build failed; see $LOGS/build.log" >&2; tail -20 "$LOGS/build.log" >&2; exit 1; }
   app_stop
   (cd "$ROOT/web" && nohup npx next start -p 3000 >"$LOGS/next.log" 2>&1 &)
-  for _ in $(seq 60); do curl -s -o /dev/null -m 5 "$APP_URL/" && return; sleep 1; done
+  for _ in $(seq 60); do curl -s -o /dev/null -m 5 "$APP_URL/" && { app_check; return; }; sleep 1; done
   echo "next start did not come up; see $LOGS/next.log" >&2; exit 1
 }
 

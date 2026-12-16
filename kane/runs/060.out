@@ -1,0 +1,39 @@
+rebuilt and restarted http://localhost:3000
+live tests: t-7,t-9,t-20,t-21,t-34,t-42,t-43,t-44,t-47,t-48,t-55,t-60,t-63,t-64,t-65,t-66,t-68,t-69,t-70,t-80,t-81,t-82,t-84,t-85,t-90,t-91,t-92,t-93,t-94,t-95
+[01-run-newride] exit=1 750s credits=545.53 -> kane/runs/060/01-run-newride.ndjson
+{"type":"testrun_done","execution_id":"5eb5ff4d-a944-4c06-90bd-0b21986e738d","overall_status":"failed","coverage":{"status":"written","pct":88},"v":1,"ts":"2026-12-16T22:39:32.629Z"}
+28/30 passed  (run: failed)
+FAIL expired-departure-does-not-post-a-ride (275s, replay 7/author 0 healed)
+    why: The test failed because it clicked submit on a form missing required details rather than completing the expired-window scenario after recording the visible zero-request baseline.
+    verdict: automation_bug (0.96): The test failed because it clicked submit on a form missing required details rather than completing the expired-window scenario after recording the visible zero-request baseline.
+FAIL new-rider-sees-first-dashboard-guidance-after-onboarding-2 (158s, replay 0/author 6)
+    why: The dashboard navigation shows “New ride” where the required “Post Ride” label should appear.
+    verdict: application_issue (0.97): The dashboard navigation shows “New ride” where the required “Post Ride” label should appear.
+PASS accept-ava-s-into-messages-and-show-casey-s-ride-route (53s, replay 8/author 0)
+PASS bio-overflow-is-ignored-at-the-160-character-cap (19s, replay 2/author 0)
+PASS cancel-bulk-decline-without-changing-pending-requests (30s, replay 5/author 0)
+PASS casey-s-own-ride-is-absent-from-suggested-matches (14s, replay 2/author 0)
+PASS change-corrects-the-selected-signup-email-2 (21s, replay 5/author 0)
+PASS complete-profile-choices-persist-after-setup-2 (113s, replay 4/author 0)
+PASS confirm-bulk-decline-preserves-accepted-groups-and-starts-no (167s, replay 8/author 0)
+PASS correct-credentials-take-a-returning-rider-home-2 (45s, replay 2/author 0)
+PASS david-k-s-own-ride-and-group-are-absent-from-suggested (16s, replay 2/author 0)
+PASS decline-liam-b-without-creating-his-messages-group (120s, replay 6/author 0)
+PASS exact-pickup-6-30-pm-ride-departure-on-dashboard-2 (239s, replay 4/author 0 healed)
+PASS exactly-two-pending-requests-show-bulk-decline-and-count (14s, replay 3/author 0)
+PASS first-name-only-setup-uses-defaults-and-reaches-home (127s, replay 4/author 0)
+PASS five-character-password-fails-after-continue (26s, replay 5/author 0)
+PASS fresh-rider-completes-two-step-signup (25s, replay 5/author 0)
+PASS future-ride-reaches-matches-and-requested-rides (160s, replay 4/author 0)
+PASS incomplete-rider-access-to-guarded-app-pages-reaches (28s, replay 10/author 0)
+PASS inspect-read-only-incoming-request-details-and-pre (41s, replay 7/author 0)
+PASS invalid-email-is-refused-at-continue (16s, replay 3/author 0)
+PASS maya-r-s-own-ride-and-group-are-absent-from-suggested (12s, replay 2/author 0)
+PASS missing-first-name-rejects-profile-setup-with-persistent-2 (35s, replay 5/author 0)
+PASS past-date-choices-in-the-posting-calendar (309s, replay 2/author 0 healed)
+PASS registered-email-fails-after-valid-email-continue-2 (39s, replay 4/author 0)
+PASS returning-completed-rider-avoids-onboarding-at-later-sign-in (47s, replay 2/author 0)
+PASS seats-needed-choices-through-four (123s, replay 3/author 0)
+PASS signed-out-access-to-guarded-app-pages-reaches-login (21s, replay 7/author 0)
+PASS special-notes-cap-and-counter (90s, replay 3/author 0)
+PASS wrong-password-keeps-a-returning-rider-signed-out (40s, replay 5/author 0)

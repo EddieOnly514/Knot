@@ -647,3 +647,16 @@ Goal: stop paying 300–800 credits per run for `required-omissions` (t-59) and 
   - Signup-based tests that need a fresh account are structurally fragile: a frozen email, a secret not injected on replay, and heal-restart after signup.
   - Absence checks ("lists no rides") are non-deterministic.
   - I'm keeping both tests in the suite (the finding is that they can't be stabilized), and the README cost figures will say how much of each run they consume.
+
+## Cycle 060: nav label copy change "Post Ride" → "New ride" (contradicts R5.3 and R6.1)
+The top nav and mobile drawer label changed; `/post` is unchanged. Both specs name "Post Ride" (R5.3: the nav shows it; R6.1: /post "is reached from 'Post Ride'").
+- **Prediction:** post-ride tests replay via the recorded href and say nothing. The only test that *asserts* nav labels is t-21, the chronic flake, so the signal may be lost to its password-replay failure.
+- **Run: 28/30.** 750 s, 546 credits.
+  - **Caught, and by the flaky test:** t-21's replay died early, it re-authored from scratch (author 6), and that clean authoring asserted the labels: `application_issue` 0.97, "The dashboard navigation shows 'New ride' where the required 'Post Ride' label should appear." Exact.
+  - **Collateral misfire:** `expired-departure` recorded "Clicking Post Ride in the main navigation" as a **text** locator (in 034/054 nav clicks were absorbed via href or aria-label; this one wasn't).
+    - The click failed, so heal restarted from step 1, so it re-signed-up with the **frozen email `new-202612160929@knot-test.dev`** that the first pass had just registered.
+    - That led to the "Change email" detour, then a form submitted without required fields.
+    - Verdict `automation_bug` 0.96, "clicked submit on a form missing required details". **The rename was the trigger, but nothing in the verdict mentions it.**
+  - **t-59 (hand-edited in 059) replayed cleanly** for the first time in 9 runs.
+- **Pattern confirmed:** whether a UI change is free or catastrophic depends on how each step happened to be recorded (href, aria-label or text), which the user can't see. Any failure after a signup step turns into a consumed-state cascade.
+- Product decision: revert (the specs are right). Rebuilt.

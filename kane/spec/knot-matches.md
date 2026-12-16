@@ -1,6 +1,6 @@
 # Knot web: responding to incoming ride requests
 
-Version: 4
+Version: 5
 Product: Knot, web app built with Next.js and Supabase. When other riders want to share a ride with you, their requests appear on the Matches page, where you accept or decline them.
 
 ## Environments
@@ -26,3 +26,4 @@ Out of scope: sending requests, suggested matches and their sort tabs, withdrawi
 - R7.3 Declining a request removes it from Incoming Requests and lowers the pending count by one. No chat is started: `/messages` has no group with the declined requester (an empty Messages page, or one with only other groups, satisfies this).
 - R7.4 Accepting a request takes the rider to `/messages`, where a group with that requester appears, showing "<First name> <last initial>. joined the group." and the route of **casey's own ride** that the request was made for (casey's pickup → casey's destination, not the requester's).
 - R7.5 A declined or accepted request does not come back when `/matches` is opened again.
+- R7.7 When two or more requests are pending, the Incoming Requests header shows a "Decline all" button. Pressing it asks for confirmation ("Decline all N requests?"). Cancelling changes nothing. Confirming declines every pending request: the Incoming Requests section then shows none, and no chat is started with any of them. Groups the rider already accepted are not affected.

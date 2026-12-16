@@ -174,3 +174,17 @@ B4: a "logging" refactor in `login/page.tsx` turned the non-unconfirmed error br
   2. On a single-test re-run the test did reach `/profile` and saw the bio missing. **[file] Kane classified the real data-loss bug as `automation_bug / test_data_issue`**: "Rider bio fixture missing from profile… shows the standard empty-bio prompt", severity *minor*, 0.93. The same test had typed that bio into onboarding three steps earlier, so there is no fixture to be missing. **A regression that silently loses user data was reported as a test-data problem.** This is the most consequential classifier error so far.
 - **New gate test (t-46, freshly evolved): [file] it navigated to `knot-test.dev`,** the riders' *email domain*, as if it were the website, then reported `environment_issue` (0.99): "could not reach knot-test.dev because its network tunnel connection failed". Design confused an email domain with the app's address despite `{{start_url}}`.
 - Silent-regression scorecard so far: **3 of 4 caught** (B2 defaults, B6 CO2 tile, B4 silent login error), **B5 data loss missed** (seen, then misclassified).
+
+## Cycle 013: spec 2, "post a ride", from zero to running in one pass
+New spec `spec/knot-post-ride.md` (R6.1–R6.10). It repeats the product rule "errors are inline", which Knot's post page *doesn't* follow: it still uses toasts. I left that gap in on purpose, as a PM writing a second spec would.
+- **Bootstrap: about 2.5 min, 34 credits.** Extraction paused with **two good gap questions**: "what happens past 300 characters / above 4 seats?" and "what range does Custom (hr) allow?". I answered q1 in free text from the code (`maxLength=300`, seats dropdown ends at 4) and took the recommended "don't invent a range" for q2. 1 use case (uc-6), 6 tests.
+- **Run: 17/21** (15 onboarding tests + 6 new). 639 s, 598 credits. Onboarding replays: 15 of 15 green apart from the gate test.
+- **Two real Knot bugs found by Kane on first contact:**
+  - `application_issue` (0.91): "Submitting the incomplete Post Ride form shows a notification toast, but not the required inline validation message." **Kane applied a product-wide rule from the spec's Messages section to a page I never pointed it at.**
+  - `application_issue` (0.91): "The Post Ride form prevents selecting today." The calendar disables `d < new Date()`, and today at 00:00 is always earlier than now, **so riders can't post a ride for later today.** I hadn't noticed this. It also makes R6.8 ("past departure is refused") unreachable through the UI.
+- Kane-side failures:
+  - **[file] (second time) Design leaves variables empty and the run goes ahead anyway.** `pickup_location` and `destination_location` were stubbed as `""`, the test submitted a blank route, and only the post-mortem said "both configured location variables were empty". A pre-run check for empty required variables would save a full authoring run (155 s).
+  - **[file] Test wording beats context notes.** The gate test's step said "prepare an unused rider email *on knot-test.dev*", and the agent opened https://knot-test.dev again, despite a new context.md line saying it is not a website. `evolve --because` (t-46 → t-55) fixed it by changing the step text.
+
+## Cycle 014: fixes for everything 013 found
+Knot: the date picker allows today (`d < startOfToday`), and post-ride errors are now an inline `role="alert"` that clears when the rider changes a field. Kane side: filled the two location variables and evolved the gate test.

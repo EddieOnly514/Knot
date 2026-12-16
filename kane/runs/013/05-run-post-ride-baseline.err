@@ -1,0 +1,18 @@
+Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
+
+[lock] run not committed (failed); discarding playground lock
+[lock] run not committed (commit did not land); discarding playground lock
+warn: discardLock failed: other (HTTP 409): Playground session has expired — call /playground to start a new session
+evidence: 1 status_disagrees advisory(ies) — expected under --bug-detection continue
+
+coverage: 75% across this folder's 6 use-cases, from this run's tests
+  this run reached 6 use-cases: 80 criteria passed, 15 failed
+
+Evidence — view locally:
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/c7a949da-d4dc-4444-b023-dec9cbcadcaf.evidence   # execution
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/c7a949da-d4dc-4444-b023-dec9cbcadcaf.evidence   # .testmuai/tests/past-calendar-days-cannot-be-selected_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/c7a949da-d4dc-4444-b023-dec9cbcadcaf.evidence   # .testmuai/tests/expired-departure-does-not-post-a-ride_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/c7a949da-d4dc-4444-b023-dec9cbcadcaf.evidence   # .testmuai/tests/posting-notes-enforce-300-character-cap_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/c7a949da-d4dc-4444-b023-dec9cbcadcaf.evidence   # .testmuai/tests/future-ride-reaches-matches-and-requested-rides_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/c7a949da-d4dc-4444-b023-dec9cbcadcaf.evidence   # .testmuai/tests/seat-dropdown-ends-at-four-people_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/c7a949da-d4dc-4444-b023-dec9cbcadcaf.evidence   # .testmuai/tests/required-omissions-do-not-post-a-ride_test.md (authored)

@@ -51,6 +51,7 @@ export default function PostRidePage() {
   const editRideId = searchParams.get("edit");
   const { profile } = useAuth();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const [loadingEdit, setLoadingEdit] = useState(!!editRideId);
 
   const rideType = "seeking";
@@ -154,11 +155,16 @@ export default function PostRidePage() {
     return d;
   }
 
+  useEffect(() => {
+    setFormError(null);
+  }, [origin, destination, date, depHour, depMinute, depPeriod, tolerance]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFormError(null);
 
     if (!origin || !destination || !date || !depHour) {
-      toast.error("Please fill in all required fields");
+      setFormError("Please fill in all required fields");
       return;
     }
 
@@ -187,7 +193,7 @@ export default function PostRidePage() {
 
     // Reject departure windows that have already passed
     if (departureLatest < new Date()) {
-      toast.error("Departure time must be in the future");
+      setFormError("Departure time must be in the future");
       return;
     }
 
@@ -385,7 +391,7 @@ export default function PostRidePage() {
                       mode="single"
                       selected={date}
                       onSelect={setDate}
-                      disabled={(d) => d < new Date()}
+                      disabled={(d) => d < new Date(new Date().setHours(0, 0, 0, 0))}
                     />
                   </PopoverContent>
                 </Popover>
@@ -615,6 +621,12 @@ export default function PostRidePage() {
               </p>
             </CardContent>
           </Card>
+
+          {formError ? (
+            <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              {formError}
+            </p>
+          ) : null}
 
           <Button
             type="submit"

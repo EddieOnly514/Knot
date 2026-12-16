@@ -1,0 +1,45 @@
+{"type":"evolve_target","v":1,"verb":"evolve","ref":"uc-3","use_case":"uc-3","pairs":3,"because":"Never use the words \"on knot-test.dev\" in a step: knot-test.dev is only an email domain, not a website, and the browser must never open it. Compose the fresh rider email inline in the signup step itself (for example new-<timestamp>@knot-test.dev typed into the email field at {{start_url}}/signup), with no separate \"prepare an email\" step."}
+{"type":"child_start","v":1,"verb":"evolve","child":"design","subject":"uc-3"}
+{"type":"run_start","v":1,"verb":"design","mode":"agent","trace":"/root/.testmuai/kaneai/assurance/ctx-06290e4951b5/logs/design-as-20261216T0901-k7x9fol1.log","use_case":"uc-3","session":"as-20261216T0901-k7x9fol1"}
+{"type":"message_sent","v":1,"verb":"design","sid":"design-20261216T090123-ca625c86","chars":615}
+{"type":"agent_activity","v":1,"verb":"design","kind":"thinking_done","label":"thought for 1.2s"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read source…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read an item…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read an item…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read an item…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ list sources…"}
+{"type":"usage","v":1,"verb":"design","credits":3.53,"total_credits":3.53}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what the source says"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what's already there"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read an item"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what's already there"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read an item"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking what's already there"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read an item"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking which sources there are"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ list sources"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ read history…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ search source…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ search source…"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ find similar items…"}
+{"type":"usage","v":1,"verb":"design","credits":2,"total_credits":5.52}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking an item's past versions"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ read history"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"searching the source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ search source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"searching the source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ search source"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"checking a possible duplicate"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ find similar items"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"thinking_done","label":"thought for 1.7s"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"→ propose design…"}
+{"type":"usage","v":1,"verb":"design","credits":3.1,"total_credits":8.62}
+{"type":"agent_activity","v":1,"verb":"design","kind":"decision","label":"putting the result together"}
+{"type":"agent_activity","v":1,"verb":"design","kind":"tool","label":"✓ propose design"}
+{"type":"commit","v":1,"verb":"design","acs":0,"scenarios":0,"tests":3,"gaps":0,"warnings":3,"awaiting_approval":[{"test":"t-55","criterion":"ac-23"},{"test":"Signed-out access to guarded app pages reaches login","criterion":"ac-22"},{"test":"Returning completed rider avoids onboarding at later sign-in","criterion":"ac-24"}],"minted":[{"temp_ref":"t1","cid":"sha256:e47ed0e7a7d8ce3aef4e1e98ac6c7e4a6bd086c26edcb285316ad0bd9c361b37","logical_id":"t-55"},{"temp_ref":"t2","cid":"sha256:3b1520868bf962492ea35afaba2928b3c3354a80a80ef67515ae965521b44d6c"},{"temp_ref":"t3","cid":"sha256:745d3b42f9ec5bf0ff0f0886ba4c2da98b437a4be04c19d1896b8163dd5c3b5b"}]}
+{"type":"receipt","v":1,"verb":"design","commit_n":1,"phase":"rework","committed":[{"temp_ref":"t1","cid":"sha256:e47ed0e7a7d8ce3aef4e1e98ac6c7e4a6bd086c26edcb285316ad0bd9c361b37","logical_id":"t-55"},{"temp_ref":"t2","cid":"sha256:3b1520868bf962492ea35afaba2928b3c3354a80a80ef67515ae965521b44d6c"},{"temp_ref":"t3","cid":"sha256:745d3b42f9ec5bf0ff0f0886ba4c2da98b437a4be04c19d1896b8163dd5c3b5b"}],"reused":0,"rejected":[],"warnings":["T-55 checks AC-23, a criterion not approved yet","\"Signed-out access to guarded app pages reaches login\" checks AC-22, a criterion not approved yet","\"Returning completed rider avoids onboarding at later sign-in\" checks AC-24, a criterion not approved yet"],"parity":{"live_scenarios":3,"live_tests":3,"missing":[],"blocked":[],"unresolved_blockers":[]}}
+{"type":"session_complete","v":1,"verb":"design","sid":"design-20261216T090123-ca625c86"}
+{"type":"child_end","v":1,"verb":"evolve","ok":true,"dur_s":22,"exit_code":0}
+{"type":"evolve_diff","v":1,"verb":"evolve","use_case":"uc-3","generation":{"before":122,"after":146},"superseded":[{"scenario":"sc-8","test":"t-46"}],"minted":[{"scenario":"sc-8","test":"t-55"}],"retained":[{"scenario":"sc-7","test":"t-7"},{"scenario":"sc-9","test":"t-9"}],"moves":[{"ac":"ac-23","before":["t-46"],"after":["t-55"]}]}
+{"type":"done","v":1,"verb":"evolve","status":"complete","exit_code":0}

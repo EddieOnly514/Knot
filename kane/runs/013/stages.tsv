@@ -3,3 +3,4 @@ stage	exit	seconds	credits	command
 02-02-extract-answer	0	17	2.43	kane-cli context extract --resume ext-20261216T084704-d5803db7-knot-post-ride --mode agent --answer q1=Typing past 300 characters in Special notes has no effect (the field stops at 300). Seats needed is a dropdown that only offers 1 to 4 people, so more than four cannot be chosen. --answer q2=1
 03-03-review	0	1	0.0	kane-cli context review --approve uc-6 --json --mode agent
 04-04-design-uc-6	0	106	29.16	kane-cli design tests --use-case uc-6 --mode agent --max 6
+05-run-post-ride-baseline	1	639	598.09	kane-cli testrun run --from-context t-7,t-9,t-12,t-20,t-21,t-34,t-35,t-39,t-40,t-42,t-43,t-44,t-46,t-47,t-48,t-49,t-50,t-51,t-52,t-53,t-54 --parallel 4 --headless --on-failure continue --agent --name c013-post-ride-baseline

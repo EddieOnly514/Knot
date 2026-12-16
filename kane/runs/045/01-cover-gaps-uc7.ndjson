@@ -1,0 +1,101 @@
+{
+  "stage": "all",
+  "rollup_version": 2,
+  "coverage": {
+    "pct": 86.7037907538382,
+    "usecases": {
+      "total": 7,
+      "proven": 4,
+      "partial": 1,
+      "failing": 2,
+      "not_run": 0,
+      "not_designed": 0,
+      "no_criteria": 0
+    },
+    "criteria": {
+      "total": 156,
+      "proven": 117
+    }
+  },
+  "designed": {
+    "usecases": 7,
+    "of": 7
+  },
+  "design_completeness": {
+    "acs_designed": "112/156",
+    "usecases_complete": "3/7",
+    "ucs_needing_scenarios": 0,
+    "config": {
+      "criterion": "live_verifies_edge",
+      "freshness": "not_discounted"
+    }
+  },
+  "usecases": [
+    {
+      "id": "uc-7",
+      "title": "Respond to an incoming ride request",
+      "risk": "high",
+      "coverage": {
+        "pct": 100,
+        "state": "proven",
+        "criteria": 25,
+        "proven": 25
+      },
+      "designed": {
+        "criteria": 25,
+        "of": 25
+      },
+      "design_completeness": {
+        "status": "partial"
+      },
+      "stale_acs": 0,
+      "pending": [
+        {
+          "ref": "ac-165",
+          "kind": "no-verifies",
+          "why": "no live test verifies this acceptance criterion",
+          "risk": "high",
+          "stage": "design",
+          "tag": "create",
+          "ready_command": "kane-cli design tests --use-case uc-7",
+          "id": "ac-165",
+          "title": "Each incoming request offers an Accept button."
+        },
+        {
+          "ref": "ac-143",
+          "kind": "no-verifies",
+          "why": "no live test verifies this acceptance criterion",
+          "risk": "med",
+          "stage": "design",
+          "tag": "create",
+          "ready_command": "kane-cli design tests --use-case uc-7",
+          "id": "ac-143",
+          "title": "Declining Liam B. decreases the pending count by…"
+        },
+        {
+          "ref": "ac-144",
+          "kind": "no-verifies",
+          "why": "no live test verifies this acceptance criterion",
+          "risk": "med",
+          "stage": "design",
+          "tag": "create",
+          "ready_command": "kane-cli design tests --use-case uc-7",
+          "id": "ac-144",
+          "title": "Declining Liam B. does not start a chat…"
+        },
+        {
+          "ref": "ac-149",
+          "kind": "no-verifies",
+          "why": "no live test verifies this acceptance criterion",
+          "risk": "med",
+          "stage": "design",
+          "tag": "create",
+          "ready_command": "kane-cli design tests --use-case uc-7",
+          "id": "ac-149",
+          "title": "After accepting Ava S., the group shows the…"
+        }
+      ]
+    }
+  ],
+  "other": []
+}

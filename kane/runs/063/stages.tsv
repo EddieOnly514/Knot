@@ -1,0 +1,2 @@
+stage	exit	seconds	credits	command
+01-run-xdecline	0	183	71.26	kane-cli testrun run --from-context t-80,t-81,t-82,t-84,t-85,t-93,t-94,t-95 --parallel 4 --headless --on-failure continue --agent --name c063-xdecline

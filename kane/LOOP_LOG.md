@@ -686,3 +686,12 @@ A developer extended the dropdown "for bigger groups" (`[1…6]`, plus the URL-p
   - `exact-pickup` (24-hour) healed for 281 s.
   - `expired-departure` as above.
 - **Steady-state cost after the cleanup: about 485 credits and 10 min for 31 tests**, of which about 60% is these three heals. The pure-replay floor is about 250 credits.
+
+## Cycle 063: time-of-day flake (documented, not fixed) + icon-only Decline on request cards
+- **Not fixed: expired-departure.** Its step already says "choose… an hour whose *full departure window* has already passed". The agent ignored that near the top of the hour (062). A concrete fix runs into a deeper limit: once recorded, the replay freezes a clock time ("11 PM"), which is "past" at night and "future" the next morning. **Time-relative tests and frozen recordings can't coexist**; `past-date-choices` rots daily for the same reason. That's for Kane to solve ("relative-time steps must re-resolve on replay"), not something a user can fix with test edits.
+- **UI change:** on each incoming-request card, "Decline" (outlined, icon + text) became an icon-only ✕ (`aria-label="Decline request"`). "Approve" is unchanged. R7.2 names the buttons "Decline" and "Approve". I ran the 8 Matches tests only.
+- **Prediction:** replay or a quiet heal; t-82's "a Decline button" passes by containment.
+- **Run: 8/8, pure replay, 183 s, 71 credits** (the cheapest run of the day). DB correct: Liam declined via the ✕, Ava accepted, David's two pending declined with Sophia and Alex intact.
+  - t-82's assertion "…a **Decline button**, and an Approve button" **passed**. The visible label is gone, but the accessible name "Decline request" satisfies it.
+  - Same containment semantics as the 032 privacy false pass: a quoted spec label passes on any accessible name containing it. Defensible for users, but visible-copy drift on a destructive control went unflagged. (Compare 035: "Accept" → "Approve" *was* caught, because the old word was gone entirely.)
+- Reverted (spec stands).

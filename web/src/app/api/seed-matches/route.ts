@@ -587,6 +587,14 @@ async function createTestMatches(supabase: Supabase, rideIds: Record<string, str
         // ── Maya host-leaves group: 2 accepted (3 people total) ──
         { rideKey: "maya_host", requesterKey: "riley_member", status: "accepted", rideStatus: "accepted" },
         { rideKey: "maya_host", requesterKey: "quinn_member", status: "accepted", rideStatus: "accepted" },
+
+        // ── Isolated riders for bulk-decline tests (never used by the casey tests) ──
+        // David: an accepted group plus 2 pending requests (safe to "Decline all").
+        { rideKey: "david_host", requesterKey: "mike_candidate", status: "pending", rideStatus: "requested" },
+        { rideKey: "david_host", requesterKey: "jordan_candidate", status: "pending", rideStatus: "requested" },
+        // Maya: exactly 2 pending requests (header/confirmation checks only).
+        { rideKey: "maya_host", requesterKey: "sarah_main", status: "pending", rideStatus: "requested" },
+        { rideKey: "maya_host", requesterKey: "mike_candidate", status: "pending", rideStatus: "requested" },
     ];
 
     const requests: Array<{ id: string; rideId: string; requesterRideId: string; status: string }> = [];

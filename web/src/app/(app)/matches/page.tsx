@@ -889,6 +889,22 @@ function MatchesContent() {
             <Badge className="border-0 bg-blue-600/90 text-xs font-medium text-white">
               {allIncomingRequests.length} pending
             </Badge>
+            {allIncomingRequests.length > 1 && (
+              <Button
+                variant="ghost"
+                size="sm"
+                className="ml-auto h-7 rounded-full px-3 text-xs text-zinc-500 hover:bg-red-50 hover:text-red-600"
+                onClick={async () => {
+                  const pending = [...allIncomingRequests];
+                  if (!window.confirm(`Decline all ${pending.length} requests?`)) return;
+                  for (const r of pending) {
+                    await handleRespond(r.id, "rejected");
+                  }
+                }}
+              >
+                Decline all
+              </Button>
+            )}
           </div>
           <div className="space-y-1.5">
             {allIncomingRequests.map((inv) => (

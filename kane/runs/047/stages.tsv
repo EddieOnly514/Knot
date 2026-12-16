@@ -1,0 +1,6 @@
+stage	exit	seconds	credits	command
+01-reconcile-matches-v5	1	86	42.82	kane-cli maintain reconcile --from spec/knot-matches.md --source-id knot-matches --mode override --json
+02-design-uc8	2	1	0.0	kane-cli design tests --use-case uc-8 --max 3
+03-design-uc8-go	2	1	0.0	kane-cli design tests --use-case uc-8 --max 3
+04-design-uc8-agent	0	59	16.34	kane-cli design tests --use-case uc-8 --max 3 --mode agent
+05-run-decline-all-spec	1	535	446.16	kane-cli testrun run --from-context t-7,t-9,t-20,t-21,t-34,t-42,t-43,t-44,t-47,t-48,t-55,t-59,t-60,t-62,t-63,t-64,t-65,t-66,t-67,t-68,t-69,t-70,t-80,t-81,t-82,t-83,t-84,t-85 --parallel 4 --headless --on-failure continue --agent --name c047-decline-all-spec

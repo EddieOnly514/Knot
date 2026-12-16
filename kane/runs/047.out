@@ -1,0 +1,41 @@
+rebuilt and restarted http://localhost:3000
+live tests: t-7,t-9,t-20,t-21,t-34,t-42,t-43,t-44,t-47,t-48,t-55,t-59,t-60,t-62,t-63,t-64,t-65,t-66,t-67,t-68,t-69,t-70,t-80,t-81,t-82,t-83,t-84,t-85
+[05-run-decline-all-spec] exit=1 535s credits=446.16 -> kane/runs/047/05-run-decline-all-spec.ndjson
+{"type":"testrun_done","execution_id":"ab4eb26e-880b-4370-961b-63f4c99ccaac","overall_status":"failed","coverage":{"status":"written","pct":80},"v":1,"ts":"2026-12-16T17:55:21.631Z"}
+24/28 passed  (run: failed)
+FAIL cancel-bulk-decline-without-changing-pending-requests (130s, replay 0/author 5)
+    why: Selecting Decline all left the confirmation message blank instead of asking to decline the three pending requests.
+    verdict: application_issue (0.93): Selecting Decline all left the confirmation message blank instead of asking to decline the three pending requests.
+FAIL confirm-bulk-decline-preserves-accepted-groups-and-starts-no (123s, replay 0/author 7)
+    why: The bulk-decline action was not completed because its confirmation was dismissed, so both requests correctly remained pending.
+    verdict: automation_bug (0.98): The bulk-decline action was not completed because its confirmation was dismissed, so both requests correctly remained pending.
+FAIL exactly-two-pending-requests-show-bulk-decline-and-count (97s, replay 0/author 3)
+    why: The run removed the decline confirmation before checking its required message.
+    verdict: automation_bug (0.98): The run removed the decline confirmation before checking its required message.
+FAIL required-omissions-do-not-post-a-ride (140s, replay 19/author 0 healed)
+    why: The signup run stopped because it had no password value for the required password step.
+    verdict: automation_bug (0.98): The signup run stopped because it had no password value for the required password step.
+PASS accept-ava-s-into-messages-and-show-casey-s-ride-route (63s, replay 8/author 0)
+PASS bio-overflow-is-ignored-at-the-160-character-cap (19s, replay 2/author 0)
+PASS change-corrects-the-selected-signup-email-2 (23s, replay 5/author 0)
+PASS complete-profile-choices-persist-after-setup-2 (51s, replay 4/author 0)
+PASS correct-credentials-take-a-returning-rider-home-2 (44s, replay 2/author 0)
+PASS decline-liam-b-without-creating-his-messages-group (119s, replay 6/author 0)
+PASS exact-pickup-6-30-pm-ride-departure-on-dashboard (60s, replay 4/author 0)
+PASS expired-departure-does-not-post-a-ride (42s, replay 7/author 0)
+PASS first-name-only-setup-uses-defaults-and-reaches-home (25s, replay 4/author 0)
+PASS five-character-password-fails-after-continue (24s, replay 5/author 0)
+PASS fresh-rider-completes-two-step-signup (25s, replay 5/author 0)
+PASS future-ride-reaches-matches-and-requested-rides-2 (59s, replay 4/author 0)
+PASS incomplete-rider-access-to-guarded-app-pages-reaches (30s, replay 10/author 0)
+PASS inspect-read-only-incoming-request-details-and-pre (141s, replay 4/author 3)
+PASS invalid-email-is-refused-at-continue (20s, replay 3/author 0)
+PASS missing-first-name-rejects-profile-setup-with-persistent-2 (33s, replay 5/author 0)
+PASS new-rider-sees-first-dashboard-guidance-after-onboarding-2 (22s, replay 6/author 0)
+PASS past-date-choices-in-the-posting-calendar (184s, replay 2/author 0 healed)
+PASS registered-email-fails-after-valid-email-continue-2 (32s, replay 4/author 0)
+PASS returning-completed-rider-avoids-onboarding-at-later-sign-in (47s, replay 2/author 0)
+PASS seats-needed-choices-through-four (26s, replay 3/author 0)
+PASS signed-out-access-to-guarded-app-pages-reaches-login (25s, replay 7/author 0)
+PASS special-notes-cap-and-counter (36s, replay 3/author 0)
+PASS wrong-password-keeps-a-returning-rider-signed-out (43s, replay 5/author 0)

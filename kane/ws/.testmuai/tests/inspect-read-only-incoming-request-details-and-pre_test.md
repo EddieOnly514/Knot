@@ -1,7 +1,7 @@
 ---
 assurance:
-  id: t-77
-  base: sha256:435b52d7749d114fa83f07e5a1aabef7a951e137470c58e97851d74c3de869ef
+  id: t-82
+  base: sha256:0cbf8f0d637f2f2a470ee021a12c8f9395b970259330f9f9eb5c900676349d90
 ---
 # Inspect read-only incoming request details and pre-acceptance privacy
 
@@ -23,7 +23,7 @@ On /matches inspect Incoming Requests, then assert the Incoming Requests section
 
 In Incoming Requests, count the currently pending request rows independently and compare with the displayed pending count, then assert the pending count equals the number of pending request rows.
 
-## Step 5 @verifies ac-159, ac-160, ac-161, ac-162, ac-163, ac-164, ac-166
+## Step 5 @verifies ac-159, ac-160, ac-161, ac-162, ac-163, ac-164, ac-167
 
 In Incoming Requests, inspect every pending request row without responding, including Sam L., Jamie P. and Morgan L., then assert each row shows the requester's first name and last initial, the school, pickup → destination, departure time, Party of N, a Decline button, and an Approve button.
 

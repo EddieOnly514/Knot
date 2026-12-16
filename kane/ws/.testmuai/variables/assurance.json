@@ -53,5 +53,25 @@
     "value": "Singh, Brooks, Lopez, Patel, Lee",
     "secret": false,
     "description": "Independent fixture of the full last names of all pending requesters for the Casey test account, to detect surname disclosure anywhere on /matches."
+  },
+  "bulk_decline_email": {
+    "value": "david@knot-test.dev",
+    "secret": false,
+    "description": "Login email for an isolated Knot rider with at least two pending requests and an already accepted Messages group; safe to clear all pending requests."
+  },
+  "bulk_decline_password": {
+    "value": "KnotTest2026!",
+    "secret": true,
+    "description": "Password for the isolated bulk-decline rider."
+  },
+  "two_pending_email": {
+    "value": "maya@knot-test.dev",
+    "secret": false,
+    "description": "Login email for an isolated Knot rider seeded with exactly two pending requests; no decline is confirmed."
+  },
+  "two_pending_password": {
+    "value": "KnotTest2026!",
+    "secret": true,
+    "description": "Password for the isolated two-pending-request rider."
   }
 }

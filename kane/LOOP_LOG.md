@@ -616,3 +616,15 @@ Ride times on the dashboard, /matches and the match-detail dialog switched from 
     3. **Product question surfaced:** Knot's "Log out" signs the rider out on *every* device. Worth deciding (`signOut({ scope: 'local' })`?).
   - Fix: evolve uc-9 (46 s, 19 credits) split t-89 into t-94 (David only) and t-95 (Maya only), no sign-out.
 - Kept: 24-hour display (`web/src/app/(app)/home/page.tsx`, `matches/page.tsx`, `components/match-detail-dialog.tsx`).
+
+## Cycle 058: product fix from 057's misfire: "Sign out" signs out only this device; steady-state run
+`AuthContext.signOut` now calls `supabase.auth.signOut({ scope: "local" })`; before, the default global scope revoked the rider's sessions on every device. Verified with Playwright: two sessions as Maya; signing out in A → `/login`; B keeps working on `/matches`. No spec covers sign-out, so for Kane this is a steady-state run (t-94 and t-95 authored for the first time).
+- **Run: 30/31.** 1,284 s, 843 credits. **Every test fixed in 057 passed on its first run:**
+  - t-91 (24-hour "18:30 ±30 min")
+  - t-93 (accepted group intact after bulk decline, no stored-value dependency)
+  - t-94 / t-95 (own group not suggested, one rider each)
+- The failure: the onboarding guidance test, "used an email address that already had an account" (`automation_bug` 0.94). The frozen signup email again. The 046 context rule ("signup emails are single-use; generate a fresh one") helped heal once, but not here.
+- **The cost floor is set by two chronic flakes, not by product changes:**
+  - `required-omissions-do-not-post-a-ride` healed for 801 s, the 4th run in a row. It's about 60% of wall time and an estimated 300+ credits per run.
+  - The signup-email test.
+  - Without them, the suite replays in about 7 min for about 250 credits (as in 051 and 052). **Next: retire or redesign those two instead of paying for heals every run.**

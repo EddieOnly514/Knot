@@ -1,0 +1,38 @@
+rebuilt and restarted http://localhost:3000
+live tests: t-7,t-9,t-20,t-21,t-34,t-42,t-43,t-44,t-47,t-48,t-55,t-59,t-60,t-63,t-64,t-65,t-66,t-68,t-69,t-70,t-80,t-81,t-82,t-84,t-85,t-90,t-91,t-92,t-93,t-94,t-95
+[01-run-steady] exit=1 1284s credits=843.33 -> kane/runs/058/01-run-steady.ndjson
+{"type":"testrun_done","execution_id":"50f519d3-f180-44b7-98c0-3db7bad4d18a","overall_status":"failed","coverage":{"status":"written","pct":83},"v":1,"ts":"2026-12-16T22:05:18.370Z"}
+30/31 passed  (run: failed)
+FAIL new-rider-sees-first-dashboard-guidance-after-onboarding-2 (154s, replay 6/author 0 healed)
+    why: The setup could not begin because the test used an email address that already had an account.
+    verdict: automation_bug (0.94): The setup could not begin because the test used an email address that already had an account.
+PASS accept-ava-s-into-messages-and-show-casey-s-ride-route (59s, replay 8/author 0)
+PASS bio-overflow-is-ignored-at-the-160-character-cap (21s, replay 2/author 0)
+PASS cancel-bulk-decline-without-changing-pending-requests (37s, replay 5/author 0)
+PASS casey-s-own-ride-is-absent-from-suggested-matches (17s, replay 2/author 0)
+PASS change-corrects-the-selected-signup-email-2 (22s, replay 5/author 0)
+PASS complete-profile-choices-persist-after-setup-2 (117s, replay 4/author 0)
+PASS confirm-bulk-decline-preserves-accepted-groups-and-starts-no (252s, replay 2/author 6)
+PASS correct-credentials-take-a-returning-rider-home-2 (48s, replay 2/author 0)
+PASS david-k-s-own-ride-and-group-are-absent-from-suggested (88s, replay 0/author 2)
+PASS decline-liam-b-without-creating-his-messages-group (119s, replay 6/author 0)
+PASS exact-pickup-6-30-pm-ride-departure-on-dashboard-2 (100s, replay 3/author 1)
+PASS exactly-two-pending-requests-show-bulk-decline-and-count (14s, replay 3/author 0)
+PASS expired-departure-does-not-post-a-ride (44s, replay 7/author 0)
+PASS first-name-only-setup-uses-defaults-and-reaches-home (125s, replay 4/author 0)
+PASS five-character-password-fails-after-continue (29s, replay 5/author 0)
+PASS fresh-rider-completes-two-step-signup (31s, replay 5/author 0)
+PASS future-ride-reaches-matches-and-requested-rides (94s, replay 4/author 0)
+PASS incomplete-rider-access-to-guarded-app-pages-reaches (29s, replay 10/author 0)
+PASS inspect-read-only-incoming-request-details-and-pre (37s, replay 7/author 0)
+PASS invalid-email-is-refused-at-continue (17s, replay 3/author 0)
+PASS maya-r-s-own-ride-and-group-are-absent-from-suggested (72s, replay 0/author 2)
+PASS missing-first-name-rejects-profile-setup-with-persistent-2 (34s, replay 5/author 0)
+PASS past-date-choices-in-the-posting-calendar (180s, replay 2/author 0 healed)
+PASS registered-email-fails-after-valid-email-continue-2 (36s, replay 4/author 0)
+PASS required-omissions-do-not-post-a-ride (801s, replay 19/author 0 healed)
+PASS returning-completed-rider-avoids-onboarding-at-later-sign-in (47s, replay 2/author 0)
+PASS seats-needed-choices-through-four (21s, replay 3/author 0)
+PASS signed-out-access-to-guarded-app-pages-reaches-login (22s, replay 7/author 0)
+PASS special-notes-cap-and-counter (22s, replay 3/author 0)
+PASS wrong-password-keeps-a-returning-rider-signed-out (39s, replay 5/author 0)

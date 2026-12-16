@@ -264,7 +264,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const signOut = async () => {
         if (supabase) {
             try {
-                await supabase.auth.signOut();
+                await supabase.auth.signOut({ scope: "local" });
             } catch (e) {
                 console.error("[AuthProvider] Sign out error:", e);
             }

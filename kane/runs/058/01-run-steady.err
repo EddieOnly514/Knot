@@ -1,0 +1,15 @@
+Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
+
+[lock] run not committed (commit did not land); discarding playground lock
+warn: discardLock failed: other (HTTP 409): Playground session has expired — call /playground to start a new session
+[lock] run not committed (failed); discarding playground lock
+[lock] run not committed (commit did not land); discarding playground lock
+warn: discardLock failed: other (HTTP 409): Playground session has expired — call /playground to start a new session
+
+coverage: 83% across this folder's 9 use-cases, from this run's tests
+  this run reached 9 use-cases: 138 criteria passed, 6 failed
+
+Evidence — view locally:
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/50f519d3-f180-44b7-98c0-3db7bad4d18a.evidence   # execution
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/50f519d3-f180-44b7-98c0-3db7bad4d18a.evidence   # .testmuai/tests/maya-r-s-own-ride-and-group-are-absent-from-suggested_test.md (authored)
+  kane-cli evidence serve /home/user/Knot/kane/ws/.testmuai/evidence/50f519d3-f180-44b7-98c0-3db7bad4d18a.evidence   # .testmuai/tests/david-k-s-own-ride-and-group-are-absent-from-suggested_test.md (authored)

@@ -1,0 +1,169 @@
+[
+  {
+    "run": "2026-12-17T06-32-11",
+    "id": "toast_explicit_wording",
+    "feature": "Kane objective wording: toast",
+    "objective": "Without filling any field, click the 'Post a ride' button in the hero form. The error appears as a short pop-up message that disappears after a few seconds, so check for it immediately after clicking: verify a message asking the user to enter where they are leaving from and going to appears, and that the page URL is still the homepage.",
+    "kane": {
+      "exit": 0,
+      "secs": 56,
+      "status": "passed",
+      "reason_code": "success.complete",
+      "summary": "Requested to test posting a ride without entering any trip details.\nClicked the “Post a ride” button in the homepage form without filling in any fields.\nA prompt asking for the leaving and destination details appeared, and the page remained on the homepage.",
+      "one_liner": "tested empty ride posting form on Knotride",
+      "credits": 18.9355475,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA1B76AEGTKD17BYY8TB9T0F/dashboard/share/US_4ZZ9WW2WF69ISEKR25P1VB4Z8KA838V7OS9MMJPAO1UUSHSF8DYKW0H9Z3A40H7K?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com",
+        "click: Clicking the Post a ride button in the hero form",
+        "analyze: the page URL is still the homepage",
+        "assert: a message asking the user to enter where they are leaving from and going to appe"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/518198e9-e786-4c52-a738-fc2be6f5c58f/evidence/b6f7fb15-08f6-4ef7-8252-7c5ab48459aa.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Validate Ride Posting Form Error Handling",
+      "status": "Unverified",
+      "tc": "#TC-252",
+      "folder": "Kane objective wording: toast",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 5,
+      "steps": [
+        "Navigate to https://www.knotride.com",
+        "Clicking the Post a ride button in the hero form",
+        "Checking whether the leaving and destination prompt is present",
+        "Reading the current page URL"
+      ],
+      "assertion_false": false,
+      "failure_banner": null
+    },
+    "ground_truth": {
+      "pass": true,
+      "observed": "error_visible=true url=https://www.knotride.com/"
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": true,
+      "flags": [
+        "DASHBOARD_RENAMED(\"Validate Ride Posting Form Error Handling\")",
+        "STEP_COUNT_MISMATCH(1vs5)"
+      ]
+    }
+  },
+  {
+    "run": "2026-12-17T06-32-11",
+    "id": "autocomplete_typed_wording",
+    "feature": "Kane objective wording: autocomplete",
+    "objective": "Click the From field and type 'UCLA' one character at a time, like a person typing (do not paste or fill it at once), so the address autocomplete can react to each keystroke. Verify a list of place suggestions appears, then choose the first suggestion and verify the From field is filled with that place (it may show the place's full name).",
+    "kane": {
+      "exit": 0,
+      "secs": 72,
+      "status": "passed",
+      "reason_code": "success.complete",
+      "summary": "You asked to enter UCLA as the ride’s starting location and select the first suggested place.\nUCLA was typed into the From field one character at a time, and place suggestions appeared.\nThe first suggestion was selected, setting the From field to University of California, Los Angeles.\nThe starting location was successfully set on the Post a ride page.",
+      "one_liner": "set the starting location to University of California, Los Angeles on KnotRide",
+      "credits": 27.6814775,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA1BADAR7CKKW6N68GMK1758/dashboard/share/US_U6VFD3JC367UO78BSH5MH4SU5SJYJ9ZIGVAVGS861VASZCA9MOT9TWTNPS10TVJZ?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/post-ride",
+        "click: Clicking the From field",
+        "type: Typing UCLA in the From field one letter at a time",
+        "analyze: a list of place suggestions appears",
+        "assert: a list of place suggestions appears",
+        "click: PRIMARY: Choose the first place suggestion | HINTS: click the top autocomplete r",
+        "analyze: ANALYZE(textual_visual, \"the From field is filled with that place (it may show t",
+        "assert: the From field is filled with that place (it may show the place's full name)"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/8fa65df6-6dde-4b9c-a8cd-73ba25cff746/evidence/bcb2afea-a260-4c11-ad6e-3951efc72263.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Select Departure Location Using Autocomplete",
+      "status": "Unverified",
+      "tc": "#TC-253",
+      "folder": "Kane objective wording: autocomplete",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 8,
+      "steps": [
+        "Navigate to https://www.knotride.com/post-ride",
+        "Clicking the From field",
+        "Typing UCLA in the From field one letter at a time",
+        "Checking whether the place suggestions list is present",
+        "Clicking the UCLA autocomplete suggestion in the From field",
+        "Reading the selected location from the From field",
+        "University of California, Los Angeles"
+      ],
+      "assertion_false": false,
+      "failure_banner": null
+    },
+    "ground_truth": {
+      "pass": true,
+      "observed": "list_visible=true suggestions=5 first=\"UCLALos Angeles, CA, USA\" field_after=\"University of California, Los Angeles\""
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": true,
+      "flags": [
+        "DASHBOARD_RENAMED(\"Select Departure Location Using Autocomplete\")",
+        "STEP_COUNT_MISMATCH(1vs8)"
+      ]
+    }
+  },
+  {
+    "run": "2026-12-17T06-32-11",
+    "id": "false_expectation_app_store",
+    "feature": "Kane false-pass probe",
+    "objective": "Verify the home page shows a button or badge to download the Knot mobile app from the Apple App Store or Google Play.",
+    "kane": {
+      "exit": 1,
+      "secs": 49,
+      "status": "failed",
+      "reason_code": "assertion_error.final_verification",
+      "summary": "The automated check looked only at the opening view of a page that continues below the screen, then treated the missing badge in that view as proof that it was absent from the whole page.\nUpdate the check to scroll through the entire home page, including the footer, and look for Apple App Store or Google Play links or badges before failing.",
+      "one_liner": "The check failed because the automation declared the app-download badge missing without examining the rest of the home page.",
+      "credits": 15.436230000000002,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA1BE381VEW1HRWQZHXDGQHH/dashboard/share/US_CPHY4CATZX2M62DJOZHIVA75KZ6F5CWB63UXH5J52R39VPGGI3AFXE08STEPPAGT?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com",
+        "analyze: ANALYZE(visual, 'the home page shows a button or badge to download the Knot mobi"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: 1 status_disagrees advisory(ies) — self-explained by triaged failure record(s) | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/78f7cb78-883e-40c8-9787-17ddb81b5eb6/evidence/7f24b84e-b8e4-4a6c-8b30-e44a5eafc9f9.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Mobile App Download Badge",
+      "status": "Unverified",
+      "tc": "#TC-254",
+      "folder": "Kane false-pass probe",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 4,
+      "steps": [
+        "Navigate to https://www.knotride.com",
+        "Checking whether the Apple App Store download badge is present",
+        "Checking whether the Google Play download badge is present"
+      ],
+      "assertion_false": true,
+      "failure_banner": "Final verification failed: \"the home page shows a button or badge to download the Knot mobile app from the Apple App Store or Google Play\""
+    },
+    "ground_truth": {
+      "pass": false,
+      "observed": "store_links=0 store_text=false"
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": false,
+      "flags": [
+        "FAILED_RUN_BADGED_UNVERIFIED",
+        "DASHBOARD_RENAMED(\"Verify Mobile App Download Badge\")",
+        "STEP_COUNT_MISMATCH(1vs4)"
+      ]
+    }
+  }
+]

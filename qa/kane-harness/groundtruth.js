@@ -447,6 +447,28 @@ const checks = {
     const hit = /test accounts|Dev:|seed/i.exec(t);
     return { pass: !hit, observed: hit ? `found "${hit[0]}"` : 'no developer tools text on /login' };
   },
+  async gender_pref_cycle(p) {
+    // live site (Dec 2026) toggles Any gender <-> Same gender only; repo source cycles Any/Male/Female
+    await p.goto(BASE + '/post-ride', { waitUntil: 'networkidle' });
+    const b = p.locator('button').filter({ hasText: /^(Any gender|Same gender only|Male only|Female only)$/ }).first();
+    const labels = [(await b.textContent()).trim()];
+    for (let i = 0; i < 2; i++) { await b.click(); await settle(p, 300); labels.push((await b.textContent()).trim()); }
+    return { pass: labels[0] === 'Any gender' && /same gender|male only|female only/i.test(labels[1]) && labels[2] === 'Any gender', observed: labels.join(' > ') };
+  },
+  async signup_terms_links(p) {
+    await p.goto(BASE + '/signup', { waitUntil: 'networkidle' });
+    const terms = await p.locator('a[href*="terms"]').count(), priv = await p.locator('a[href*="privacy"]').count();
+    const t = await text(p);
+    const agree = /agree|terms of service|privacy policy/i.test(t);
+    return { pass: terms > 0 && priv > 0, observed: `terms_links=${terms} privacy_links=${priv} agree_text=${agree}` };
+  },
+  async notes_accessible_name(p) {
+    await p.goto(BASE + '/post-ride', { waitUntil: 'networkidle' });
+    const named = await p.getByRole('textbox', { name: /special notes/i }).count();
+    const ta = p.locator('textarea').first();
+    const info = await ta.evaluate((e) => ({ id: e.id, aria: e.getAttribute('aria-label'), labelledby: e.getAttribute('aria-labelledby') }));
+    return { pass: named > 0, observed: `textbox named "special notes"=${named} attrs=${JSON.stringify(info)}` };
+  },
 };
 
 async function groundTruth(id) {

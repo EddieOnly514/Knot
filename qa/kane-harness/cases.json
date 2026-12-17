@@ -247,5 +247,23 @@
     "feature": "Auth",
     "url": "https://www.knotride.com/login",
     "objective": "Check the login page for any developer-only or test tools, such as a panel or button for creating test accounts. Verify no such developer tools are shown to visitors."
+  },
+  {
+    "id": "gender_pref_cycle",
+    "feature": "Post ride (public)",
+    "url": "https://www.knotride.com/post-ride",
+    "objective": "In the Ride preferences section, find the gender preference button (it starts as 'Any gender'). Click it, note its new label, then click it again. Verify the first click changes it to a same-gender preference and the second click returns it to 'Any gender'."
+  },
+  {
+    "id": "signup_terms_links",
+    "feature": "Auth",
+    "url": "https://www.knotride.com/signup",
+    "objective": "The sign-up page says that by continuing you agree to Knot's Terms of Service and Privacy Policy. Verify that 'Terms of Service' and 'Privacy Policy' are clickable links that open those pages, so a user can read them before agreeing."
+  },
+  {
+    "id": "notes_accessible_name",
+    "feature": "Accessibility",
+    "url": "https://www.knotride.com/post-ride",
+    "objective": "Check the 'Special notes' text box on this page. Verify it is properly labelled for screen readers, meaning its accessible name includes 'Special notes' (not only placeholder text)."
   }
 ]

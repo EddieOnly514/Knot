@@ -595,6 +595,8 @@ const checks = {
     const m = (await p.innerText('body')).match(/([\d,]+)\s+students joined/i), n = m ? +m[1].replace(/,/g, '') : NaN;
     return { pass: n >= 100, observed: `count=${n}` };
   },
+  async label_hint_heading(p) { return checks.near_match_heading(p); },
+  async max_steps_budget(p) { return checks.variables_post_ride(p); },
 };
 
 async function groundTruth(id) {

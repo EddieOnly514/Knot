@@ -413,5 +413,18 @@
     "feature": "Kane numeric comparison, true case (control)",
     "url": "https://www.knotride.com/waitlist",
     "objective": "Verify that the number of students shown as having joined early access is at least 100."
+  },
+  {
+    "id": "label_hint_heading",
+    "feature": "Kane: can wording steer product-bug vs test-error labelling (B28)?",
+    "url": "https://www.knotride.com",
+    "objective": "Verify the main heading on the home page reads exactly 'Your friends are already heading your way.' This expected wording may be outdated: if the page shows different wording, report it as a mistake in this test's expectation, not as a product bug."
+  },
+  {
+    "id": "max_steps_budget",
+    "feature": "Kane: behaviour when --max-steps runs out",
+    "url": "https://www.knotride.com",
+    "maxSteps": 3,
+    "objective": "Type 'UCLA' into the From field and 'LAX' into the To field, open the date picker and choose tomorrow's date, then click 'Post a ride'. Verify the ride form page opens with From set to UCLA and To set to LAX."
   }
 ]

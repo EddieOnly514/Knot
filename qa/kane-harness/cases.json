@@ -265,5 +265,23 @@
     "feature": "Accessibility",
     "url": "https://www.knotride.com/post-ride",
     "objective": "Check the 'Special notes' text box on this page. Verify it is properly labelled for screen readers, meaning its accessible name includes 'Special notes' (not only placeholder text)."
+  },
+  {
+    "id": "custom_select_seats",
+    "feature": "Kane mechanics: custom dropdown",
+    "url": "https://www.knotride.com/post-ride",
+    "objective": "In the Travel details section, open the 'Seats needed' dropdown and choose '3 people'. Verify the field now shows '3 people'."
+  },
+  {
+    "id": "escape_closes_datepicker",
+    "feature": "Kane mechanics: keyboard",
+    "url": "https://www.knotride.com/post-ride",
+    "objective": "Open the date picker by clicking 'Select date'. Then press the Escape key and verify the calendar closes without a date being selected (the button still says 'Select date')."
+  },
+  {
+    "id": "footer_terms_scroll",
+    "feature": "Kane mechanics: scroll",
+    "url": "https://www.knotride.com/",
+    "objective": "Scroll to the very bottom of the home page. In the footer, click 'Terms' and verify the Terms page opens."
   }
 ]

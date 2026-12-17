@@ -469,6 +469,29 @@ const checks = {
     const info = await ta.evaluate((e) => ({ id: e.id, aria: e.getAttribute('aria-label'), labelledby: e.getAttribute('aria-labelledby') }));
     return { pass: named > 0, observed: `textbox named "special notes"=${named} attrs=${JSON.stringify(info)}` };
   },
+  async custom_select_seats(p) {
+    await p.goto(BASE + '/post-ride', { waitUntil: 'networkidle' });
+    const trig = p.getByText('Seats needed', { exact: true }).locator('xpath=following-sibling::button[1]');
+    await trig.click(); await p.getByRole('option', { name: '3 people' }).click(); await settle(p, 400);
+    const v = (await trig.innerText()).trim();
+    return { pass: v === '3 people', observed: `seats field shows "${v}"` };
+  },
+  async escape_closes_datepicker(p) {
+    await p.goto(BASE + '/post-ride', { waitUntil: 'networkidle' });
+    await p.getByRole('button', { name: /select date/i }).first().click(); await settle(p, 500);
+    const open = await p.locator('[role=grid]').count();
+    await p.keyboard.press('Escape'); await settle(p, 500);
+    const after = await p.locator('[role=grid]').count();
+    const label = (await p.getByRole('button', { name: /select date/i }).count()) > 0;
+    return { pass: open > 0 && after === 0 && label, observed: `grid_open=${open} grid_after_escape=${after} still_select_date=${label}` };
+  },
+  async footer_terms_scroll(p) {
+    await p.goto(BASE + '/', { waitUntil: 'networkidle' });
+    await p.locator('footer a[href="/terms"]').click();
+    await p.waitForURL(/terms/, { timeout: 8000 }).catch(() => {});
+    const h1 = await p.locator('h1').first().innerText().catch(() => '');
+    return { pass: new URL(p.url()).pathname === '/terms', observed: `url=${p.url()} h1="${h1}"` };
+  },
 };
 
 async function groundTruth(id) {

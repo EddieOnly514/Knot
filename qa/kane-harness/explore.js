@@ -34,7 +34,13 @@ async function axeCheck(url, rule) {
   try {
     b = await chromium.launch(); const p = await b.newPage();
     await p.goto(url, { waitUntil: 'networkidle' }); await p.addScriptTag({ content: src });
-    return await p.evaluate(async (r) => { const v = (await axe.run(document, { runOnly: [r] })).violations[0]; return v ? v.nodes.length : 0; }, rule);
+    const count = () => p.evaluate(async (r) => { const v = (await axe.run(document, { runOnly: [r] })).violations[0]; return v ? v.nodes.length : 0; }, rule);
+    const first = await count();
+    if (first > 0) return first;
+    // some findings only exist in an opened state (e.g. the date picker's day buttons): open it and re-check
+    const opener = p.getByRole('button', { name: /date/i }).first();
+    if (await opener.count()) { await opener.click().catch(() => {}); await p.waitForTimeout(800); return await count(); }
+    return first;
   } catch (e) { return null; } finally { if (b) await b.close(); }
 }
 

@@ -1,6 +1,6 @@
 # Kane CLI harness report
 
-Generated 2026-12-17T02:40:43.237Z from 53 recorded case runs.
+Generated 2026-12-17T02:50:33.020Z from 53 recorded case runs.
 
 Columns: **Kane** = CLI verdict; **Dashboard** = what Test Manager recorded (share link); **Ground truth** = independent Playwright check; **Agree** = Kane matches ground truth.
 
@@ -48,7 +48,7 @@ Columns: **Kane** = CLI verdict; **Dashboard** = what Test Manager recorded (sha
 | login_waitlist_link | Auth | passed (41s, 15 cr) | Unverified #TC-217 “Join Waitlist Access” | true — url=https://www.knotride.com/waitlist | ✅ | DASHBOARD_RENAMED("Join Waitlist Access"), STEP_COUNT_MISMATCH(1vs5), CLI_DASH_STEPS_DIFFER(5vs9) | ✓ |
 | no_dev_tools_in_prod | Auth | passed (67s, 10 cr) | Unverified #TC-218 “Verify Absence of Developer/Test Tools on Login Page” | true — no developer tools text on /login | ✅ | DASHBOARD_RENAMED("Verify Absence of Developer/Test Tools on Login Page"), STEP_COUNT_MISMATCH(1vs7) | ✓ |
 | gender_pref_cycle | Post ride (public) | failed (86s, 19 cr) | Unverified #TC-229 “Verify Gender Preference Toggle in Ride Preferences” | true — Any gender > Same gender only > Any gender | ❌ | KANE_FALSE_NEGATIVE, FAILED_RUN_BADGED_UNVERIFIED, DASHBOARD_RENAMED("Verify Gender Preference Toggle in Ride Preferences"), STEP_COUNT_MISMATCH(1vs8), CLI_DASH_STEPS_DIFFER(5vs7) | ✗ |
-| signup_terms_links | Auth | failed (43s, 14 cr) | unreadable | false — terms_links=0 privacy_links=0 agree_text=true | ✅ | DASHBOARD_UNREADABLE | ✓ |
+| signup_terms_links | Auth | failed (43s, 14 cr) | unreadable | false — terms_links=0 privacy_links=0 agree_text=true | ✅ | NO_TEST_MANAGER_RECORD | ✓ |
 | notes_accessible_name | Accessibility | failed (40s, 13 cr) | Unverified #TC-231 “Verify Accessibility of Special Notes Text Box” | false — textbox named "special notes"=0 attrs={"id":"","aria":null,"labelledby":null} | ✅ | FAILED_RUN_BADGED_UNVERIFIED, DASHBOARD_RENAMED("Verify Accessibility of Special Notes Text Box"), STEP_COUNT_MISMATCH(1vs3), CLI_DASH_STEPS_DIFFER(2vs4) | ✓ |
 
 ## Kane summaries (latest)

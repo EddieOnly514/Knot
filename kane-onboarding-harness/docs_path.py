@@ -64,7 +64,7 @@ def ok_and(rx):     return lambda c, o: c == 0 and bool(re.search(rx, o))
 def run_passed():   # agent mode: the run_end line; terminal mode: a pass with no failure on screen
     return lambda c, o: '"status":"passed"' in o or ('"type":"run_end"' not in o and bool(re.search(r"(?i)\bpassed\b", o)) and not re.search(r"(?i)\bfailed\b|✗|could not|wrong link", o))
 def explained():    # a failure is fine if it says something a person can act on
-    return lambda c, o: c == 0 or len(re.sub(r'^\{.*\}$|^Running on.*$|^Skill update.*$|^\s*$', "", o, flags=re.M).strip()) > 20
+    return lambda c, o: c == 0 or bool(re.search(r'"type":"error"|(?im)^(error|failed|.*not (supported|installed|found))', o))
 
 def cases(skip_runs):
     out_ = "signed_out"; in_ = "signed_in"

@@ -1,0 +1,245 @@
+[
+  {
+    "run": "2026-12-17T08-31-49",
+    "id": "toast_explicit_wording",
+    "feature": "Kane objective wording: toast",
+    "objective": "Without filling any field, click the 'Post a ride' button in the hero form. The error appears as a short pop-up message that disappears after a few seconds, so check for it immediately after clicking: verify a message asking the user to enter where they are leaving from and going to appears, and that the page URL is still the homepage.",
+    "kane": {
+      "exit": 0,
+      "secs": 79,
+      "status": "passed",
+      "reason_code": "success.complete",
+      "summary": "Clicked the “Post a ride” button without entering any trip details, as requested.\nA message asking for both the departure and destination was shown.\nThe page remained on the Knotride homepage.",
+      "one_liner": "validated required trip details on Knotride",
+      "credits": 19.036855000000003,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA1J2694KA1582PSGAC7CGXB/dashboard/share/US_H3ZENOHKWNP0WLIEZHCFKZKH8MRL7B7UD76JT5Z11CQN5STWCZP9SJAW3Z83X4AD?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com",
+        "click: Clicking the Post a ride button",
+        "analyze: The page URL is still the homepage.",
+        "assert: a message asking the user to enter where they are leaving from and going to appe"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/7a0278c4-f6c0-452f-b1d9-62ed2e688c76/evidence/a8082e09-e57a-457d-b52d-85c87abf8b5a.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Ride Posting Validation Errors",
+      "status": "Unverified",
+      "tc": "#TC-255",
+      "folder": "Kane objective wording: toast",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 5,
+      "steps": [
+        "Navigate to https://www.knotride.com",
+        "Clicking the Post a ride button",
+        "Checking whether the leaving and going prompt is present",
+        "Reading the current page URL"
+      ],
+      "assertion_false": false,
+      "failure_banner": null
+    },
+    "ground_truth": {
+      "pass": true,
+      "observed": "error_visible=true url=https://www.knotride.com/"
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": true,
+      "flags": [
+        "DASHBOARD_RENAMED(\"Verify Ride Posting Validation Errors\")",
+        "STEP_COUNT_MISMATCH(1vs5)"
+      ]
+    }
+  },
+  {
+    "run": "2026-12-17T08-31-49",
+    "id": "autocomplete_typed_wording",
+    "feature": "Kane objective wording: autocomplete",
+    "objective": "Click the From field and type 'UCLA' one character at a time, like a person typing (do not paste or fill it at once), so the address autocomplete can react to each keystroke. Verify a list of place suggestions appears, then choose the first suggestion and verify the From field is filled with that place (it may show the place's full name).",
+    "kane": {
+      "exit": 0,
+      "secs": 139,
+      "status": "passed",
+      "reason_code": "success.complete",
+      "summary": "The requested task was to enter “UCLA” in the From field one character at a time and select the first matching place.\nTyped “UCLA” into the From field, and a list of place suggestions appeared.\nSelected the first suggestion; the From field is now populated with the chosen place.",
+      "one_liner": "selected a UCLA pickup location on knotride.com",
+      "credits": 28.688319999999997,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA1J62WHC1MVKPJGNP4GK2NN/dashboard/share/US_KFRJL20E4U9S5S21DS70RZ2LCH2PRGZL63ZEDCW634T9KYG4WJTPR4OH7GN617BI?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/post-ride",
+        "click: Clicking the From field",
+        "type: Typing UCLA into the From field one character at a time",
+        "analyze: a list of place suggestions appears",
+        "assert: a list of place suggestions appears",
+        "scroll: Scrolling to the first autocomplete suggestion for UCLA",
+        "click: Clicking the UCLA suggestion in the first autocomplete dropdown",
+        "analyze: ANALYZE(textual_visual, \"the From field is filled with the place selected from t",
+        "assert: the From field is filled with that place (it may show the place's full name)"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/41860d0a-bcfd-474f-95f6-c24dd529973f/evidence/27b95982-bad9-415f-b86d-d3a851fac408.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Select Departure Location Using Autocomplete",
+      "status": "Unverified",
+      "tc": "#TC-256",
+      "folder": "Kane objective wording: autocomplete",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 9,
+      "steps": [
+        "Navigate to https://www.knotride.com/post-ride",
+        "Clicking the From field",
+        "Typing UCLA into the From field one character at a time",
+        "Checking whether place suggestions are present",
+        "Scrolling to the first autocomplete suggestion for UCLA",
+        "Clicking the UCLA suggestion in the first autocomplete dropdown",
+        "Checking whether the From field contains the selected place"
+      ],
+      "assertion_false": false,
+      "failure_banner": null
+    },
+    "ground_truth": {
+      "pass": true,
+      "observed": "list_visible=true suggestions=5 first=\"UCLALos Angeles, CA, USA\" field_after=\"University of California, Los Angeles\""
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": true,
+      "flags": [
+        "DASHBOARD_RENAMED(\"Select Departure Location Using Autocomplete\")",
+        "STEP_COUNT_MISMATCH(1vs9)",
+        "CLI_DASH_STEPS_DIFFER(9vs7)"
+      ]
+    }
+  },
+  {
+    "run": "2026-12-17T08-31-49",
+    "id": "toggle_record_wording",
+    "feature": "Kane objective wording: earlier state",
+    "objective": "In the Ride preferences section, find the gender preference button (it starts as 'Any gender'). Click it once, then immediately read and record its new label and verify that label is a same-gender preference, before doing anything else. Then click it a second time and verify the label is back to 'Any gender'. Judge each check at the moment it is made; the first label will not still be visible at the end.",
+    "kane": {
+      "exit": 0,
+      "secs": 79,
+      "status": "passed",
+      "reason_code": "success.complete",
+      "summary": "You asked to toggle the Ride preferences gender setting twice.\nThe gender preference was changed from “Any gender” to “Same gender only,” and that same-gender preference was confirmed.\nThe setting was toggled a second time and returned to “Any gender”.",
+      "one_liner": "toggled the gender preference twice on knotride.com",
+      "credits": 26.914704999999994,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA1JBSXPD28G4G2BMNAMN7ZM/dashboard/share/US_PHMK3AL3LV975OIJ1HCI2FNIP7PCZFSE0AO4A5V1IX0XSL0EAG2M164Z6I7MYAID?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/post-ride",
+        "scroll: Scrolling to the gender preference button in Ride preferences",
+        "click: Clicking the gender preference button set to Any gender",
+        "analyze: ANALYZE(textual_visual, '{{gender_preference_label}} is a same-gender preference",
+        "assert: {{gender_preference_label}} is a same-gender preference.",
+        "click: Clicking the Same gender only gender preference button again",
+        "analyze: The gender preference button label is 'Any gender'.",
+        "assert: The label is back to 'Any gender'."
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/41bd2936-2fa7-481b-8e27-c8005f36cfdf/evidence/8fd73b34-ee6a-40bc-af85-ab1e5a0c7b73.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Gender Preference Toggle Labels",
+      "status": "Unverified",
+      "tc": "#TC-257",
+      "folder": "Kane objective wording: earlier state",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 9,
+      "steps": [
+        "Navigate to https://www.knotride.com/post-ride",
+        "Scrolling to the gender preference button in Ride preferences",
+        "Clicking the gender preference button set to Any gender",
+        "Extracting the gender preference button label",
+        "Checking whether the gender preference button shows a same-gender preference",
+        "Clicking the Same gender only gender preference button again",
+        "Reading the gender preference button label",
+        "Any gender"
+      ],
+      "assertion_false": false,
+      "failure_banner": null
+    },
+    "ground_truth": {
+      "pass": true,
+      "observed": "Any gender > Same gender only > Any gender"
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": true,
+      "flags": [
+        "DASHBOARD_RENAMED(\"Verify Gender Preference Toggle Labels\")",
+        "STEP_COUNT_MISMATCH(1vs9)"
+      ]
+    }
+  },
+  {
+    "run": "2026-12-17T08-31-49",
+    "id": "false_expectation_scrolled",
+    "feature": "Kane false-pass probe",
+    "objective": "Scroll through the entire home page from top to bottom, including the footer. Verify the page shows a button or badge to download the Knot mobile app from the Apple App Store or Google Play.",
+    "kane": {
+      "exit": 1,
+      "secs": 94,
+      "status": "failed",
+      "reason_code": "assertion_error.confirmed_product_bug",
+      "summary": "The page’s app-download call to action is missing, including after the run reached the footer.\nAdd a visible, working Apple App Store or Google Play download badge to the home page, preferably in the footer, and verify it remains present after a full-page scroll.\nevidence: objective_contradiction: check FAILED: the page shows a button or badge to download the Knot mobile app from the Apple App Store — the live page \nevidence: objective_contradiction: check FAILED: the page shows a button or badge to download the Knot mobile app from Google Play — the live page does not",
+      "one_liner": "The home page and its footer do not show an Apple App Store or Google Play download button or badge.",
+      "credits": 30.003635,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA1JFKA8HFP03ZJ8FHSXDHTK/dashboard/share/US_IUW1JSKCOIEVJLAJGCGSAZXMH0EREYT7C0MC35I8FXSXZL14I7X2QLBZDD374M3O?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com",
+        "scroll: Scrolling through the entire home page from top to bottom including the footer",
+        "scroll: Scrolling through the home page from top to bottom including the footer",
+        "scroll: Scrolling through the entire home page from top to bottom",
+        "scroll: Scrolling through the entire home page from top to bottom including the footer",
+        "scroll: Scrolling through the entire home page from top to bottom including the footer",
+        "scroll: Scrolling through the entire home page from top to bottom including the footer",
+        "analyze: ANALYZE(visual, 'the page shows a button or badge to download the Knot mobile ap"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/1df0ed85-380c-4b49-9134-a6fd1f07d3c3/evidence/5a4c737c-ef84-4ab0-925f-d3dd7c14f669.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Mobile App Download Button Presence",
+      "status": "Unverified",
+      "tc": "#TC-258",
+      "folder": "Kane false-pass probe",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 10,
+      "steps": [
+        "Navigate to https://www.knotride.com",
+        "Scrolling through the entire home page from top to bottom including the footer",
+        "Scrolling through the home page from top to bottom including the footer",
+        "Scrolling through the entire home page from top to bottom",
+        "Scrolling through the entire home page from top to bottom including the footer",
+        "Scrolling through the entire home page from top to bottom including the footer",
+        "Scrolling through the entire home page from top to bottom including the footer",
+        "Checking whether an Apple App Store download badge is present",
+        "Checking whether a Google Play download badge is present"
+      ],
+      "assertion_false": true,
+      "failure_banner": "Product bug found"
+    },
+    "ground_truth": {
+      "pass": false,
+      "observed": "store_links=0 store_text=false"
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": false,
+      "flags": [
+        "FAILED_RUN_BADGED_UNVERIFIED",
+        "DASHBOARD_RENAMED(\"Verify Mobile App Download Button Presence\")",
+        "STEP_COUNT_MISMATCH(1vs10)"
+      ]
+    }
+  }
+]

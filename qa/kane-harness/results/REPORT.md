@@ -1,6 +1,6 @@
 # Kane CLI harness report
 
-Generated 2026-12-17T10:40:56.454Z from 67 recorded case runs.
+Generated 2026-12-17T10:44:59.426Z from 67 recorded case runs.
 
 Columns: **Kane** = CLI verdict; **Dashboard** = what Test Manager recorded (share link); **Ground truth** = independent Playwright check; **Agree** = Kane matches ground truth.
 

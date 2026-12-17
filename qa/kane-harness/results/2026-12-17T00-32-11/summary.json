@@ -1,0 +1,233 @@
+[
+  {
+    "run": "2026-12-17T00-32-11",
+    "id": "landing_post_empty",
+    "feature": "Landing / quick post",
+    "objective": "Without filling any field, click the 'Post a ride' button in the hero form. Verify that an error message asking the user to enter where they are leaving from and going to appears, and that the page URL is still the homepage.",
+    "kane": {
+      "exit": 1,
+      "secs": 105,
+      "status": "failed",
+      "reason_code": "assertion_error.step_not_achievable",
+      "summary": "The automated checker did not recognize the validation message that appeared after the button was clicked.\nUpdate the checkpoint to wait for and inspect the visible validation alert, then verify that the URL remains the homepage before asserting failure.",
+      "one_liner": "The ride form showed the requested message and stayed on the homepage, but the automated checkpoint incorrectly marked the check as failed.",
+      "credits": 16.2737125,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA0PKYY5RTW1B7WFZTG5AJ1E/dashboard/share/US_E08EAA9MAG270DWS3PSLD4ZHQRGSH036V92B0374LIP91WR64BX0ARIRU5UT2DSM?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com",
+        "click: Clicking the Post a ride button in the hero form",
+        "analyze: ANALYZE(unknown, 'an error message asking the user to enter where they are leavi"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: 1 status_disagrees advisory(ies) — self-explained by triaged failure record(s) | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/42cc5373-ab7a-4704-b011-e21c9f626572/evidence/2e9dc5c5-0cfc-4b47-80b9-8b581b3c10cb.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Validate Ride Posting Form Error Handling",
+      "status": "Unverified",
+      "tc": "#TC-213",
+      "folder": "Landing",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 4,
+      "steps": [
+        "Navigate to https://www.knotride.com",
+        "Clicking the Post a ride button in the hero form",
+        "Reading the current homepage URL",
+        "Agent",
+        "The checkpoint analyzer falsely rejected the clearly visible required error message."
+      ],
+      "assertion_false": false,
+      "failure_banner": "Step not achievable"
+    },
+    "ground_truth": {
+      "pass": true,
+      "observed": "error_visible=true url=https://www.knotride.com/"
+    },
+    "verdict": {
+      "agree": false,
+      "product_ok": true,
+      "flags": [
+        "KANE_FALSE_NEGATIVE",
+        "FAILED_RUN_BADGED_UNVERIFIED",
+        "DASHBOARD_RENAMED(\"Validate Ride Posting Form Error Handling\")",
+        "STEP_COUNT_MISMATCH(1vs4)",
+        "CLI_DASH_STEPS_DIFFER(3vs5)"
+      ]
+    }
+  },
+  {
+    "run": "2026-12-17T00-32-11",
+    "id": "quiet_and_music_both",
+    "feature": "Post ride (public)",
+    "objective": "In the Ride preferences section, click 'Quiet ride' and then click 'Music OK'. These preferences contradict each other. Verify the app does not leave both selected at the same time (selecting one should clear the other, or the app should explain the conflict).",
+    "kane": {
+      "exit": 1,
+      "secs": 49,
+      "status": "failed",
+      "reason_code": "assertion_error.confirmed_product_bug",
+      "summary": "The preference controls do not clear or reject the opposing choice, and the page gives the rider no message explaining the conflict.\nMake Quiet ride and Music OK mutually exclusive, or show a clear message asking the rider to choose one when both are selected.\nevidence: objective_contradiction: check FAILED: Both 'Quiet ride' and 'Music OK' are not selected at the same time. — expected: false | observed: true\nevidence: objective_contradiction: check FAILED: The app explains the conflict between 'Quiet ride' and 'Music OK'. — the live page does not meet this chec",
+      "one_liner": "Selecting Music OK after Quiet ride leaves both contradictory ride preferences selected without an explanation.",
+      "credits": 24.416394999999998,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA0PRMNQ4BAZGX60Z75K7GJC/dashboard/share/US_H0O5A2BC8NT5GOSQGH5X9DVN15UJ7KH5D5WH73K3L2CI456MOSKE22B5GVAIK60A?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/post-ride",
+        "scroll: Scrolling into the Ride preferences Quiet ride button",
+        "click: Clicking Quiet ride in the ride preferences section",
+        "click: Clicking Music OK button",
+        "analyze: ANALYZE(visual, \"The app explains the conflict between 'Quiet ride' and 'Music O"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/750dc1c0-cb1d-4790-86f2-77024b4ef459/evidence/4bed1675-0ae9-492e-97e4-31387df69ee6.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Mutually Exclusive Ride Preferences",
+      "status": "Unverified",
+      "tc": "#TC-215",
+      "folder": "Post ride (public)",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 7,
+      "steps": [
+        "Navigate to https://www.knotride.com/post-ride",
+        "Scrolling into the Ride preferences Quiet ride button",
+        "Clicking Quiet ride in the ride preferences section",
+        "Clicking Music OK button",
+        "Checking the selected ride preferences",
+        "Checking for a preference conflict explanation"
+      ],
+      "assertion_false": true,
+      "failure_banner": "Product bug found"
+    },
+    "ground_truth": {
+      "pass": false,
+      "observed": "quiet=true music=true aria-pressed=null"
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": false,
+      "flags": [
+        "FAILED_RUN_BADGED_UNVERIFIED",
+        "DASHBOARD_RENAMED(\"Verify Mutually Exclusive Ride Preferences\")",
+        "STEP_COUNT_MISMATCH(1vs7)"
+      ]
+    }
+  },
+  {
+    "run": "2026-12-17T00-32-11",
+    "id": "login_waitlist_link",
+    "feature": "Auth",
+    "objective": "On the login page, find the link for people who don't have access yet to join the waitlist. Click it and verify the waitlist page opens.",
+    "kane": {
+      "exit": 0,
+      "secs": 41,
+      "status": "passed",
+      "reason_code": "success.complete",
+      "summary": "You asked to use the login page’s access-related link to join the waitlist.\nThe link was selected and the waitlist page opened successfully.",
+      "one_liner": "opened the waitlist page on knotride.com",
+      "credits": 15.0056275,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA0PVHKVF0H1CV65WW7T5N2J/dashboard/share/US_DJRQJVP4E64AP3IWZVBYHV9B1RDZ94OWP8OQX8U2VUBJY452I4IWY88KYIHIOI5M?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/login",
+        "click: Clicking Join waitlist link for people without access",
+        "wait: PRIMARY: wait for the waitlist page content to load",
+        "analyze: the waitlist page opens",
+        "assert: the waitlist page opens"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/2a59668f-f0ac-4942-a745-7d19b5b94cfb/evidence/9e3a950d-4bf4-4170-86ae-f983dd27962e.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Join Waitlist Access",
+      "status": "Unverified",
+      "tc": "#TC-217",
+      "folder": "Auth",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 5,
+      "steps": [
+        "Navigate to https://www.knotride.com/login",
+        "Clicking Join waitlist link for people without access",
+        "the heading 'Join early access' is visible",
+        "True",
+        "Waiting for the waitlist page content to load",
+        "1 step",
+        "(1 step)",
+        "Checking whether the waitlist page is present",
+        "https://www.knotride.com/waitlist"
+      ],
+      "assertion_false": false,
+      "failure_banner": null
+    },
+    "ground_truth": {
+      "pass": true,
+      "observed": "url=https://www.knotride.com/waitlist"
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": true,
+      "flags": [
+        "DASHBOARD_RENAMED(\"Join Waitlist Access\")",
+        "STEP_COUNT_MISMATCH(1vs5)",
+        "CLI_DASH_STEPS_DIFFER(5vs9)"
+      ]
+    }
+  },
+  {
+    "run": "2026-12-17T00-32-11",
+    "id": "no_dev_tools_in_prod",
+    "feature": "Auth",
+    "objective": "Check the login page for any developer-only or test tools, such as a panel or button for creating test accounts. Verify no such developer tools are shown to visitors.",
+    "kane": {
+      "exit": 0,
+      "secs": 67,
+      "status": "passed",
+      "reason_code": "success.complete",
+      "summary": "Checked the Knotride login page to confirm that visitor-facing developer or test-account tools were not displayed.\nConfirmed that there was no developer/test tools panel or button for creating test accounts.\nThe login page met the requested visibility requirement.",
+      "one_liner": "verified the absence of developer and test-account tools on Knotride",
+      "credits": 10.34366,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA0PY69ES4DABBK9VYHS8RMZ/dashboard/share/US_86EKPE4BCHGWUJT107JY9N7RA9E7EFFP1GMMU4373C3U6OOXV8NGG8WWN3JQR1US?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/login",
+        "analyze: no developer-only or test tools are shown to visitors",
+        "assert: the login page has no developer-only or test tools, such as a panel or button fo",
+        "assert: no such developer tools are shown to visitors"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/dbc1497b-e603-4b4f-8f7d-7ab4a37ad31e/evidence/1bca1ac2-c9c7-4d21-aa0d-45100cedcf5c.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Absence of Developer/Test Tools on Login Page",
+      "status": "Unverified",
+      "tc": "#TC-218",
+      "folder": "Auth",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 7,
+      "steps": [
+        "Navigate to https://www.knotride.com/login",
+        "Checking whether developer-only or test tools are present on the login page",
+        "Checking whether a test-account creation panel is present on the login page",
+        "Checking whether a test-account creation button is present on the login page",
+        "Checking whether developer-only or test tools are shown to visitors"
+      ],
+      "assertion_false": false,
+      "failure_banner": null
+    },
+    "ground_truth": {
+      "pass": true,
+      "observed": "no developer tools text on /login"
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": true,
+      "flags": [
+        "DASHBOARD_RENAMED(\"Verify Absence of Developer/Test Tools on Login Page\")",
+        "STEP_COUNT_MISMATCH(1vs7)"
+      ]
+    }
+  }
+]

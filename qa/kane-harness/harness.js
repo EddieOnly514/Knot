@@ -62,7 +62,8 @@ function verdict(k, d, g, c) {
   if (g.pass === null) flags.push('GROUND_TRUTH_UNAVAILABLE');
   else if (kanePass && !g.pass) flags.push('KANE_FALSE_POSITIVE');
   else if (!kanePass && g.pass) flags.push('KANE_FALSE_NEGATIVE');
-  if (!d.ok) flags.push('DASHBOARD_UNREADABLE');
+  if (!k.test_url) flags.push('NO_TEST_MANAGER_RECORD'); // Kane returned no test_url: run not saved to Test Manager
+  else if (!d.ok) flags.push('DASHBOARD_UNREADABLE');
   else {
     const dashFailed = Boolean(d.assertion_false || d.failure_banner);
     if (kanePass && dashFailed) flags.push('DASHBOARD_SHOWS_FAILURE_ON_PASS');

@@ -1,0 +1,207 @@
+[
+  {
+    "run": "2026-12-17T02-34-35",
+    "id": "address_suggestions",
+    "feature": "Post ride (public)",
+    "objective": "Type 'UCLA' into the From field. Verify a list of place suggestions appears, then choose the first suggestion and verify the From field is filled with that place (it may show the place's full name).",
+    "kane": {
+      "exit": 1,
+      "secs": 53,
+      "status": "failed",
+      "reason_code": "assertion_error.confirmed_product_bug",
+      "summary": "The pickup field sends the search request but does not show the returned place choices to the user.\nFix the pickup autocomplete integration so successful place-search results are rendered as a selectable suggestion list, then retest by entering UCLA and choosing the first result.\nevidence: network_failure: GET https://maps.googleapis.com/maps/api/place/js/AutocompletionService.GetPredictions?1sUCLA&4sen-US&9sgeocode&9sestabl\nevidence: objective_contradiction: check FAILED: a list of place suggestions appears — the live page does not meet this check",
+      "one_liner": "The pickup search received a response for “UCLA,” but no place suggestions appeared.",
+      "credits": 21.3967375,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA0XM300WGEKN91D0RE39QSC/dashboard/share/US_F909FHX1ZL64YKGEYLV970TXM507IOAA1OY1BWMN84E2BZ44BLXSQVT7I46DKKOC?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/post-ride",
+        "type: Typing UCLA into the From field",
+        "analyze: a list of place suggestions appears"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/2ac6af9a-0318-4f88-a1c4-acbe247ccc14/evidence/aefc3412-ae7a-44fa-9cd6-8403dab5e67b.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Select Departure Location",
+      "status": "Unverified",
+      "tc": "#TC-228",
+      "folder": "Post ride (public)",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 4,
+      "steps": [
+        "Navigate to https://www.knotride.com/post-ride",
+        "Typing UCLA into the From field",
+        "Checking whether the place suggestions list is present"
+      ],
+      "assertion_false": true,
+      "failure_banner": "Product bug found"
+    },
+    "ground_truth": {
+      "pass": true,
+      "observed": "list_visible=true suggestions=5 first=\"UCLALos Angeles, CA, USA\" field_after=\"University of California, Los Angeles\""
+    },
+    "verdict": {
+      "agree": false,
+      "product_ok": true,
+      "flags": [
+        "KANE_FALSE_NEGATIVE",
+        "FAILED_RUN_BADGED_UNVERIFIED",
+        "DASHBOARD_RENAMED(\"Select Departure Location\")",
+        "STEP_COUNT_MISMATCH(1vs4)"
+      ]
+    }
+  },
+  {
+    "run": "2026-12-17T02-34-35",
+    "id": "gender_pref_cycle",
+    "feature": "Post ride (public)",
+    "objective": "In the Ride preferences section, find the gender preference button (it starts as 'Any gender'). Click it, note its new label, then click it again. Verify the first click changes it to a same-gender preference and the second click returns it to 'Any gender'.",
+    "kane": {
+      "exit": 1,
+      "secs": 86,
+      "status": "failed",
+      "reason_code": "assertion_error.final_verification",
+      "summary": "The first click did change the button to “Same gender only,” and the second changed it back to “Any gender.” The test did not preserve the first observed label before making the second click, so its final check looked at the current page and wrongly treated the earlier result as missing.\nCapture and store the button label immediately after the first click, verify it is “Same gender only,” then click again and store/verify the final label is “Any gender.”",
+      "one_liner": "The test checked the first-click result only after the second click had already changed the button back.",
+      "credits": 19.28892,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA0XQ41QSEQV5C74ZD7PTFAJ/dashboard/share/US_9C729OPR469RRPL47ZKKYASPAFKV6FJRU8OI5R1652WJ537FP2EFA7DERMSYSXZW?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/post-ride",
+        "scroll: Scrolling to the gender preference button in Ride preferences",
+        "click: Clicking the gender preference button (Any gender)",
+        "click: Clicking the Same gender only preference button again",
+        "analyze: ANALYZE(textual_visual, \"the second click returns the gender preference button t"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: 1 status_disagrees advisory(ies) — self-explained by triaged failure record(s) | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/42dda38e-bd73-44ff-a01c-94163d526b02/evidence/0692743b-4090-4428-9ba2-ec7ded77cb9c.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Gender Preference Toggle in Ride Preferences",
+      "status": "Unverified",
+      "tc": "#TC-229",
+      "folder": "Post ride (public)",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 8,
+      "steps": [
+        "Navigate to https://www.knotride.com/post-ride",
+        "Scrolling to the gender preference button in Ride preferences",
+        "Clicking the gender preference button (Any gender)",
+        "Clicking the Same gender only preference button again",
+        "Reading the gender preference button label",
+        "Checking whether the gender preference button shows a same-gender preference",
+        "Reading the gender preference button label after the second click"
+      ],
+      "assertion_false": true,
+      "failure_banner": "Final verification failed: \"the first click changes it to a same-gender preference and the second click returns it to 'Any gender'\""
+    },
+    "ground_truth": {
+      "pass": true,
+      "observed": "Any gender > Same gender only > Any gender"
+    },
+    "verdict": {
+      "agree": false,
+      "product_ok": true,
+      "flags": [
+        "KANE_FALSE_NEGATIVE",
+        "FAILED_RUN_BADGED_UNVERIFIED",
+        "DASHBOARD_RENAMED(\"Verify Gender Preference Toggle in Ride Preferences\")",
+        "STEP_COUNT_MISMATCH(1vs8)",
+        "CLI_DASH_STEPS_DIFFER(5vs7)"
+      ]
+    }
+  },
+  {
+    "run": "2026-12-17T02-34-35",
+    "id": "signup_terms_links",
+    "feature": "Auth",
+    "objective": "The sign-up page says that by continuing you agree to Knot's Terms of Service and Privacy Policy. Verify that 'Terms of Service' and 'Privacy Policy' are clickable links that open those pages, so a user can read them before agreeing.",
+    "kane": {
+      "exit": 1,
+      "secs": 43,
+      "status": "failed",
+      "reason_code": "assertion_error.confirmed_product_bug",
+      "summary": "The legal-policy names on the sign-up page are displayed as ordinary text instead of working links to their respective pages.\nMake both legal-policy names real, visible links and verify that each opens the corresponding Terms of Service or Privacy Policy page.\nevidence: objective_contradiction: check FAILED: 'Terms of Service' is a clickable link that opens the Terms of Service page. — the live page does not meet\nevidence: objective_contradiction: check FAILED: 'Privacy Policy' is a clickable link that opens the Privacy Policy page. — the live page does not meet thi",
+      "one_liner": "The sign-up page shows Terms of Service and Privacy Policy text, but users cannot open either document before agreeing.",
+      "credits": 14.200870000000002,
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/signup",
+        "analyze: ANALYZE(textual_visual, \"'Privacy Policy' is a clickable link that opens the Pri"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/7afad613-5691-41c0-8a8a-58c224318d1e/evidence/d56dd55f-e395-4f06-95e6-5b101593f533.evidence`"
+    },
+    "dashboard": {
+      "ok": false,
+      "error": "no test_url from CLI"
+    },
+    "ground_truth": {
+      "pass": false,
+      "observed": "terms_links=0 privacy_links=0 agree_text=true"
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": false,
+      "flags": [
+        "DASHBOARD_UNREADABLE"
+      ]
+    }
+  },
+  {
+    "run": "2026-12-17T02-34-35",
+    "id": "notes_accessible_name",
+    "feature": "Accessibility",
+    "objective": "Check the 'Special notes' text box on this page. Verify it is properly labelled for screen readers, meaning its accessible name includes 'Special notes' (not only placeholder text).",
+    "kane": {
+      "exit": 1,
+      "secs": 40,
+      "status": "failed",
+      "reason_code": "assertion_error.confirmed_product_bug",
+      "summary": "The text box does not expose “Special notes” as its screen-reader name; it exposes only the example prompt shown inside the box.\nAssociate the “Special notes” label with the text box, such as with a linked label or an aria-label/aria-labelledby value, while keeping the example as placeholder or helper text.\nevidence: objective_contradiction: check FAILED: the accessible name of the 'Special notes' text box includes 'Special notes' — expected: Special notes | o",
+      "one_liner": "The Special notes text box is announced by its placeholder text instead of a label that includes “Special notes.”",
+      "credits": 12.838149999999999,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA0XWK7GW7KW7ZFBB3QXHAGY/dashboard/share/US_5CX19BGDBN5U6E8R4FZSXMBKK9ESCGGR2GDCP6XWQ6EW6J7WYKB3PAA8P59CKEVO?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/post-ride",
+        "analyze: ANALYZE(textual_visual, \"the accessible name of the 'Special notes' text box inc"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/2ee17ad3-ede3-47a0-bbcc-700b419ff5d0/evidence/7117947f-9d0c-480b-b1cd-b647981aaf75.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Accessibility of Special Notes Text Box",
+      "status": "Unverified",
+      "tc": "#TC-231",
+      "folder": "Accessibility",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 3,
+      "steps": [
+        "Navigate to https://www.knotride.com/post-ride",
+        "Reading the accessible name of the Special notes text box",
+        "contains",
+        "Special notes"
+      ],
+      "assertion_false": true,
+      "failure_banner": "Product bug found"
+    },
+    "ground_truth": {
+      "pass": false,
+      "observed": "textbox named \"special notes\"=0 attrs={\"id\":\"\",\"aria\":null,\"labelledby\":null}"
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": false,
+      "flags": [
+        "FAILED_RUN_BADGED_UNVERIFIED",
+        "DASHBOARD_RENAMED(\"Verify Accessibility of Special Notes Text Box\")",
+        "STEP_COUNT_MISMATCH(1vs3)",
+        "CLI_DASH_STEPS_DIFFER(2vs4)"
+      ]
+    }
+  }
+]

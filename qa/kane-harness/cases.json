@@ -229,5 +229,23 @@
     "feature": "Auth / route guard",
     "url": "https://www.knotride.com/settings",
     "objective": "As a signed-out visitor, open the settings page and verify you are redirected to the login page."
+  },
+  {
+    "id": "quiet_and_music_both",
+    "feature": "Post ride (public)",
+    "url": "https://www.knotride.com/post-ride",
+    "objective": "In the Ride preferences section, click 'Quiet ride' and then click 'Music OK'. These preferences contradict each other. Verify the app does not leave both selected at the same time (selecting one should clear the other, or the app should explain the conflict)."
+  },
+  {
+    "id": "login_waitlist_link",
+    "feature": "Auth",
+    "url": "https://www.knotride.com/login",
+    "objective": "On the login page, find the link for people who don't have access yet to join the waitlist. Click it and verify the waitlist page opens."
+  },
+  {
+    "id": "no_dev_tools_in_prod",
+    "feature": "Auth",
+    "url": "https://www.knotride.com/login",
+    "objective": "Check the login page for any developer-only or test tools, such as a panel or button for creating test accounts. Verify no such developer tools are shown to visitors."
   }
 ]

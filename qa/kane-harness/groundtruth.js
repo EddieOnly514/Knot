@@ -426,6 +426,27 @@ const checks = {
     await p.goto(BASE + '/settings', { waitUntil: 'networkidle' });
     return { pass: new URL(p.url()).pathname === '/login', observed: `url=${p.url()}` };
   },
+  async quiet_and_music_both(p) {
+    await p.goto(BASE + '/post-ride', { waitUntil: 'networkidle' });
+    const q = p.getByRole('button', { name: /quiet ride/i }), m = p.getByRole('button', { name: /music ok/i });
+    await q.click(); await m.click(); await settle(p, 500);
+    const on = async (b) => /bg-blue-600/.test(await b.getAttribute('class') || '');
+    const qs = await on(q), ms = await on(m);
+    const pressed = await q.getAttribute('aria-pressed');
+    return { pass: !(qs && ms), observed: `quiet=${qs} music=${ms} aria-pressed=${pressed}` };
+  },
+  async login_waitlist_link(p) {
+    await p.goto(BASE + '/login', { waitUntil: 'networkidle' });
+    await p.getByRole('link', { name: /waitlist/i }).first().click();
+    await p.waitForURL(/waitlist/, { timeout: 8000 }).catch(() => {});
+    return { pass: new URL(p.url()).pathname === '/waitlist', observed: `url=${p.url()}` };
+  },
+  async no_dev_tools_in_prod(p) {
+    await p.goto(BASE + '/login', { waitUntil: 'networkidle' });
+    const t = await text(p);
+    const hit = /test accounts|Dev:|seed/i.exec(t);
+    return { pass: !hit, observed: hit ? `found "${hit[0]}"` : 'no developer tools text on /login' };
+  },
 };
 
 async function groundTruth(id) {

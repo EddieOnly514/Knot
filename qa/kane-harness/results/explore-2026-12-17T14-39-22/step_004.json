@@ -1,0 +1,54 @@
+{
+  "step": 4,
+  "timestamp_start": "2026-12-17T14:40:32.324510+00:00",
+  "current_url": "https://www.knotride.com/",
+  "screenshot": {
+    "file": null,
+    "focus_element": null,
+    "flat_dom_element_count": 0,
+    "flat_dom_list": null,
+    "dom_diffs": null
+  },
+  "element_bounds": {
+    "x": 1206,
+    "y": 854.1875,
+    "width": 32,
+    "height": 32
+  },
+  "action": {
+    "action_type": "click",
+    "action_params": {},
+    "action_instruction": "Clicking landing form departure date",
+    "coordinates": null,
+    "success": false,
+    "details": "Clicking landing form departure date",
+    "error": "click: Timeout 60000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"button\", name=\"Thursday, December 17th,\")\n    - locator resolved to <button disabled type=\"button\" tabindex=\"-1\" data-size=\"icon\" data-slot=\"button\" data-variant=\"ghost\" data-day=\"12/17/2026\" aria-label=\"Today, Thursday, December 17th, 2026\" class=\"items-center justify-center whitespace-nowrap text-sm transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destruc\u2026>17</button>\n  - attempting click action\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying click action\n    - waiting 20ms\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying click action\n      - waiting 100ms\n    116 \u00d7 waiting for element to be visible, enabled and stable\n        - element is not enabled\n      - retrying click action\n        - waiting 500ms\n",
+    "focus_info": null,
+    "history_entry": null,
+    "duration_ms": 0.0,
+    "human_description": "Clicking landing form departure date",
+    "request_id": null,
+    "call_chain": []
+  },
+  "action_summary": {
+    "action_type": "click",
+    "target": "Clicking landing form departure date",
+    "success": false,
+    "method": "action"
+  },
+  "timestamp_end": "2026-12-17T14:41:33.655353+00:00",
+  "duration_ms": 61330.8,
+  "status": "failed",
+  "nodes_executed": [
+    "screenshot",
+    "action"
+  ],
+  "cm_init": null,
+  "checkpoint_manager": null,
+  "page_manager": null,
+  "reasoning": null,
+  "page_observer": null,
+  "dom_action": null,
+  "vision": null,
+  "assertion": null
+}

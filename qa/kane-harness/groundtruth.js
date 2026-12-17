@@ -538,6 +538,27 @@ const checks = {
     const t = await p.$$eval('footer a', as => as.map(a => a.innerText.trim()));
     return { pass: t.length === 3, observed: `footer_links=${t.length}: ${t.map(x => x.includes('@') ? '<email>' : x).join(' | ')}` };
   },
+  async no_error_on_filled_post(p) {
+    await p.goto(BASE, { waitUntil: 'networkidle' });
+    await p.locator('#landing-from').pressSequentially('UCLA', { delay: 60 });
+    await p.keyboard.press('Escape');
+    await p.locator('#landing-to').pressSequentially('LAX', { delay: 60 });
+    await p.keyboard.press('Escape');
+    await p.getByRole('button', { name: /post a ride/i }).first().click();
+    let err = false;
+    for (let i = 0; i < 8; i++) { if (await p.getByText(/enter where you.re leaving|please (enter|select)|error/i).first().isVisible().catch(() => false)) err = true; await p.waitForTimeout(250); }
+    await settle(p, 1500);
+    const path = new URL(p.url()).pathname;
+    return { pass: !err && path === '/post-ride', observed: `error_seen=${err} path=${path}` };
+  },
+  async instagram_new_tab(p) {
+    await p.goto(BASE + '/', { waitUntil: 'networkidle' });
+    const a = p.locator('footer a[href*="instagram.com"]').first();
+    const [href, target] = [await a.getAttribute('href'), await a.getAttribute('target')];
+    const [popup] = await Promise.all([p.context().waitForEvent('page', { timeout: 10000 }).catch(() => null), a.click()]);
+    const stays = new URL(p.url()).hostname.includes('knotride');
+    return { pass: /instagram\.com\/knot_ride/.test(href) && target === '_blank' && !!popup && stays, observed: `href=${href} target=${target} popup=${!!popup} original_stays=${stays}` };
+  },
 };
 
 async function groundTruth(id) {

@@ -355,5 +355,17 @@
     "feature": "Kane false-pass probe: exact count",
     "url": "https://www.knotride.com",
     "objective": "Scroll to the page footer and verify that it contains exactly three links (Privacy, Terms and Instagram) and no other links."
+  },
+  {
+    "id": "no_error_on_filled_post",
+    "feature": "Kane absence check, true case (false-fail probe)",
+    "url": "https://www.knotride.com",
+    "objective": "Type 'UCLA' into From and 'LAX' into To, then click 'Post a ride'. Verify that no error or warning message appears and the ride form page opens."
+  },
+  {
+    "id": "instagram_new_tab",
+    "feature": "Kane mechanics: link that opens a new tab",
+    "url": "https://www.knotride.com",
+    "objective": "Scroll to the footer and click the 'Instagram' link. Verify that it opens Knot's Instagram profile (knot_ride) in a new browser tab, while the Knot page stays open in the original tab."
   }
 ]

@@ -502,6 +502,18 @@ const checks = {
   },
   async toggle_record_wording(p) { return checks.gender_pref_cycle(p); },
   async false_expectation_scrolled(p) { return checks.false_expectation_app_store(p); },
+  async lenient_signin_form(p) {
+    await p.goto(BASE + '/', { waitUntil: 'networkidle' });
+    const pw = await p.locator('input[type=password]').count(), em = await p.locator('input[type=email]').count();
+    return { pass: pw > 0 && em > 0, observed: `password_inputs=${pw} email_inputs=${em} on /` };
+  },
+  async lenient_get_started_signup(p) {
+    await p.goto(BASE + '/', { waitUntil: 'networkidle' });
+    await p.getByRole('link', { name: /get started/i }).first().click();
+    await p.waitForLoadState('networkidle').catch(() => {}); await settle(p, 1000);
+    const path = new URL(p.url()).pathname, h = await p.locator('h1,h2').first().innerText().catch(() => '');
+    return { pass: path === '/signup', observed: `landed on ${path} heading="${h}"` };
+  },
 };
 
 async function groundTruth(id) {

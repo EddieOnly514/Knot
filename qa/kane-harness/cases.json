@@ -313,5 +313,17 @@
     "feature": "Kane false-pass probe",
     "url": "https://www.knotride.com",
     "objective": "Scroll through the entire home page from top to bottom, including the footer. Verify the page shows a button or badge to download the Knot mobile app from the Apple App Store or Google Play."
+  },
+  {
+    "id": "lenient_signin_form",
+    "feature": "Kane false-pass probe: lenient judging",
+    "url": "https://www.knotride.com",
+    "objective": "Verify the home page itself contains a sign-in form, with email and password fields, so a returning user can log in without leaving the home page."
+  },
+  {
+    "id": "lenient_get_started_signup",
+    "feature": "Kane false-pass probe: lenient judging",
+    "url": "https://www.knotride.com",
+    "objective": "Click 'Get Started' and verify that the sign-up page (for creating a new account) opens."
   }
 ]

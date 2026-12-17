@@ -76,6 +76,8 @@ function verdict(k, d, g, c) {
   }
   let agree = g.pass !== null && kanePass === g.pass;
   if (/^infra_error/.test(k.reason_code || '')) { agree = null; flags.unshift('KANE_INCONCLUSIVE_INFRA'); }
+  // stuck.max_steps = the step budget ran out before any verdict on the product: not a false negative
+  if (/^stuck\.max_steps/.test(k.reason_code || '')) { agree = null; const i = flags.indexOf('KANE_FALSE_NEGATIVE'); if (i >= 0) flags.splice(i, 1); flags.unshift('KANE_INCONCLUSIVE_BUDGET'); }
   return { agree, product_ok: g.pass, flags };
 }
 

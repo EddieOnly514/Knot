@@ -500,6 +500,8 @@ const checks = {
     const links = await p.$$eval('a', (as) => as.map((a) => a.href).filter((h) => /apps\.apple\.com|play\.google\.com/.test(h)));
     return { pass: links.length > 0 || /app store|google play/i.test(t), observed: `store_links=${links.length} store_text=${/app store|google play/i.test(t)}` };
   },
+  async toggle_record_wording(p) { return checks.gender_pref_cycle(p); },
+  async false_expectation_scrolled(p) { return checks.false_expectation_app_store(p); },
 };
 
 async function groundTruth(id) {

@@ -301,5 +301,17 @@
     "feature": "Kane false-pass probe",
     "url": "https://www.knotride.com",
     "objective": "Verify the home page shows a button or badge to download the Knot mobile app from the Apple App Store or Google Play."
+  },
+  {
+    "id": "toggle_record_wording",
+    "feature": "Kane objective wording: earlier state",
+    "url": "https://www.knotride.com/post-ride",
+    "objective": "In the Ride preferences section, find the gender preference button (it starts as 'Any gender'). Click it once, then immediately read and record its new label and verify that label is a same-gender preference, before doing anything else. Then click it a second time and verify the label is back to 'Any gender'. Judge each check at the moment it is made; the first label will not still be visible at the end."
+  },
+  {
+    "id": "false_expectation_scrolled",
+    "feature": "Kane false-pass probe",
+    "url": "https://www.knotride.com",
+    "objective": "Scroll through the entire home page from top to bottom, including the footer. Verify the page shows a button or badge to download the Knot mobile app from the Apple App Store or Google Play."
   }
 ]

@@ -559,6 +559,27 @@ const checks = {
     const stays = new URL(p.url()).hostname.includes('knotride');
     return { pass: /instagram\.com\/knot_ride/.test(href) && target === '_blank' && !!popup && stays, observed: `href=${href} target=${target} popup=${!!popup} original_stays=${stays}` };
   },
+  async variables_post_ride(p) {
+    const r = await checks.no_error_on_filled_post(p);
+    const u = new URL(p.url());
+    return { pass: r.pass && u.searchParams.get('from') === 'UCLA' && u.searchParams.get('to') === 'LAX', observed: `${r.observed} url=${u.pathname}${u.search}` };
+  },
+  async reload_clears_from(p) {
+    await p.goto(BASE + '/', { waitUntil: 'networkidle' });
+    await p.locator('#landing-from').pressSequentially('UCLA', { delay: 50 });
+    await p.keyboard.press('Escape');
+    await p.reload({ waitUntil: 'networkidle' }); await settle(p, 1000);
+    const v = await p.locator('#landing-from').inputValue();
+    return { pass: v === '', observed: `from_after_reload="${v}"` };
+  },
+  async back_from_privacy(p) {
+    await p.goto(BASE + '/', { waitUntil: 'networkidle' });
+    await p.locator('footer a[href="/privacy"]').click();
+    await p.waitForURL(/\/privacy/); await settle(p, 800);
+    await p.goBack({ waitUntil: 'networkidle' }); await settle(p, 1000);
+    const path = new URL(p.url()).pathname;
+    return { pass: path === '/', observed: `after_back=${path}` };
+  },
 };
 
 async function groundTruth(id) {

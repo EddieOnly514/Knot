@@ -36,6 +36,7 @@ function runKane(c) {
     const args = ['run', c.objective, '--url', c.url, '--agent', '--max-steps', process.env.MAX_STEPS || '25',
       '--timeout', '600', '--bug-detection', 'continue', '--final-validation', 'on', '--name', `harness_${c.id}`];
     if (process.env.KANE_HEADLESS !== '0') args.push('--headless');
+    if (c.variables) args.push('--variables', JSON.stringify(c.variables));
     const t0 = Date.now();
     const child = spawn('kane-cli', args, { cwd: RUN_DIR });
     let out = ''; let err = '';

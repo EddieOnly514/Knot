@@ -367,5 +367,33 @@
     "feature": "Kane mechanics: link that opens a new tab",
     "url": "https://www.knotride.com",
     "objective": "Scroll to the footer and click the 'Instagram' link. Verify that it opens Knot's Instagram profile (knot_ride) in a new browser tab, while the Knot page stays open in the original tab."
+  },
+  {
+    "id": "variables_post_ride",
+    "feature": "Kane feature: --variables substitution",
+    "url": "https://www.knotride.com",
+    "variables": {
+      "ride_from": {
+        "value": "UCLA",
+        "secret": false
+      },
+      "ride_to": {
+        "value": "LAX",
+        "secret": false
+      }
+    },
+    "objective": "Type {{ride_from}} into the From field and {{ride_to}} into the To field, then click 'Post a ride'. Verify the ride form page opens with From set to {{ride_from}} and To set to {{ride_to}}."
+  },
+  {
+    "id": "reload_clears_from",
+    "feature": "Kane mechanics: page reload",
+    "url": "https://www.knotride.com",
+    "objective": "Type 'UCLA' into the From field, then reload the page. Verify that after the reload the From field is empty."
+  },
+  {
+    "id": "back_from_privacy",
+    "feature": "Kane mechanics: browser back button",
+    "url": "https://www.knotride.com",
+    "objective": "Click the 'Privacy' link in the footer, then press the browser's Back button. Verify you are back on the Knot home page."
   }
 ]

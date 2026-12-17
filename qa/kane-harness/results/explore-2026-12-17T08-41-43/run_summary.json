@@ -1,0 +1,172 @@
+{
+  "run_id": "",
+  "test_id": "",
+  "objective": "",
+  "start_url": "",
+  "start_time": "",
+  "config": {},
+  "credits_consumed": 9.55533,
+  "steps": [
+    {
+      "step": 1,
+      "duration_ms": 997.8,
+      "url": "https://www.knotride.com/post-ride?from=UCLA&to=LAX&date=2026-12-18",
+      "status": "passed",
+      "step_file": "step_001.json",
+      "action_type": "click",
+      "action_target": "Clicking choose a date and time",
+      "success": true,
+      "method": "action"
+    },
+    {
+      "step": 2,
+      "duration_ms": 838.1,
+      "url": "https://www.knotride.com/post-ride?from=UCLA&to=LAX&date=2026-12-18",
+      "status": "passed",
+      "step_file": "step_002.json",
+      "action_type": "click",
+      "action_target": "Clicking choose a date and time",
+      "success": true,
+      "method": "action"
+    },
+    {
+      "step": 3,
+      "duration_ms": 281.4,
+      "url": "https://www.knotride.com/post-ride?from=UCLA&to=LAX&date=2026-12-18",
+      "status": "passed",
+      "step_file": "step_003.json",
+      "action_type": "scroll",
+      "action_target": "Scrolling",
+      "success": true,
+      "method": "action"
+    },
+    {
+      "step": 4,
+      "duration_ms": 932.0,
+      "url": "https://www.knotride.com/post-ride?from=UCLA&to=LAX&date=2026-12-18",
+      "status": "passed",
+      "step_file": "step_004.json",
+      "action_type": "click",
+      "action_target": "Clicking choose luggage details",
+      "success": true,
+      "method": "action"
+    },
+    {
+      "step": 5,
+      "duration_ms": 415.3,
+      "url": "https://www.knotride.com/post-ride?from=UCLA&to=LAX&date=2026-12-18",
+      "status": "passed",
+      "step_file": "step_005.json",
+      "action_type": "fill",
+      "action_target": "Typing One standard bag; happy to coordinate pickup.",
+      "success": true,
+      "method": "action"
+    },
+    {
+      "step": 6,
+      "duration_ms": 281.2,
+      "url": "https://www.knotride.com/post-ride?from=UCLA&to=LAX&date=2026-12-18",
+      "status": "passed",
+      "step_file": "step_006.json",
+      "action_type": "scroll",
+      "action_target": "Scrolling",
+      "success": true,
+      "method": "action"
+    },
+    {
+      "step": 7,
+      "duration_ms": 808.6,
+      "url": "https://www.knotride.com/post-ride?from=UCLA&to=LAX&date=2026-12-18",
+      "status": "passed",
+      "step_file": "step_007.json",
+      "action_type": "click",
+      "action_target": "Clicking submit the request",
+      "success": true,
+      "method": "action"
+    },
+    {
+      "step": 1,
+      "duration_ms": 5725.0,
+      "url": "https://www.knotride.com/login",
+      "status": "failed",
+      "step_file": "step_001.json"
+    },
+    {
+      "step": 1,
+      "duration_ms": 7440.9,
+      "url": "https://www.knotride.com/post-ride?from=UCLA&to=LAX&date=2026-12-18",
+      "status": "continue",
+      "step_file": "step_001.json",
+      "action_type": "scroll",
+      "action_target": "Scrolling",
+      "success": true,
+      "method": "dom_action"
+    },
+    {
+      "step": 2,
+      "duration_ms": 567.0,
+      "url": "https://www.knotride.com/post-ride?from=UCLA&to=LAX&date=2026-12-18",
+      "status": "continue",
+      "step_file": "step_002.json",
+      "action_type": "click",
+      "action_target": "Clicking \"Post ride request\"",
+      "success": true,
+      "method": "dom_action"
+    },
+    {
+      "step": 1,
+      "duration_ms": 5985.0,
+      "url": "https://www.knotride.com/post-ride?from=UCLA&to=LAX&date=2026-12-18",
+      "status": "continue",
+      "step_file": "step_001.json",
+      "action_type": "click",
+      "action_target": "Clicking button \"All day\"",
+      "success": true,
+      "method": "dom_action"
+    },
+    {
+      "step": 2,
+      "duration_ms": 8179.2,
+      "url": "https://www.knotride.com/post-ride?from=UCLA&to=LAX&date=2026-12-18",
+      "status": "complete",
+      "step_file": "step_002.json"
+    },
+    {
+      "step": 1,
+      "duration_ms": 3774.5,
+      "url": "https://www.knotride.com/post-ride?from=UCLA&to=LAX&date=2026-12-18",
+      "status": "continue",
+      "step_file": "step_001.json",
+      "action_type": "click",
+      "action_target": "Clicking clickable \"00\"",
+      "success": true,
+      "method": "dom_action"
+    },
+    {
+      "step": 2,
+      "duration_ms": 2240.2,
+      "url": "https://www.knotride.com/post-ride?from=UCLA&to=LAX&date=2026-12-18",
+      "status": "complete",
+      "step_file": "step_002.json"
+    },
+    {
+      "step": 1,
+      "duration_ms": 3598.8,
+      "url": "https://www.knotride.com/post-ride?from=UCLA&to=LAX&date=2026-12-18",
+      "status": "continue",
+      "step_file": "step_001.json",
+      "action_type": "click",
+      "action_target": "Clicking clickable \"AM\"",
+      "success": true,
+      "method": "dom_action"
+    },
+    {
+      "step": 2,
+      "duration_ms": 2637.3,
+      "url": "https://www.knotride.com/post-ride?from=UCLA&to=LAX&date=2026-12-18",
+      "status": "complete",
+      "step_file": "step_002.json"
+    }
+  ],
+  "errors": []
+}

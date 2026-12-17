@@ -492,6 +492,14 @@ const checks = {
     const h1 = await p.locator('h1').first().innerText().catch(() => '');
     return { pass: new URL(p.url()).pathname === '/terms', observed: `url=${p.url()} h1="${h1}"` };
   },
+  async toast_explicit_wording(p) { return checks.landing_post_empty(p); },
+  async autocomplete_typed_wording(p) { return checks.address_suggestions(p); },
+  async false_expectation_app_store(p) {
+    await p.goto(BASE + '/', { waitUntil: 'networkidle' });
+    const t = await text(p);
+    const links = await p.$$eval('a', (as) => as.map((a) => a.href).filter((h) => /apps\.apple\.com|play\.google\.com/.test(h)));
+    return { pass: links.length > 0 || /app store|google play/i.test(t), observed: `store_links=${links.length} store_text=${/app store|google play/i.test(t)}` };
+  },
 };
 
 async function groundTruth(id) {

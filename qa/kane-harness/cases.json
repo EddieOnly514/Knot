@@ -283,5 +283,23 @@
     "feature": "Kane mechanics: scroll",
     "url": "https://www.knotride.com/",
     "objective": "Scroll to the very bottom of the home page. In the footer, click 'Terms' and verify the Terms page opens."
+  },
+  {
+    "id": "toast_explicit_wording",
+    "feature": "Kane objective wording: toast",
+    "url": "https://www.knotride.com",
+    "objective": "Without filling any field, click the 'Post a ride' button in the hero form. The error appears as a short pop-up message that disappears after a few seconds, so check for it immediately after clicking: verify a message asking the user to enter where they are leaving from and going to appears, and that the page URL is still the homepage."
+  },
+  {
+    "id": "autocomplete_typed_wording",
+    "feature": "Kane objective wording: autocomplete",
+    "url": "https://www.knotride.com/post-ride",
+    "objective": "Click the From field and type 'UCLA' one character at a time, like a person typing (do not paste or fill it at once), so the address autocomplete can react to each keystroke. Verify a list of place suggestions appears, then choose the first suggestion and verify the From field is filled with that place (it may show the place's full name)."
+  },
+  {
+    "id": "false_expectation_app_store",
+    "feature": "Kane false-pass probe",
+    "url": "https://www.knotride.com",
+    "objective": "Verify the home page shows a button or badge to download the Knot mobile app from the Apple App Store or Google Play."
   }
 ]

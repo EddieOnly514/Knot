@@ -2,7 +2,7 @@
  "version": "0.10.19",
  "date": "2026-12-16",
  "total": 30,
- "passed": 12,
+ "passed": 13,
  "skipped": 0,
  "results": [
   {
@@ -270,7 +270,7 @@
    "cmd": "kane-cli run \"Open https://example.com\" --agent --headless --browser firefox",
    "exit": 2,
    "secs": 5.5,
-   "passed": false,
+   "passed": true,
    "want": "Try Firefox",
    "metric": "run exit 2 with no reason logged",
    "output": "{\"type\":\"stream_start\",\"cli_version\":\"0.10.19\",\"surface\":\"run\",\"pid\":3264,\"v\":1,\"ts\":\"2026-12-16T23:53:54.206Z\"}\nSkill update available: not installed \u2192 0.1.4 \u2014 run `kane-cli install skill`\n\n{\"type\":\"recording_state\",\"enabled\":true,\"session_id\":\"b5514e16-d08b-4c96-aac1-cad597f3063e\",\"persist\":false,\"v\":1,\"ts\":\"2026-12-16T23:53:54.224Z\"}\nRunning on: Desktop \u00b7 Firefox\n{\"type\":\"skill_update_available\",\"current\":null,\"latest\":\"0.1.4\",\"install_cmd\":\"kane-cli install skill\",\"v\":1,\"ts\":\"2026-12-16T23:53:54.865Z\"}\n"

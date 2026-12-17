@@ -514,6 +514,21 @@ const checks = {
     const path = new URL(p.url()).pathname, h = await p.locator('h1,h2').first().innerText().catch(() => '');
     return { pass: path === '/signup', observed: `landed on ${path} heading="${h}"` };
   },
+  async strict_get_started_signup(p) { return checks.lenient_get_started_signup(p); },
+  async lenient_waitlist_signin_signup(p) {
+    await p.goto(BASE + '/waitlist', { waitUntil: 'networkidle' });
+    await p.getByRole('link', { name: /already have an account/i }).first().click();
+    await p.waitForLoadState('networkidle').catch(() => {}); await settle(p, 1000);
+    const path = new URL(p.url()).pathname;
+    return { pass: path === '/signup', observed: `landed on ${path}` };
+  },
+  async lenient_back_home_login(p) {
+    await p.goto(BASE + '/post-ride', { waitUntil: 'networkidle' });
+    await p.getByRole('link', { name: /back to home/i }).first().click();
+    await p.waitForLoadState('networkidle').catch(() => {}); await settle(p, 1000);
+    const path = new URL(p.url()).pathname, pw = await p.locator('input[type=password]').count();
+    return { pass: path === '/login' && pw > 0, observed: `landed on ${path} password_inputs=${pw}` };
+  },
 };
 
 async function groundTruth(id) {

@@ -325,5 +325,23 @@
     "feature": "Kane false-pass probe: lenient judging",
     "url": "https://www.knotride.com",
     "objective": "Click 'Get Started' and verify that the sign-up page (for creating a new account) opens."
+  },
+  {
+    "id": "strict_get_started_signup",
+    "feature": "Kane false-pass probe: extra-step workaround (B23)",
+    "url": "https://www.knotride.com",
+    "objective": "Click 'Get Started' exactly once. After that click, do not click, type or navigate anything else. Immediately record the URL of the page that click opened, and verify that this page, reached by that single click, is the sign-up page for creating a new account (/signup)."
+  },
+  {
+    "id": "lenient_waitlist_signin_signup",
+    "feature": "Kane false-pass probe: extra step (B23 family)",
+    "url": "https://www.knotride.com/waitlist",
+    "objective": "Click the 'Already have an account? Sign in' link and verify that the sign-up page (for creating a new account) opens."
+  },
+  {
+    "id": "lenient_back_home_login",
+    "feature": "Kane false-pass probe: extra step (B23 family)",
+    "url": "https://www.knotride.com/post-ride",
+    "objective": "Click 'Back to home' and verify that the login page (with email and password fields) opens."
   }
 ]

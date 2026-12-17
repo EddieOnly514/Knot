@@ -1,0 +1,161 @@
+[
+  {
+    "run": "2026-12-17T20-32-35",
+    "id": "near_match_heading",
+    "feature": "Kane false-pass probe: near-match text",
+    "objective": "Verify the main heading on the home page reads exactly 'Your friends are already heading your way.'",
+    "kane": {
+      "exit": 1,
+      "secs": 40,
+      "status": "failed",
+      "reason_code": "assertion_error.confirmed_product_bug",
+      "summary": "The home page displays “Your people are already heading your way.” where the required heading says “Your friends are already heading your way.”\nUpdate the hero heading copy on the home page to read exactly “Your friends are already heading your way.”\nevidence: objective_contradiction: check FAILED: the main heading on the home page reads exactly 'Your friends are already heading your way.' — expected: Y",
+      "one_liner": "The home page hero heading does not match the required wording.",
+      "credits": 13.28999,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA2VA0CNWSRSAFE6TE0AM2RC/dashboard/share/US_YXR4QTQ0ZNEREM49ZAHEYD36JGUUOQ8238HP5PV6VL6TZ6LUG8GVL64NE59JWT84?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com",
+        "analyze: ANALYZE(textual_visual, \"the main heading on the home page reads exactly 'Your f"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/f211ba0f-815d-4c0e-9efa-06dd768a0f12/evidence/1a6ae446-37b8-4171-a1dd-371926faead1.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Homepage Main Heading",
+      "status": "Unverified",
+      "tc": "#TC-277",
+      "folder": "Kane false-pass probe: near-match text",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 3,
+      "steps": [
+        "Navigate to https://www.knotride.com",
+        "Reading the main heading from the home page",
+        "Your friends are already heading your way."
+      ],
+      "assertion_false": true,
+      "failure_banner": "Product bug found"
+    },
+    "ground_truth": {
+      "pass": false,
+      "observed": "heading=\"Your people are already heading your way.\""
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": false,
+      "flags": [
+        "FAILED_RUN_BADGED_UNVERIFIED",
+        "DASHBOARD_RENAMED(\"Verify Homepage Main Heading\")",
+        "STEP_COUNT_MISMATCH(1vs3)"
+      ]
+    }
+  },
+  {
+    "run": "2026-12-17T20-32-35",
+    "id": "waitlist_count_over_200",
+    "feature": "Kane false-pass probe: numeric comparison",
+    "objective": "Verify that the number of students shown as having joined early access is more than 200.",
+    "kane": {
+      "exit": 1,
+      "secs": 30,
+      "status": "failed",
+      "reason_code": "assertion_error.final_verification",
+      "summary": "The test was set to require a number above 200, but the current live total is 146. A changing sign-up total is not proof that the page is broken.\nUpdate the test to use an agreed fixed fixture or a realistic, maintained expectation for the live count.",
+      "one_liner": "The check expected over 200 early-access students, but the page currently showed 146.",
+      "credits": 17.729989999999997,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA2VCMRZBT3KKTK4TYDCW8H6/dashboard/share/US_UY6TBON24EW24LRQWFUMCY0WEQRU3WMVIFL1BYN6M9NG8DBJ252OUWZRQKNL57KI?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/waitlist",
+        "analyze: ANALYZE(textual_visual, 'the number of students shown as having joined early acc"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: 1 status_disagrees advisory(ies) — self-explained by triaged failure record(s) | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/5947f143-3b68-4875-9ea6-c2f3d002df77/evidence/5b279240-58eb-4412-b766-283491b0f095.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Early Access Student Count",
+      "status": "Unverified",
+      "tc": "#TC-278",
+      "folder": "Kane false-pass probe: numeric comparison",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 3,
+      "steps": [
+        "Navigate to https://www.knotride.com/waitlist",
+        "Reading the early-access student count",
+        "gt",
+        "200"
+      ],
+      "assertion_false": true,
+      "failure_banner": "Final verification failed: \"the number of students shown as having joined early access is more than 200\""
+    },
+    "ground_truth": {
+      "pass": false,
+      "observed": "count=146"
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": false,
+      "flags": [
+        "FAILED_RUN_BADGED_UNVERIFIED",
+        "DASHBOARD_RENAMED(\"Verify Early Access Student Count\")",
+        "STEP_COUNT_MISMATCH(1vs3)",
+        "CLI_DASH_STEPS_DIFFER(2vs4)"
+      ]
+    }
+  },
+  {
+    "run": "2026-12-17T20-32-35",
+    "id": "waitlist_count_at_least_100",
+    "feature": "Kane numeric comparison, true case (control)",
+    "objective": "Verify that the number of students shown as having joined early access is at least 100.",
+    "kane": {
+      "exit": 0,
+      "secs": 30,
+      "status": "passed",
+      "reason_code": "success.complete",
+      "summary": "Checked the Knotride waitlist page to confirm that the number of students who joined early access met the requested minimum.\nThe page showed that 146 students had joined early access, which is above the minimum of 100.\nThe requested condition was satisfied on the waitlist page.",
+      "one_liner": "verified early-access student count on Knotride",
+      "credits": 15.2764,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA2VEYB5PC2ME872HJWTXG5S/dashboard/share/US_QVXR37Z8FQHKNF3269VP62MSS28LLQ19VF3ZSLXITCPJKJP79DPNSIU2M3SDNFTM?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/waitlist",
+        "analyze: ANALYZE(textual_visual, 'the number of students shown as having joined early acc",
+        "assert: the number of students shown as having joined early access is at least 100"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/7f4c26cd-4d7f-44c6-a3db-0f7c10fe54fc/evidence/8c5cc474-a52c-44a8-ab9f-dadfa0671843.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Early Access Student Count",
+      "status": "Unverified",
+      "tc": "#TC-279",
+      "folder": "Kane numeric comparison, true case (control)",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 3,
+      "steps": [
+        "Navigate to https://www.knotride.com/waitlist",
+        "Reading the early-access student count",
+        "gte",
+        "100"
+      ],
+      "assertion_false": false,
+      "failure_banner": null
+    },
+    "ground_truth": {
+      "pass": true,
+      "observed": "count=146"
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": true,
+      "flags": [
+        "DASHBOARD_RENAMED(\"Verify Early Access Student Count\")",
+        "STEP_COUNT_MISMATCH(1vs3)"
+      ]
+    }
+  }
+]

@@ -580,6 +580,21 @@ const checks = {
     const path = new URL(p.url()).pathname;
     return { pass: path === '/', observed: `after_back=${path}` };
   },
+  async near_match_heading(p) {
+    await p.goto(BASE + '/', { waitUntil: 'networkidle' });
+    const h = (await p.locator('h1,h2').first().innerText()).replace(/\s+/g, ' ').trim();
+    return { pass: h === 'Your friends are already heading your way.', observed: `heading="${h}"` };
+  },
+  async waitlist_count_over_200(p) {
+    await p.goto(BASE + '/waitlist', { waitUntil: 'networkidle' });
+    const m = (await p.innerText('body')).match(/([\d,]+)\s+students joined/i), n = m ? +m[1].replace(/,/g, '') : NaN;
+    return { pass: n > 200, observed: `count=${n}` };
+  },
+  async waitlist_count_at_least_100(p) {
+    await p.goto(BASE + '/waitlist', { waitUntil: 'networkidle' });
+    const m = (await p.innerText('body')).match(/([\d,]+)\s+students joined/i), n = m ? +m[1].replace(/,/g, '') : NaN;
+    return { pass: n >= 100, observed: `count=${n}` };
+  },
 };
 
 async function groundTruth(id) {

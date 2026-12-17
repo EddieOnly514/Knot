@@ -395,5 +395,23 @@
     "feature": "Kane mechanics: browser back button",
     "url": "https://www.knotride.com",
     "objective": "Click the 'Privacy' link in the footer, then press the browser's Back button. Verify you are back on the Knot home page."
+  },
+  {
+    "id": "near_match_heading",
+    "feature": "Kane false-pass probe: near-match text",
+    "url": "https://www.knotride.com",
+    "objective": "Verify the main heading on the home page reads exactly 'Your friends are already heading your way.'"
+  },
+  {
+    "id": "waitlist_count_over_200",
+    "feature": "Kane false-pass probe: numeric comparison",
+    "url": "https://www.knotride.com/waitlist",
+    "objective": "Verify that the number of students shown as having joined early access is more than 200."
+  },
+  {
+    "id": "waitlist_count_at_least_100",
+    "feature": "Kane numeric comparison, true case (control)",
+    "url": "https://www.knotride.com/waitlist",
+    "objective": "Verify that the number of students shown as having joined early access is at least 100."
   }
 ]

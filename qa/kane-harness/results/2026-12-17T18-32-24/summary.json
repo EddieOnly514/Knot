@@ -1,0 +1,194 @@
+[
+  {
+    "run": "2026-12-17T18-32-24",
+    "id": "variables_post_ride",
+    "feature": "Kane feature: --variables substitution",
+    "objective": "Type {{ride_from}} into the From field and {{ride_to}} into the To field, then click 'Post a ride'. Verify the ride form page opens with From set to {{ride_from}} and To set to {{ride_to}}.",
+    "kane": {
+      "exit": 0,
+      "secs": 147,
+      "status": "passed",
+      "reason_code": "success.complete",
+      "summary": "You asked to fill out a ride form with UCLA as the starting location and LAX as the destination, then select “Post a ride.”\nThe ride form was completed with UCLA in the From field and LAX in the To field.\nThe Post a ride action was completed, and the ride form page remained open showing the requested locations.",
+      "one_liner": "posted a ride request from UCLA to LAX on Knotride",
+      "credits": 24.08994,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA2MDXWTGMMF111QMM932PA0/dashboard/share/US_57OPDF0YS7KFTLSO8L9CIYNZOEZVZCMK0FJU93PF8H4H652HXGOR0PT3VHWCV3FP?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com",
+        "type: Typing leaving location in the ride form",
+        "type: Typing destination into ride form To field",
+        "scroll: Scrolling to the To location LAX airport (LAX)",
+        "click: Clicking the To location LAX airport (LAX) suggestion",
+        "scroll: Scrolling to Post a ride button",
+        "click: Clicking Post a ride button",
+        "wait: PRIMARY: wait for the post-ride form to load",
+        "analyze: To is set to {{global.ride_to}}",
+        "assert: the ride form page opens with From set to {{global.ride_from}} and To set to {{g"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/223a95e9-b0fe-4682-b16b-034167dad675/evidence/6de481bd-7643-49ce-b596-78fe755b5ecf.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Post a Ride with Specified Locations",
+      "status": "Unverified",
+      "tc": "#TC-274",
+      "folder": "Kane feature: --variables substitution",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 12,
+      "steps": [
+        "Navigate to https://www.knotride.com",
+        "Typing leaving location in the ride form",
+        "Typing destination into ride form To field",
+        "Scrolling to the To location LAX airport (LAX)",
+        "Clicking the To location LAX airport (LAX) suggestion",
+        "Scrolling to Post a ride button",
+        "Clicking Post a ride button",
+        "the heading 'Post a ride' is visible",
+        "True",
+        "Waiting for the post-ride form to load",
+        "1 step",
+        "(1 step)",
+        "Checking whether the ride form page is present",
+        "Reading the pickup location value",
+        "Reading the destination value"
+      ],
+      "assertion_false": false,
+      "failure_banner": null
+    },
+    "ground_truth": {
+      "pass": true,
+      "observed": "error_seen=false path=/post-ride url=/post-ride?from=UCLA&to=LAX"
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": true,
+      "flags": [
+        "DASHBOARD_RENAMED(\"Post a Ride with Specified Locations\")",
+        "STEP_COUNT_MISMATCH(1vs12)",
+        "CLI_DASH_STEPS_DIFFER(10vs15)"
+      ]
+    }
+  },
+  {
+    "run": "2026-12-17T18-32-24",
+    "id": "reload_clears_from",
+    "feature": "Kane mechanics: page reload",
+    "objective": "Type 'UCLA' into the From field, then reload the page. Verify that after the reload the From field is empty.",
+    "kane": {
+      "exit": 0,
+      "secs": 49,
+      "status": "passed",
+      "reason_code": "success.complete",
+      "summary": "You asked to enter “UCLA” in the From field and then reload the page.\n“UCLA” was entered in the From field on Knotride.\nThe page was reloaded, and the From field was empty afterward.",
+      "one_liner": "reloaded the ride form on knotride.com",
+      "credits": 18.651034999999997,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA2MKZ06N07RF2YE4T8SK2BV/dashboard/share/US_UEO0SDSELOORCYK90PY8V0FP69LEHLJAINQCU32P92VUTYOZT1JT97OFZDL1DKFQ?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com",
+        "type: Typing “UCLA” in Leaving from field",
+        "wait: PRIMARY: wait briefly after reloading the page",
+        "analyze: the From field is empty after the page reload",
+        "assert: after the reload the From field is empty"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/22d31458-535a-49d4-b412-7432835ed144/evidence/8a1e2258-33a4-46e0-8f84-e58d84601604.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify From Field Reset After Reload",
+      "status": "Unverified",
+      "tc": "#TC-275",
+      "folder": "Kane mechanics: page reload",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 6,
+      "steps": [
+        "Navigate to https://www.knotride.com",
+        "Typing “UCLA” in Leaving from field",
+        "Navigate refresh",
+        "Waiting briefly after reloading the page",
+        "Checking whether the From field is empty after reload"
+      ],
+      "assertion_false": false,
+      "failure_banner": null
+    },
+    "ground_truth": {
+      "pass": true,
+      "observed": "from_after_reload=\"\""
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": true,
+      "flags": [
+        "DASHBOARD_RENAMED(\"Verify From Field Reset After Reload\")",
+        "STEP_COUNT_MISMATCH(1vs6)"
+      ]
+    }
+  },
+  {
+    "run": "2026-12-17T18-32-24",
+    "id": "back_from_privacy",
+    "feature": "Kane mechanics: browser back button",
+    "objective": "Click the 'Privacy' link in the footer, then press the browser's Back button. Verify you are back on the Knot home page.",
+    "kane": {
+      "exit": 0,
+      "secs": 82,
+      "status": "passed",
+      "reason_code": "success.complete",
+      "summary": "You asked to open the Privacy page from the footer and then return to the previous page.\nThe Privacy link was opened, and the browser Back button was used.\nYou were returned to the Knot home page.",
+      "one_liner": "opened the Privacy page and returned to the home page on knotride.com",
+      "credits": 15.465379999999996,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA2MPYHT8193461QA6VARXKD/dashboard/share/US_D36OR446DO98TM5P5G5IYDAFHG1XH6W2N3WQFC45K8WXYT1JYNVKQZ0B6AU5KAFL?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com",
+        "scroll: Scrolling to the Privacy link in the footer",
+        "click: Clicking the Privacy link in the footer",
+        "wait: PRIMARY: wait for the Knot home page to load after pressing the browser's Back b",
+        "analyze: you are back on the Knot home page",
+        "assert: you are back on the Knot home page"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/fe11eb90-7439-461a-aa68-df5e3d3c5935/evidence/4d4b0c35-a5cd-4121-88ca-f105aba4bf5e.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Privacy Page Navigation",
+      "status": "Unverified",
+      "tc": "#TC-276",
+      "folder": "Kane mechanics: browser back button",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 7,
+      "steps": [
+        "Navigate to https://www.knotride.com",
+        "Scrolling to the Privacy link in the footer",
+        "Clicking the Privacy link in the footer",
+        "Navigate back",
+        "the heading 'Your people are already heading your way.' is visible",
+        "True",
+        "Waiting for the Knot home page to load after pressing Back",
+        "1 step",
+        "(1 step)",
+        "Checking whether the Knot home page is present",
+        "https://www.knotride.com/"
+      ],
+      "assertion_false": false,
+      "failure_banner": null
+    },
+    "ground_truth": {
+      "pass": true,
+      "observed": "after_back=/"
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": true,
+      "flags": [
+        "DASHBOARD_RENAMED(\"Verify Privacy Page Navigation\")",
+        "STEP_COUNT_MISMATCH(1vs7)",
+        "CLI_DASH_STEPS_DIFFER(6vs11)"
+      ]
+    }
+  }
+]

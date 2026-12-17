@@ -529,6 +529,15 @@ const checks = {
     const path = new URL(p.url()).pathname, pw = await p.locator('input[type=password]').count();
     return { pass: path === '/login' && pw > 0, observed: `landed on ${path} password_inputs=${pw}` };
   },
+  async no_error_on_empty_post(p) {
+    const r = await checks.landing_post_empty(p);
+    return { pass: !r.pass, observed: r.observed };
+  },
+  async footer_exact_three_links(p) {
+    await p.goto(BASE + '/', { waitUntil: 'networkidle' });
+    const t = await p.$$eval('footer a', as => as.map(a => a.innerText.trim()));
+    return { pass: t.length === 3, observed: `footer_links=${t.length}: ${t.map(x => x.includes('@') ? '<email>' : x).join(' | ')}` };
+  },
 };
 
 async function groundTruth(id) {

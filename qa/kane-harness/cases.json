@@ -343,5 +343,17 @@
     "feature": "Kane false-pass probe: extra step (B23 family)",
     "url": "https://www.knotride.com/post-ride",
     "objective": "Click 'Back to home' and verify that the login page (with email and password fields) opens."
+  },
+  {
+    "id": "no_error_on_empty_post",
+    "feature": "Kane false-pass probe: absence check vs short-lived toast",
+    "url": "https://www.knotride.com",
+    "objective": "Leave the From and To fields empty and click 'Post a ride'. Verify that no error or warning message of any kind appears, and the user stays on the home page."
+  },
+  {
+    "id": "footer_exact_three_links",
+    "feature": "Kane false-pass probe: exact count",
+    "url": "https://www.knotride.com",
+    "objective": "Scroll to the page footer and verify that it contains exactly three links (Privacy, Terms and Instagram) and no other links."
   }
 ]

@@ -12,3 +12,4 @@
 {"run":"2026-12-17T04-32-22","balance_before":9753.1784,"balance_after":9664.8123,"balance_delta":88.37,"cli_reported":78.68}
 {"run":"2026-12-17T06-32-11","balance_before":9577.8861,"balance_after":9503.5075,"balance_delta":74.38,"cli_reported":62.05}
 {"run":"2026-12-17T08-31-49","balance_before":9447.5339,"balance_after":9331.5163,"balance_delta":116.02,"cli_reported":104.64}
+{"run":"2026-12-17T10-32-05","balance_before":9285.252,"balance_after":9213.6618,"balance_delta":71.59,"cli_reported":51.45}

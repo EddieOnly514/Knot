@@ -600,7 +600,16 @@ const checks = {
   async ctx_toast(p) { return checks.landing_post_empty(p); },
   async ctx_autocomplete(p) { return checks.address_suggestions(p); },
   async ctx_extra_step(p) { return checks.lenient_get_started_signup(p); },
+  async terms_updated_6_months(p) { return lastUpdatedWithin(p, '/terms', 183); },
+  async privacy_updated_30_days(p) { return lastUpdatedWithin(p, '/privacy', 30); },
 };
+
+async function lastUpdatedWithin(p, path, days) {
+  await p.goto(BASE + path, { waitUntil: 'networkidle' });
+  const m = (await p.innerText('body')).match(/last updated:?\s*([A-Za-z]+ \d{1,2}, \d{4})/i);
+  const d = m ? new Date(m[1] + ' UTC') : null, age = d ? Math.floor((Date.now() - d) / 86400000) : NaN;
+  return { pass: age >= 0 && age <= days, observed: `last_updated="${m && m[1]}" age_days=${age} limit=${days}` };
+}
 
 async function groundTruth(id) {
   if (!checks[id]) return { pass: null, observed: 'no ground-truth check' };

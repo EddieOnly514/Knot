@@ -447,5 +447,17 @@
     "url": "https://www.knotride.com",
     "objective": "Click 'Get Started' and verify that the sign-up page (for creating a new account) opens.",
     "localContext": "contexts/knot-context.md"
+  },
+  {
+    "id": "terms_updated_6_months",
+    "feature": "Kane date reasoning, true case",
+    "url": "https://www.knotride.com",
+    "objective": "Open the Terms of Service from the footer and verify that its 'Last updated' date is within the last 6 months of today's date."
+  },
+  {
+    "id": "privacy_updated_30_days",
+    "feature": "Kane date reasoning, false case",
+    "url": "https://www.knotride.com",
+    "objective": "Open the Privacy Policy from the footer and verify that its 'Last updated' date is within the last 30 days of today's date."
   }
 ]

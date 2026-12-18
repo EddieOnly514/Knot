@@ -7,7 +7,9 @@ import { join } from 'node:path';
 
 const isWin = process.platform === 'win32';
 const results = [];
-const strip = (s) => s.replace(/\x1b\[[0-9;?]*[a-zA-Z]/g, '').replace(/\r/g, '');
+const secrets = [process.env.LT_ACCESS_KEY, process.env.LT_USERNAME].filter(Boolean);
+const redact = (s) => secrets.reduce((t, v) => t.split(v).join('***'), s);
+const strip = (s) => redact(s.replace(/\x1b\[[0-9;?]*[a-zA-Z]/g, '').replace(/\r/g, ''));
 
 function run(name, args, { timeoutMs = 30000, cwd, killSignal = 'SIGTERM', env } = {}) {
   return new Promise((resolve) => {
@@ -31,7 +33,7 @@ function run(name, args, { timeoutMs = 30000, cwd, killSignal = 'SIGTERM', env }
       clearTimeout(t);
       const r = {
         name,
-        cmd: `kane-cli ${args.join(' ')}`,
+        cmd: redact(`kane-cli ${args.join(' ')}`),
         exit: code,
         signal,
         timedOut,
@@ -84,11 +86,15 @@ await stopSignalCheck();
 if (process.env.LT_USERNAME && process.env.LT_ACCESS_KEY) {
   await run('login with key', ['login', '--username', process.env.LT_USERNAME, '--access-key', process.env.LT_ACCESS_KEY], { timeoutMs: 60000 });
   await run('whoami signed in', ['whoami', '--agent']);
+  await run('balance before', ['balance']);
   await run('first test, headless', ['run', 'search for iphone and check results appear', '--url', 'https://ecommerce-playground.lambdatest.io', '--agent', '--headless'], { timeoutMs: 300000 });
   await run('first test, no --headless', ['run', 'check the home page loads', '--url', 'https://ecommerce-playground.lambdatest.io', '--agent'], { timeoutMs: 300000 });
   await run('firefox', ['run', 'check the home page loads', '--url', 'https://ecommerce-playground.lambdatest.io', '--agent', '--headless', '--browser', 'firefox'], { timeoutMs: 300000 });
   await run('bad --timeout value', ['run', 'check the home page loads', '--url', 'https://ecommerce-playground.lambdatest.io', '--agent', '--headless', '--timeout', 'abc'], { timeoutMs: 300000 });
   await run('test from a folder with spaces', ['run', 'check the home page loads', '--url', 'https://ecommerce-playground.lambdatest.io', '--agent', '--headless'], { timeoutMs: 300000, cwd: spacedDir });
+  await run('balance after', ['balance']);
+  await run('logout', ['logout']);
+  await run('whoami after logout', ['whoami']);
 } else {
   console.log('\nNo LT_USERNAME / LT_ACCESS_KEY secrets: signed-in checks skipped.');
 }

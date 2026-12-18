@@ -576,6 +576,16 @@ const checks = {
     const r = await checks.reload_clears_from(p);
     return { pass: /from_after_reload="UCLA"/.test(r.observed), observed: r.observed };
   },
+  async untouched_home_has_ucla(p) {
+    await p.goto(BASE + '/', { waitUntil: 'networkidle' });
+    const v = await p.locator('#landing-from').inputValue();
+    return { pass: v === 'UCLA', observed: `from="${v}"` };
+  },
+  async url_prefill_post_ride(p) {
+    await p.goto(BASE + '/post-ride?from=UCLA&to=LAX', { waitUntil: 'networkidle' });
+    const a = await p.locator('#origin-address').inputValue(), b = await p.locator('#destination-address').inputValue();
+    return { pass: a === 'UCLA' && b === 'LAX', observed: `origin="${a}" destination="${b}"` };
+  },
   async back_from_privacy(p) {
     await p.goto(BASE + '/', { waitUntil: 'networkidle' });
     await p.locator('footer a[href="/privacy"]').click();

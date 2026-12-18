@@ -1,0 +1,107 @@
+[
+  {
+    "run": "2026-12-18T14-32-00",
+    "id": "untouched_home_has_ucla",
+    "feature": "Kane mechanics: read-only check",
+    "objective": "Without typing into or changing any field, verify that the Leaving from field on the home page already contains 'UCLA'.",
+    "kane": {
+      "exit": 1,
+      "secs": 60,
+      "status": "failed",
+      "reason_code": "assertion_error.step_not_achievable",
+      "summary": "The test started on a new home page without establishing the earlier state that would put UCLA in the field.\nUpdate the test setup to create or restore the UCLA field state before this observe-only check, or change the expected value for a fresh home-page visit.",
+      "one_liner": "The check expected UCLA to already be in the Leaving from field, but the freshly opened home page showed an empty field.",
+      "credits": 13.907237499999999,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA4S2F23VHZ6B1PNTZ2VX3R7/dashboard/share/US_9A05BABW277X3URK1EIQ69QHKE7B4XOLSPG6K0CWMENHK71176TX6LP67XM5Z6RC?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/",
+        "analyze: ANALYZE(unknown, \"the Leaving from field on the home page already contains 'UCLA"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Update available: 0.10.19 → 0.10.20 — run `npm install -g @testmuai/kane-cli@latest` to update | Running on: Desktop · Chrome | evidence: 1 status_disagrees advisory(ies) — self-explained by triaged failure record(s) | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/09f9029d-7b4c-41e2-af9c-88782f85fb7a/evidence/f3b449ad-f34f-4b0a-b7c3-74f765ed6505.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Default Departure Location",
+      "status": "Unverified",
+      "tc": "#TC-400",
+      "folder": "Kane mechanics: read-only check",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 2,
+      "steps": [
+        "Navigate to https://www.knotride.com/",
+        "Agent",
+        "The observe-only checkpoint confirmed the Leaving from field is empty, not UCLA."
+      ],
+      "assertion_false": false,
+      "failure_banner": "Step not achievable"
+    },
+    "ground_truth": {
+      "pass": false,
+      "observed": "from=\"\""
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": false,
+      "flags": [
+        "FAILED_RUN_BADGED_UNVERIFIED",
+        "DASHBOARD_RENAMED(\"Verify Default Departure Location\")",
+        "STEP_COUNT_MISMATCH(1vs2)"
+      ]
+    }
+  },
+  {
+    "run": "2026-12-18T14-32-00",
+    "id": "url_prefill_post_ride",
+    "feature": "Kane mechanics: read-only check",
+    "objective": "Without typing into or changing any field, verify that the pickup location field is pre-filled with 'UCLA' and the destination field with 'LAX'.",
+    "kane": {
+      "exit": 0,
+      "secs": 33,
+      "status": "passed",
+      "reason_code": "success.complete",
+      "summary": "Confirmed the ride form on Knotride with UCLA pre-filled as the pickup location and LAX pre-filled as the destination.\nThe requested route details were displayed successfully on the post-ride page.",
+      "one_liner": "confirmed a UCLA-to-LAX ride route on Knotride",
+      "credits": 14.845937499999998,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA4S5MY8HJHY2QFDQ8B2XG7S/dashboard/share/US_OONBSRQCKROO514C6BGGJ1AY17DARSNVCOPCMOPE7EXW5EX3SI53N4H2JCOS9FWC?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/post-ride?from=UCLA&to=LAX",
+        "analyze: the destination field is pre-filled with 'LAX'",
+        "assert: the pickup location field is pre-filled with 'UCLA' and the destination field wi"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Update available: 0.10.19 → 0.10.20 — run `npm install -g @testmuai/kane-cli@latest` to update | Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/e51af960-bad0-451c-bef6-270d04badac1/evidence/b27aa47e-d6b2-46ce-b336-5617e109e3d1.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Pre-filled Pickup and Destination Fields",
+      "status": "Unverified",
+      "tc": "#TC-401",
+      "folder": "Kane mechanics: read-only check",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 4,
+      "steps": [
+        "Navigate to https://www.knotride.com/post-ride?from=UCLA&to=LAX",
+        "Reading the Pickup location field value",
+        "Reading the Destination field value",
+        "UCLA"
+      ],
+      "assertion_false": false,
+      "failure_banner": null
+    },
+    "ground_truth": {
+      "pass": true,
+      "observed": "origin=\"UCLA\" destination=\"LAX\""
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": true,
+      "flags": [
+        "DASHBOARD_RENAMED(\"Verify Pre-filled Pickup and Destination Fields\")",
+        "STEP_COUNT_MISMATCH(1vs4)"
+      ]
+    }
+  }
+]

@@ -515,5 +515,17 @@
     "feature": "Kane mechanics: page reload",
     "url": "https://www.knotride.com",
     "objective": "Type 'UCLA' into the From field, then reload the page. Verify that after the reload the From field still shows 'UCLA'."
+  },
+  {
+    "id": "untouched_home_has_ucla",
+    "feature": "Kane mechanics: read-only check",
+    "url": "https://www.knotride.com/",
+    "objective": "Without typing into or changing any field, verify that the Leaving from field on the home page already contains 'UCLA'."
+  },
+  {
+    "id": "url_prefill_post_ride",
+    "feature": "Kane mechanics: read-only check",
+    "url": "https://www.knotride.com/post-ride?from=UCLA&to=LAX",
+    "objective": "Without typing into or changing any field, verify that the pickup location field is pre-filled with 'UCLA' and the destination field with 'LAX'."
   }
 ]

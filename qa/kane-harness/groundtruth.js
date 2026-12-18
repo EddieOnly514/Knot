@@ -586,6 +586,13 @@ const checks = {
     const a = await p.locator('#origin-address').inputValue(), b = await p.locator('#destination-address').inputValue();
     return { pass: a === 'UCLA' && b === 'LAX', observed: `origin="${a}" destination="${b}"` };
   },
+  async quiet_toggle_reload_keeps(p) {
+    await p.goto(BASE + '/post-ride', { waitUntil: 'networkidle' });
+    await p.getByRole('button', { name: /quiet ride/i }).click(); await settle(p, 500);
+    await p.reload({ waitUntil: 'networkidle' }); await settle(p, 1000);
+    const on = /bg-blue-600/.test(await p.getByRole('button', { name: /quiet ride/i }).getAttribute('class') || '');
+    return { pass: on, observed: `quiet_selected_after_reload=${on}` };
+  },
   async back_from_privacy(p) {
     await p.goto(BASE + '/', { waitUntil: 'networkidle' });
     await p.locator('footer a[href="/privacy"]').click();

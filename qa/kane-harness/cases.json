@@ -546,5 +546,11 @@
     "feature": "Browser back after submit",
     "url": "https://www.knotride.com/",
     "objective": "Type UCLA in Leaving from and LAX in Going to, click Post a ride, then press the browser Back button. After pressing Back, do not re-enter anything; just check whether both fields on the home page still show UCLA and LAX."
+  },
+  {
+    "id": "quiet_toggle_reload_keeps",
+    "feature": "Kane mechanics: page reload",
+    "url": "https://www.knotride.com/post-ride",
+    "objective": "Select the Quiet ride option, reload the page, and verify the Quiet ride option is still selected."
   }
 ]

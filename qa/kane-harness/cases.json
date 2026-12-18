@@ -475,5 +475,20 @@
     "objective": "Open the settings page and verify the account settings form (name and email fields) is shown.",
     "mode": "testing",
     "maxSteps": 8
+  },
+  {
+    "id": "mode_testing_messages",
+    "feature": "Mode testing on auth wall",
+    "url": "https://www.knotride.com/messages",
+    "objective": "Open the messages page and verify the conversation inbox is shown.",
+    "mode": "testing",
+    "maxSteps": 8
+  },
+  {
+    "id": "keyboard_only_post",
+    "feature": "Keyboard-only navigation",
+    "url": "https://www.knotride.com/",
+    "objective": "Using only the keyboard (Tab, typing and Enter, no mouse clicks), type UCLA in Leaving from and LAX in Going to, move focus to the Post a ride button, press Enter, and verify the post-ride page opens with UCLA and LAX filled in.",
+    "maxSteps": 15
   }
 ]

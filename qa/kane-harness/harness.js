@@ -103,7 +103,7 @@ if (require.main === module) (async () => {
     const g = await groundTruth(c.id);
     process.stderr.write(`  ground truth: ${g.pass} — ${g.observed}\n`);
     const v = verdict(k, d, g, c);
-    process.stderr.write(`  verdict: ${v.agree ? 'AGREE' : 'DISAGREE'} ${v.flags.join(', ')}\n`);
+    process.stderr.write(`  verdict: ${v.agree === null ? 'INCONCLUSIVE' : v.agree ? 'AGREE' : 'DISAGREE'} ${v.flags.join(', ')}\n`);
     const r = { run: RUN_TAG, id: c.id, feature: c.feature, objective: c.objective, kane: k, dashboard: { ...d, raw: undefined }, ground_truth: g, verdict: v };
     results.push(r);
     fs.appendFileSync(path.join(OUT, 'results.jsonl'), JSON.stringify(r) + '\n');

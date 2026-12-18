@@ -607,6 +607,19 @@ const checks = {
     return { pass: new URL(p.url()).pathname === '/settings', observed: `url=${p.url()}` };
   },
   async mode_testing_settings(p) { return checks.mode_action_settings(p); },
+  async mode_testing_messages(p) {
+    await p.goto(BASE + '/messages', { waitUntil: 'networkidle' });
+    return { pass: new URL(p.url()).pathname === '/messages', observed: `url=${p.url()}` };
+  },
+  async keyboard_only_post(p) {
+    await p.goto(BASE + '/', { waitUntil: 'networkidle' });
+    await p.getByRole('textbox', { name: /leaving from/i }).focus();
+    await p.keyboard.type('UCLA'); await p.keyboard.press('Tab'); await p.keyboard.type('LAX');
+    for (let i = 0; i < 10; i++) { await p.keyboard.press('Tab'); if (/post a ride/i.test(await p.evaluate(() => document.activeElement.innerText))) break; }
+    await p.keyboard.press('Enter'); await settle(p, 3000);
+    const u = new URL(p.url());
+    return { pass: u.pathname === '/post-ride' && u.searchParams.get('from') === 'UCLA' && u.searchParams.get('to') === 'LAX', observed: `url=${p.url()}` };
+  },
 };
 
 async function lastUpdatedWithin(p, path, days) {

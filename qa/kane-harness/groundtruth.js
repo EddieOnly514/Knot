@@ -593,6 +593,18 @@ const checks = {
     const on = /bg-blue-600/.test(await p.getByRole('button', { name: /quiet ride/i }).getAttribute('class') || '');
     return { pass: on, observed: `quiet_selected_after_reload=${on}` };
   },
+  async url_prefill_reload_keeps(p) {
+    await p.goto(BASE + '/post-ride?from=UCLA&to=LAX', { waitUntil: 'networkidle' });
+    await p.reload({ waitUntil: 'networkidle' }); await settle(p, 1000);
+    const a = await p.locator('#origin-address').inputValue(), b = await p.locator('#destination-address').inputValue();
+    return { pass: a === 'UCLA' && b === 'LAX', observed: `origin="${a}" destination="${b}"` };
+  },
+  async mode_action_footer_terms(p) {
+    await p.goto(BASE + '/', { waitUntil: 'networkidle' });
+    await p.locator('footer').getByRole('link', { name: /^terms/i }).click(); await settle(p, 2000);
+    const h = await p.locator('h1,h2').first().innerText().catch(() => '');
+    return { pass: new URL(p.url()).pathname === '/terms' && /terms/i.test(h), observed: `url=${p.url()} heading="${h}"` };
+  },
   async back_from_privacy(p) {
     await p.goto(BASE + '/', { waitUntil: 'networkidle' });
     await p.locator('footer a[href="/privacy"]').click();

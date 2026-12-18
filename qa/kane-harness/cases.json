@@ -552,5 +552,19 @@
     "feature": "Kane mechanics: page reload",
     "url": "https://www.knotride.com/post-ride",
     "objective": "Select the Quiet ride option, reload the page, and verify the Quiet ride option is still selected."
+  },
+  {
+    "id": "url_prefill_reload_keeps",
+    "feature": "Kane mechanics: page reload",
+    "url": "https://www.knotride.com/post-ride?from=UCLA&to=LAX",
+    "objective": "Reload the page, then verify the pickup location field still shows 'UCLA' and the destination field still shows 'LAX'. Do not type into any field."
+  },
+  {
+    "id": "mode_action_footer_terms",
+    "feature": "Mode action on pass case",
+    "url": "https://www.knotride.com/",
+    "objective": "Click the Terms link in the footer and verify the Terms of Service page opens.",
+    "mode": "action",
+    "maxSteps": 8
   }
 ]

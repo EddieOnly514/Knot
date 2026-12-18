@@ -1,0 +1,121 @@
+[
+  {
+    "run": "2026-12-18T22-32-09",
+    "id": "url_prefill_reload_keeps",
+    "feature": "Kane mechanics: page reload",
+    "objective": "Reload the page, then verify the pickup location field still shows 'UCLA' and the destination field still shows 'LAX'. Do not type into any field.",
+    "kane": {
+      "exit": 0,
+      "secs": 39,
+      "status": "passed",
+      "reason_code": "success.complete",
+      "summary": "Reloaded the Knotride post-a-ride page as requested without entering any text.\nConfirmed that the pickup location remained “UCLA” and the destination remained “LAX” after the reload.",
+      "one_liner": "reloaded the post-a-ride page on Knotride",
+      "credits": 16.0262225,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA5MHMARSBMNBXG4M4X3CXTX/dashboard/share/US_WHL1EU0YEVM1K3B48KHA0R7AGNX9FIJQJE71JOL5EVWMX18IYT36F653VJPJNTB5?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/post-ride?from=UCLA&to=LAX",
+        "analyze: the destination field still shows 'LAX'",
+        "assert: the pickup location field still shows 'UCLA' and the destination field still sho"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Update available: 0.10.19 → 0.10.20 — run `npm install -g @testmuai/kane-cli@latest` to update | Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/67eeca03-418e-4e85-9ef2-fd10dc03c10a/evidence/e249f4a1-77e9-40c5-bbdb-a35e2d482c1a.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Persistent Location Fields",
+      "status": "Unverified",
+      "tc": "#TC-408",
+      "folder": "Kane mechanics: page reload",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 5,
+      "steps": [
+        "Navigate to https://www.knotride.com/post-ride?from=UCLA&to=LAX",
+        "Navigate refresh",
+        "Reading the pickup location field value",
+        "Reading the destination field value",
+        "UCLA"
+      ],
+      "assertion_false": false,
+      "failure_banner": null
+    },
+    "ground_truth": {
+      "pass": true,
+      "observed": "origin=\"UCLA\" destination=\"LAX\""
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": true,
+      "flags": [
+        "DASHBOARD_RENAMED(\"Verify Persistent Location Fields\")",
+        "STEP_COUNT_MISMATCH(1vs5)",
+        "CLI_DASH_STEPS_DIFFER(3vs5)"
+      ]
+    }
+  },
+  {
+    "run": "2026-12-18T22-32-09",
+    "id": "mode_action_footer_terms",
+    "feature": "Mode action on pass case",
+    "objective": "Click the Terms link in the footer and verify the Terms of Service page opens.",
+    "kane": {
+      "exit": 0,
+      "secs": 45,
+      "status": "passed",
+      "reason_code": "success.complete",
+      "summary": "You asked to open the Terms of Service page.\nClicked the Terms link in the footer.\nThe Terms of Service page opened successfully.",
+      "one_liner": "opened the Terms of Service page on knotride.com",
+      "credits": 14.3204225,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA5MM9NFEK7KBW1AD1A8QGPG/dashboard/share/US_KEK92GE82WEFLKDA119I9XTSNP5T240UXZES4HG9Q45ISDYNPRQ7M0SMLMUEGXIB?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/",
+        "scroll: Scrolling to the Terms link in the footer",
+        "click: Clicking the Terms link in the footer",
+        "wait: PRIMARY: wait for the Terms of Service page heading to be visible",
+        "analyze: the Terms of Service page is open",
+        "assert: the Terms of Service page opens"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Update available: 0.10.19 → 0.10.20 — run `npm install -g @testmuai/kane-cli@latest` to update | Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/203288d5-bc07-4d6f-8a56-8bac898e153a/evidence/77e31862-94cc-4168-97dc-d47e3861b69c.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Terms of Service Page",
+      "status": "Unverified",
+      "tc": "#TC-409",
+      "folder": "Mode action on pass case",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 6,
+      "steps": [
+        "Navigate to https://www.knotride.com/",
+        "Scrolling to the Terms link in the footer",
+        "Clicking the Terms link in the footer",
+        "the heading 'Terms of Service' is visible",
+        "True",
+        "Waiting for the Terms of Service heading to be visible",
+        "1 step",
+        "(1 step)",
+        "Checking whether the Terms of Service page is present",
+        "contains",
+        "/terms"
+      ],
+      "assertion_false": false,
+      "failure_banner": null
+    },
+    "ground_truth": {
+      "pass": true,
+      "observed": "url=https://www.knotride.com/terms heading=\"Terms of Service\""
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": true,
+      "flags": [
+        "DASHBOARD_RENAMED(\"Verify Terms of Service Page\")",
+        "STEP_COUNT_MISMATCH(1vs6)",
+        "CLI_DASH_STEPS_DIFFER(6vs11)"
+      ]
+    }
+  }
+]

@@ -65,7 +65,8 @@ def ok_and(rx):     return lambda c, o: c == 0 and bool(re.search(rx, o))
 def run_passed():   # agent mode: the run_end line; terminal mode: a pass with no failure on screen
     return lambda c, o: '"status":"passed"' in o or ('"type":"run_end"' not in o and bool(re.search(r"(?i)\bpassed\b", o)) and not re.search(r"(?i)\bfailed\b|✗|could not|wrong link", o))
 def explained():    # a failure is fine if it says something a person can act on
-    return lambda c, o: c == 0 or bool(re.search(r'(?im)"type":"error"|^(error|failed|.*not (supported|installed|found))', o))
+    return lambda c, o: c == 0 or bool(re.search(r'(?im)"type":"error"|^(error|failed|.*not (supported|installed|found))',
+                                                 re.sub(r"(?im)^.*skill.*$", "", o)))   # the skill-update notice is not an explanation
 
 def cases(skip_runs):
     out_ = "signed_out"; in_ = "signed_in"

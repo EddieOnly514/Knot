@@ -2,7 +2,7 @@
  "version": "0.10.11",
  "date": "2026-12-17",
  "total": 25,
- "passed": 8,
+ "passed": 7,
  "skipped": 0,
  "results": [
   {
@@ -270,7 +270,7 @@
    "cmd": "kane-cli run \"Open https://example.com\" --agent --headless --browser firefox",
    "exit": 2,
    "secs": 5.4,
-   "passed": true,
+   "passed": false,
    "want": "Try Firefox",
    "metric": "run exit 2 with no reason logged",
    "output": "{\"type\":\"stream_start\",\"cli_version\":\"0.10.11\",\"surface\":\"run\",\"pid\":6457,\"v\":1,\"ts\":\"2026-12-17T00:04:15.355Z\"}\n\nUpdate available: 0.10.11 \u2192 0.10.19 \u2014 run `npm install -g @testmuai/kane-cli@latest` to update\n\nSkill update available: not installed \u2192 0.1.4 \u2014 run `kane-cli install skill`\n\n{\"type\":\"recording_state\",\"enabled\":true,\"session_id\":\"8855e253-53e7-40c1-a480-fe1eb4ccc8cc\",\"persist\":false,\"v\":1,\"ts\":\"2026-12-17T00:04:15.371Z\"}\nRunning on: Desktop \u00b7 Firefox\n{\"type\":\"update_available\",\"current\":\"0.10.11\",\"latest\":\"0.10.19\",\"severity\":\"patch\",\"v\":1,\"ts\":\"2026-12-17T00:04:15.952Z\"}\n{\"type\":\"skill_update_available\",\"current\":null,\"latest\":\"0.1.4\",\"install_cmd\":\"kane-cli install skill\",\"v\":1,\"ts\":\"2026-12-17T00:04:15.952Z\"}\n"

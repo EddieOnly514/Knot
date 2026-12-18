@@ -27,7 +27,7 @@ A step passes if it works or tells the user exactly what to do next.
 | whoami-signed-in | Confirm sign-in | pass | pass | pass | pass | 52 signed-in machines got whoami exit 1 |
 | balance-signed-in | Check credits | pass | pass | pass | pass |  |
 | typo-timeout | Mistyped a flag | **stuck** | **stuck** | **stuck** | **stuck** | run exit 2: 170+ users |
-| bad-browser | Try Firefox | pass | pass | pass | pass | run exit 2 with no reason logged |
+| bad-browser | Try Firefox | pass | **stuck** | **stuck** | **stuck** | run exit 2 with no reason logged |
 | old-habit-objective | Forgot the word run | pass | pass | pass | pass |  |
 | no-screen-no-headless | Agent in a container forgets --headless | – | – | **stuck** | **stuck** | run exit 2: 170+ users |
 | no-url | Quickstart example with no site named | – | – | pass | pass | first test fails for 29% |
@@ -38,6 +38,6 @@ A step passes if it works or tells the user exactly what to do next.
 | Version | Score |
 |---|---|
 | 0.10.4 (2026-12-17) | 8/25 |
-| 0.10.11 (2026-12-17) | 8/25 |
-| 0.10.19 (2026-12-16) | 13/30 |
-| 0.10.20 (2026-12-18) | 15/30 |
+| 0.10.11 (2026-12-17) | 7/25 |
+| 0.10.19 (2026-12-16) | 12/30 |
+| 0.10.20 (2026-12-18) | 14/30 |

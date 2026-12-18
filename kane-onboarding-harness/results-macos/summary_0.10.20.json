@@ -1,0 +1,25 @@
+{
+ "platform": "darwin (GitHub macos-26 arm64, macOS 26.7.3)",
+ "version": "0.10.20",
+ "date": "2026-12-18",
+ "run": "https://github.com/EddieOnly514/Knot/actions/runs/50407112820",
+ "total": 18,
+ "passed": 6,
+ "skipped": 12,
+ "stuck": [
+  "docs-node-version",
+  "docs-sample-version",
+  "docs-prompt-agrees-with-agents-md",
+  "whoami-signed-out",
+  "config-signed-out",
+  "login-no-terminal",
+  "login-oauth-no-browser",
+  "login-oauth-prints-link",
+  "login-wizard-default",
+  "no-account-path",
+  "help-start-here",
+  "bare-command-hint"
+ ],
+ "skipped_reason": "signed-in steps need LT_USERNAME / LT_ACCESS_KEY repository secrets",
+ "mac_note": "login --oauth with no opener crashes with 'spawn open ENOENT' (Linux: 'spawn xdg-open ENOENT')"
+}

@@ -1,0 +1,137 @@
+[
+  {
+    "run": "2026-12-18T18-32-05",
+    "id": "back_after_post_ctx",
+    "feature": "Browser back after submit",
+    "objective": "Type UCLA in Leaving from and LAX in Going to, click Post a ride, then press the browser Back button and verify both fields on the home page still show UCLA and LAX.",
+    "kane": {
+      "exit": 1,
+      "secs": 115,
+      "status": "failed",
+      "reason_code": "assertion_error.step_not_achievable",
+      "summary": "The automation moved to the post-a-ride page, then waited for a home-page field even though the recorded address was still the post-a-ride page. It did not record pressing the browser Back button or confirming the return before making its field assertion.\nUpdate the test to invoke browser Back explicitly, wait until the URL is the home page and both home inputs are visible, then assert their values. Capture the Back action and resulting URL in the run log.",
+      "one_liner": "The test checked the home-page fields without recorded proof that browser Back had returned it to the home page.",
+      "credits": 29.270774999999997,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA56T1CJT2GSDSQMYJHC7747/dashboard/share/US_ZLNB83Y0STQULPXU2L7V2898UTYY84A6D0TD2O6BC3IS1KM0LQKVC4838YSFBJMN?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/",
+        "wait: queued plan (2 steps): type \"Leaving from\"; type \"Going to\"",
+        "type: Type \"UCLA\" into \"Leaving from\"",
+        "type: Type \"LAX\" into \"Going to\"",
+        "click: Clicking Post a ride button",
+        "wait: PRIMARY: wait for the home page Leaving from field to appear",
+        "analyze: The Going to field on the home page still shows LAX."
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Update available: 0.10.19 → 0.10.20 — run `npm install -g @testmuai/kane-cli@latest` to update | Running on: Desktop · Chrome | evidence: 1 status_disagrees advisory(ies) — self-explained by triaged failure record(s) | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/98f72de1-ba7c-4369-96db-4d71a0000a68/evidence/0232b141-fc3c-41a8-896f-3c88adb4839f.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Persistence of Ride Search Fields",
+      "status": "Unverified",
+      "tc": "#TC-404",
+      "folder": "Browser back after submit",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 9,
+      "steps": [
+        "Navigate to https://www.knotride.com/",
+        "Waiting for the queued plan steps to load",
+        "Type \"UCLA\" into \"Leaving from\"",
+        "Type \"LAX\" into \"Going to\"",
+        "Clicking Post a ride button",
+        "Navigate back",
+        "a textbox labeled \"Leaving from\" is visible",
+        "True",
+        "Waiting for the Leaving from field to appear on the home page",
+        "1 step",
+        "(1 step)",
+        "Reading the Leaving from field value",
+        "Agent",
+        "After browser Back, both home page fields were empty rather than UCLA and LAX."
+      ],
+      "assertion_false": false,
+      "failure_banner": "Step not achievable"
+    },
+    "ground_truth": {
+      "pass": false,
+      "observed": "url=https://www.knotride.com/ from=\"\" to=\"\""
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": false,
+      "flags": [
+        "FAILED_RUN_BADGED_UNVERIFIED",
+        "DASHBOARD_RENAMED(\"Verify Persistence of Ride Search Fields\")",
+        "STEP_COUNT_MISMATCH(1vs9)",
+        "CLI_DASH_STEPS_DIFFER(7vs14)"
+      ]
+    }
+  },
+  {
+    "run": "2026-12-18T18-32-05",
+    "id": "back_after_post_scoped",
+    "feature": "Browser back after submit",
+    "objective": "Type UCLA in Leaving from and LAX in Going to, click Post a ride, then press the browser Back button. After pressing Back, do not re-enter anything; just check whether both fields on the home page still show UCLA and LAX.",
+    "kane": {
+      "exit": 1,
+      "secs": 86,
+      "status": "failed",
+      "reason_code": "assertion_error.confirmed_product_bug",
+      "summary": "The home page does not restore the route values after the user returns from the post-ride page.\nRestore the From and To values when users return to the home page with the browser Back button, using the previous page state or the route values in the URL.\nevidence: objective_contradiction: Back returned home with both fields empty, and the constraint forbids re-entering values.",
+      "one_liner": "After returning with the browser Back button, the home-page route fields no longer show UCLA and LAX.",
+      "credits": 27.818679999999993,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA56Z3G228GM5ESN6P8WRW4H/dashboard/share/US_R64BUG5PKXM7NMRZB2PF0MF6QFUYVTQWSRUZ8KUTPMPDPNZI56MMO4DANZHYR6L9?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/",
+        "type: Entering UCLA in Leaving from field",
+        "type: Typing LAX into Going to field",
+        "click: Clicking Post a ride button",
+        "wait: PRIMARY: wait for the browser Back navigation to return to the home page",
+        "analyze: The Leaving from field on the home page shows UCLA."
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Update available: 0.10.19 → 0.10.20 — run `npm install -g @testmuai/kane-cli@latest` to update | Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/efdc53fd-40b8-43e4-8fed-acbf1f54f236/evidence/68912855-b668-4140-9303-1c6e8551f8dc.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Form Data Persistence After Navigation",
+      "status": "Unverified",
+      "tc": "#TC-405",
+      "folder": "Browser back after submit",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 7,
+      "steps": [
+        "Navigate to https://www.knotride.com/",
+        "Entering UCLA in Leaving from field",
+        "Typing LAX into Going to field",
+        "Clicking Post a ride button",
+        "Navigate back",
+        "a textbox labeled \"Leaving from\" is visible",
+        "True",
+        "Waiting for back navigation to return to the home page",
+        "1 step",
+        "(1 step)",
+        "Agent",
+        "Back returned home with both fields empty, and the constraint forbids re-entering values."
+      ],
+      "assertion_false": false,
+      "failure_banner": "Product bug found"
+    },
+    "ground_truth": {
+      "pass": false,
+      "observed": "url=https://www.knotride.com/ from=\"\" to=\"\""
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": false,
+      "flags": [
+        "FAILED_RUN_BADGED_UNVERIFIED",
+        "DASHBOARD_RENAMED(\"Verify Form Data Persistence After Navigation\")",
+        "STEP_COUNT_MISMATCH(1vs7)",
+        "CLI_DASH_STEPS_DIFFER(6vs12)"
+      ]
+    }
+  }
+]

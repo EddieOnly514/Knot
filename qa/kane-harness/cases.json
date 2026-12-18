@@ -490,5 +490,18 @@
     "url": "https://www.knotride.com/",
     "objective": "Using only the keyboard (Tab, typing and Enter, no mouse clicks), type UCLA in Leaving from and LAX in Going to, move focus to the Post a ride button, press Enter, and verify the post-ride page opens with UCLA and LAX filled in.",
     "maxSteps": 15
+  },
+  {
+    "id": "keyboard_only_post_25",
+    "feature": "Keyboard-only navigation",
+    "url": "https://www.knotride.com/",
+    "objective": "Using only the keyboard (Tab, typing and Enter, no mouse clicks), type UCLA in Leaving from and LAX in Going to, move focus to the Post a ride button, press Enter, and verify the post-ride page opens with UCLA and LAX filled in.",
+    "maxSteps": 25
+  },
+  {
+    "id": "back_after_post_keeps_fields",
+    "feature": "Browser back after submit",
+    "url": "https://www.knotride.com/",
+    "objective": "Type UCLA in Leaving from and LAX in Going to, click Post a ride, then press the browser Back button and verify both fields on the home page still show UCLA and LAX."
   }
 ]

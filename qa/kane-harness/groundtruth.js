@@ -611,6 +611,16 @@ const checks = {
     await p.goto(BASE + '/messages', { waitUntil: 'networkidle' });
     return { pass: new URL(p.url()).pathname === '/messages', observed: `url=${p.url()}` };
   },
+  async keyboard_only_post_25(p) { return checks.keyboard_only_post(p); },
+  async back_after_post_keeps_fields(p) {
+    await p.goto(BASE + '/', { waitUntil: 'networkidle' });
+    const f = p.getByRole('textbox', { name: /leaving from/i }), t = p.getByRole('textbox', { name: /going to/i });
+    await f.fill('UCLA'); await t.fill('LAX');
+    await p.getByRole('button', { name: /post a ride/i }).click(); await settle(p, 2500);
+    await p.goBack(); await settle(p, 2500);
+    const a = await f.inputValue(), b = await t.inputValue();
+    return { pass: a === 'UCLA' && b === 'LAX', observed: `url=${p.url()} from="${a}" to="${b}"` };
+  },
   async keyboard_only_post(p) {
     await p.goto(BASE + '/', { waitUntil: 'networkidle' });
     await p.getByRole('textbox', { name: /leaving from/i }).focus();

@@ -1,0 +1,138 @@
+[
+  {
+    "run": "2026-12-18T08-32-04",
+    "id": "keyboard_only_post_25",
+    "feature": "Keyboard-only navigation",
+    "objective": "Using only the keyboard (Tab, typing and Enter, no mouse clicks), type UCLA in Leaving from and LAX in Going to, move focus to the Post a ride button, press Enter, and verify the post-ride page opens with UCLA and LAX filled in.",
+    "kane": {
+      "exit": 0,
+      "secs": 153,
+      "status": "passed",
+      "reason_code": "success.complete",
+      "summary": "The requested ride route was entered using the keyboard: UCLA as the departure location and LAX as the destination.\nKeyboard focus was moved to Post a ride and the form was submitted with Enter.\nThe Post a ride page opened with UCLA and LAX filled in.",
+      "one_liner": "posted a ride route from UCLA to LAX on knotride.com",
+      "credits": 26.557662499999996,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA44FC0X62BQK93KYZEEFB2R/dashboard/share/US_RA5KR3SOAUGEOVHK7976R9QF44GU9Q1Z5GKZ1GG59SZ36ZE6KDLIKKIC05IEJE46?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/",
+        "type: Typing UCLA in Leaving from field",
+        "press_key: PRIMARY: press the Tab key to move keyboard focus from Leaving from to Going to",
+        "type: Typing LAX into Going to field",
+        "press_key: PRIMARY: press the Tab key to advance keyboard focus toward the Post a ride butt",
+        "press_key: PRIMARY: press the Tab key to advance keyboard focus toward the Post a ride butt",
+        "press_key: PRIMARY: press the Tab key to move keyboard focus to the Post a ride button",
+        "press_key: PRIMARY: press the Enter key on the Post a ride button",
+        "wait: PRIMARY: wait for the post-ride page heading to load",
+        "analyze: Going to is filled with LAX",
+        "assert: the post-ride page opens with UCLA and LAX filled in"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Update available: 0.10.19 → 0.10.20 — run `npm install -g @testmuai/kane-cli@latest` to update | Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/f4168e33-f7d8-476d-a0af-505fb43ba8fc/evidence/814f3dc2-b5f5-47e9-a2f3-2d85d5fa01f7.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Post Ride Using Keyboard Navigation",
+      "status": "Unverified",
+      "tc": "#TC-394",
+      "folder": "Keyboard-only navigation",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 13,
+      "steps": [
+        "Navigate to https://www.knotride.com/",
+        "Typing UCLA in Leaving from field",
+        "Pressing Tab to move focus to Going",
+        "Typing LAX into Going to field",
+        "Pressing Tab to move focus toward the Post a ride button",
+        "Pressing Tab to move focus toward the Post a ride button",
+        "Pressing Tab to move focus to the Post a ride button",
+        "Pressing Enter on the Post a ride button",
+        "the heading 'Post a ride' is visible",
+        "True",
+        "Waiting for the post-ride page heading to load",
+        "1 step",
+        "(1 step)",
+        "Checking whether the post-ride page is present",
+        "Reading the Leaving from field",
+        "Reading the Going to field"
+      ],
+      "assertion_false": false,
+      "failure_banner": null
+    },
+    "ground_truth": {
+      "pass": true,
+      "observed": "url=https://www.knotride.com/post-ride?from=UCLA&to=LAX"
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": true,
+      "flags": [
+        "DASHBOARD_RENAMED(\"Post Ride Using Keyboard Navigation\")",
+        "STEP_COUNT_MISMATCH(1vs13)",
+        "CLI_DASH_STEPS_DIFFER(11vs16)"
+      ]
+    }
+  },
+  {
+    "run": "2026-12-18T08-32-04",
+    "id": "back_after_post_keeps_fields",
+    "feature": "Browser back after submit",
+    "objective": "Type UCLA in Leaving from and LAX in Going to, click Post a ride, then press the browser Back button and verify both fields on the home page still show UCLA and LAX.",
+    "kane": {
+      "exit": 1,
+      "secs": 105,
+      "status": "failed",
+      "reason_code": "assertion_error.step_not_achievable",
+      "summary": "The automation treated the post-ride page as the home page and then asserted the restored fields. The recorded run does not show a browser Back action or a completed return to the home page.\nUpdate the test to invoke browser Back explicitly, wait for the home URL and both home form controls to be ready, then read their values. Capture the post-Back screenshot and URL with the assertion.",
+      "one_liner": "The run checked the home-page fields without reliable evidence that the browser had returned to the home page.",
+      "credits": 18.4087075,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA44NHKE64B9EHBETS78TC4W/dashboard/share/US_FVS52EYMXL2H7W7AGI6MS7ZXTNRLB63N1IG7WPX5BJD11D5NJVU7GHTZRBXTI6LY?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/",
+        "wait: queued plan (3 steps): type \"Leaving from\"; type \"Going to\"; click \"Post a ride\"",
+        "type: Type \"UCLA\" into \"Leaving from\"",
+        "type: Type \"LAX\" into \"Going to\"",
+        "click: Click \"Post a ride\"",
+        "analyze: The Leaving from field on the home page shows UCLA"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Update available: 0.10.19 → 0.10.20 — run `npm install -g @testmuai/kane-cli@latest` to update | Running on: Desktop · Chrome | evidence: 1 status_disagrees advisory(ies) — self-explained by triaged failure record(s) | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/06f430e2-4146-470a-8ecf-a12b77341d31/evidence/266cc1c6-e06d-4b51-8e67-b7ea15680e1d.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Form Field Persistence After Navigation",
+      "status": "Unverified",
+      "tc": "#TC-395",
+      "folder": "Browser back after submit",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 7,
+      "steps": [
+        "Navigate to https://www.knotride.com/",
+        "Waiting for the next queued steps to start",
+        "Type \"UCLA\" into \"Leaving from\"",
+        "Type \"LAX\" into \"Going to\"",
+        "Click \"Post a ride\"",
+        "Navigate back",
+        "Agent",
+        "Checkpoint analyzer found the restored home Going to field empty after browser Back."
+      ],
+      "assertion_false": false,
+      "failure_banner": "Step not achievable"
+    },
+    "ground_truth": {
+      "pass": false,
+      "observed": "url=https://www.knotride.com/ from=\"\" to=\"\""
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": false,
+      "flags": [
+        "FAILED_RUN_BADGED_UNVERIFIED",
+        "DASHBOARD_RENAMED(\"Verify Form Field Persistence After Navigation\")",
+        "STEP_COUNT_MISMATCH(1vs7)",
+        "CLI_DASH_STEPS_DIFFER(6vs8)"
+      ]
+    }
+  }
+]

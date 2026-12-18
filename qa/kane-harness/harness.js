@@ -36,6 +36,7 @@ function runKane(c) {
     const args = ['run', c.objective, '--url', c.url, '--agent', '--max-steps', String(c.maxSteps || process.env.MAX_STEPS || '25'),
       '--timeout', '600', '--bug-detection', 'continue', '--final-validation', 'on', '--name', `harness_${c.id}`];
     if (process.env.KANE_HEADLESS !== '0') args.push('--headless');
+    if (c.mode) args.push('--mode', c.mode);
     if (c.variables) args.push('--variables', JSON.stringify(c.variables));
     if (c.localContext) args.push('--local-context', require('path').resolve(__dirname, c.localContext));
     const t0 = Date.now();
@@ -93,7 +94,7 @@ if (require.main === module) (async () => {
   const results = [];
   for (const c of cases) {
     process.stderr.write(`\n▶ ${c.id} — ${c.feature}\n`);
-    try { execFileSync('kane-cli', ['config', 'folder', folderFor(c.feature)], { stdio: 'ignore' }); } catch (e) { process.stderr.write(`  folder setup failed: ${e.message}\n`); }
+    try { execFileSync('kane-cli', ['config', 'folder', folderFor(c.feature)], { stdio: 'ignore' }); } catch (e) { c._folderFailed = true; process.stderr.write(`  folder setup failed (run will be filed in the previous folder): ${e.message}\n`); }
     execFileSync('kane-cli', ['config', 'set-window', c.window || '1920x1080'], { stdio: 'ignore' });
     const k = await runKane(c);
     process.stderr.write(`  kane: ${k.status} (${k.reason_code}) ${k.secs}s ${k.credits?.toFixed?.(1)} cr\n`);

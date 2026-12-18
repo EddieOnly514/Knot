@@ -459,5 +459,21 @@
     "feature": "Kane date reasoning, false case",
     "url": "https://www.knotride.com",
     "objective": "Open the Privacy Policy from the footer and verify that its 'Last updated' date is within the last 30 days of today's date."
+  },
+  {
+    "id": "mode_action_settings",
+    "feature": "Mode action on auth wall",
+    "url": "https://www.knotride.com/settings",
+    "objective": "Open the settings page and verify the account settings form (name and email fields) is shown.",
+    "mode": "action",
+    "maxSteps": 8
+  },
+  {
+    "id": "mode_testing_settings",
+    "feature": "Mode testing on auth wall",
+    "url": "https://www.knotride.com/settings",
+    "objective": "Open the settings page and verify the account settings form (name and email fields) is shown.",
+    "mode": "testing",
+    "maxSteps": 8
   }
 ]

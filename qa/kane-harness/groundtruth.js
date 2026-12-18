@@ -602,6 +602,11 @@ const checks = {
   async ctx_extra_step(p) { return checks.lenient_get_started_signup(p); },
   async terms_updated_6_months(p) { return lastUpdatedWithin(p, '/terms', 183); },
   async privacy_updated_30_days(p) { return lastUpdatedWithin(p, '/privacy', 30); },
+  async mode_action_settings(p) {
+    await p.goto(BASE + '/settings', { waitUntil: 'networkidle' });
+    return { pass: new URL(p.url()).pathname === '/settings', observed: `url=${p.url()}` };
+  },
+  async mode_testing_settings(p) { return checks.mode_action_settings(p); },
 };
 
 async function lastUpdatedWithin(p, path, days) {

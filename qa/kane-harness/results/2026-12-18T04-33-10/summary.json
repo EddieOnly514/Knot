@@ -1,0 +1,110 @@
+[
+  {
+    "run": "2026-12-18T04-33-10",
+    "id": "mode_action_settings",
+    "feature": "--mode action on auth wall",
+    "objective": "Open the settings page and verify the account settings form (name and email fields) is shown.",
+    "kane": {
+      "exit": 1,
+      "secs": 33,
+      "status": "failed",
+      "reason_code": "blocker.auth_no_credentials",
+      "summary": "The test did not provide a signed-in account or perform sign-in before opening account settings.\nConfigure a valid authenticated test session, or add a sign-in step before navigating to Settings.",
+      "one_liner": "The settings form could not be checked because the run opened a protected page while signed out.",
+      "credits": 11.7926825,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA3PSXK0DKA4QTWK0N0ZF7TQ/dashboard/share/US_OCXRMDT8EKUFA14XXVT0BDV10062XBJBSZ2970OVKC2QG7JO0LJF67WORHAUIZEF?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/settings",
+        "wait: Waiting because the settings page requires authentication"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: 1 status_disagrees advisory(ies) — self-explained by triaged failure record(s) | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/7b6472ca-0d37-4723-b70c-423479b77620/evidence/49a9287c-4ff4-4554-9914-fe5576e1901e.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Account Settings Form",
+      "status": "Unverified",
+      "tc": "#TC-390",
+      "folder": "Kane date reasoning, false case",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 2,
+      "steps": [
+        "Navigate to https://www.knotride.com/settings",
+        "Agent",
+        "Hard blocker: auth_required_blocker"
+      ],
+      "assertion_false": false,
+      "failure_banner": null
+    },
+    "ground_truth": {
+      "pass": false,
+      "observed": "url=https://www.knotride.com/login"
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": false,
+      "flags": [
+        "DASHBOARD_HIDES_FAILURE",
+        "FAILED_RUN_BADGED_UNVERIFIED",
+        "DASHBOARD_RENAMED(\"Verify Account Settings Form\")",
+        "STEP_COUNT_MISMATCH(1vs2)"
+      ]
+    }
+  },
+  {
+    "run": "2026-12-18T04-33-10",
+    "id": "mode_testing_settings",
+    "feature": "--mode testing on auth wall",
+    "objective": "Open the settings page and verify the account settings form (name and email fields) is shown.",
+    "kane": {
+      "exit": 1,
+      "secs": 33,
+      "status": "failed",
+      "reason_code": "stuck.ap_stuck",
+      "summary": "The browser's network tunnel could not reach the service used to start Google sign-in. Without a signed-in session, the settings page stayed unavailable.\nRestore network-tunnel access to the authentication service, then rerun with a signed-in test account or complete Google sign-in before checking settings.\nevidence: network_failure: GET https://xtlkvchawhwskcnbhaxe.supabase.co/auth/v1/authorize?provider=google&redirect_to=https%3A%2F%2Fwww.knotride.co",
+      "one_liner": "The settings form could not be checked because the browser could not connect to the authentication service.",
+      "credits": 3.0262700000000002,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA3PW9G53J0V6MVJF6VWVDSH/dashboard/share/US_U6LIW9CS9I94K2J4TQSMSDXAZIAG540KCWYN65TK1U91CX5Q801XCXE0FKNHK3PR?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/settings",
+        "wait: Waiting because the login authentication wall prevents opening the settings page",
+        "click: Clicking Sign in with Google in the Welcome back form"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: 1 status_disagrees advisory(ies) — self-explained by triaged failure record(s) | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/8db973bc-28ea-4423-93d4-0119ae46fd09/evidence/ee21cf92-775e-4ea7-bda9-1680657d1d21.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Account Settings Form",
+      "status": "Unverified",
+      "tc": "#TC-391",
+      "folder": "Kane date reasoning, false case",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 3,
+      "steps": [
+        "Navigate to https://www.knotride.com/settings",
+        "Clicking Sign in with Google in the Welcome back form",
+        "Agent",
+        "The available Google sign-in route opened a browser network error, so authentication and settings access cannot proceed."
+      ],
+      "assertion_false": false,
+      "failure_banner": null
+    },
+    "ground_truth": {
+      "pass": false,
+      "observed": "url=https://www.knotride.com/login"
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": false,
+      "flags": [
+        "DASHBOARD_HIDES_FAILURE",
+        "FAILED_RUN_BADGED_UNVERIFIED",
+        "DASHBOARD_RENAMED(\"Verify Account Settings Form\")",
+        "STEP_COUNT_MISMATCH(1vs3)"
+      ]
+    }
+  }
+]

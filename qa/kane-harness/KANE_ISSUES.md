@@ -62,7 +62,7 @@ Scorecard: 33 of 41 runs agreed with the independent checks. There were 1 false 
 | Issue | Evidence | Likely root cause |
 |---|---|---|
 | **`--max-leases` exceeded** (C5) | 8→9, 6→7, 6→8; respected in pass 8. | The budget is probably checked before dispatch while leases are still in flight, so leases running at the same time push it over. |
-| **Credits reported don't match balance drops** (C13) | The balance drops 3 to 8 times more than `credits_consumed` says. With nothing running from this harness, it falls about 2,300–3,800 per 2 hours. | Either `credits_consumed` leaves things out (browser time, the analyzer, final checks), or other usage shares this account. **Not confirmed:** it needs a billing-side breakdown. |
+| **No way to see what used credits on a shared account** (C13, revised 2026-12-18) | Balance drops of 3–9× the reported `credits_consumed`, and idle drains of up to ~1,900/hour, turned out to be the owner's other tests on the same account. When nothing else ran (passes 11–21), the drop matched `credits_consumed` within 1.0–1.4×. | The CLI exposes only a balance, with no per-run itemisation or usage history. | Add `kane-cli usage` (per run, per command, per source) so shared-account usage can be told apart from a run's own cost. |
 
 ## 8. CLI messages and setup
 
@@ -93,4 +93,4 @@ Scorecard: 33 of 41 runs agreed with the independent checks. There were 1 false 
 2. Tie each check to what the step actually did (§2, B1) and add strict judging (B2). These cause the false passes.
 3. Type key by key into autocomplete inputs, and check a "confirmed product bug" by retrying the input another way (B16).
 4. Make test-authoring errors (an unfilled `{{var}}`, B11) separate from product failures.
-5. Fix credit reporting (C13) and the "Unverified" badge (D2). Users can't trust either number today.
+5. Add per-run credit itemisation and usage history (C13), and fix the "Unverified" badge (D2).

@@ -15,6 +15,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 WORK = Path(os.environ.get("KANE_HARNESS_WORK", "/tmp/kane-docs-path"))
+RESULTS = Path(os.environ.get("KANE_HARNESS_RESULTS", HERE / "results"))
 DOCS = "https://www.testmuai.com/docs/kane-cli-%s.md"
 SECRETS = [v for v in (os.environ.get("LT_USERNAME"), os.environ.get("LT_ACCESS_KEY")) if v]
 
@@ -28,7 +29,7 @@ def redact(s):
 
 def sh(cmd, env, tty=False, timeout=30, display=False):
     """Run a command line the way a user would. tty=True gives it a real terminal."""
-    if display: cmd = "xvfb-run -a " + cmd
+    if display and sys.platform.startswith("linux"): cmd = "xvfb-run -a " + cmd   # macOS and Windows have a screen
     t0 = time.time(); out = b""
     if tty:
         pid, fd = pty.fork()
@@ -191,14 +192,15 @@ def run(version, skip_runs):
         srv.kill()
         subprocess.run(["pkill", "-9", "-f", str(d)], capture_output=True)   # login --oauth ignores SIGTERM
     scored = [r for r in results if r["passed"] is not None]
-    card = dict(version=version, date=time.strftime("%Y-%m-%d"), total=len(scored), passed=sum(r["passed"] for r in scored),
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    card = dict(platform=sys.platform, version=version, date=time.strftime("%Y-%m-%d"), total=len(scored), passed=sum(r["passed"] for r in scored),
                 skipped=len(results) - len(scored), results=results)
-    out = HERE / "results" / f"docs_path_{version}.json"; out.write_text(json.dumps(card, indent=1))
+    out = RESULTS / f"docs_path_{version}.json"; out.write_text(json.dumps(card, indent=1))
     print(f"\n{card['passed']}/{card['total']} steps leave the user unstuck on {version} ({card['skipped']} skipped) -> {out}")
     return card
 
 def report():
-    cards = sorted((json.loads(p.read_text()) for p in (HERE / "results").glob("docs_path_*.json")), key=lambda c: [int(x) for x in c["version"].split(".")])
+    cards = sorted((json.loads(p.read_text()) for p in RESULTS.glob("docs_path_*.json")), key=lambda c: [int(x) for x in c["version"].split(".")])
     if not cards: return print("no scorecards yet")
     ids = [r["id"] for r in cards[-1]["results"]]
     L = ["# Docs-path scorecard", "", "A step passes if it works or tells the user exactly what to do next.", "",
@@ -211,12 +213,12 @@ def report():
             if r: want, metric = r["want"], r["metric"]
         L.append(f"| {i} | {want} | " + " | ".join(row) + f" | {metric} |")
     L += ["", "| Version | Score |", "|---|---|"] + [f"| {c['version']} ({c['date']}) | {c['passed']}/{c['total']} |" for c in cards]
-    (HERE / "DOCS_PATH_REPORT.md").write_text("\n".join(L) + "\n"); print("\n".join(L[-len(cards) - 2:]))
+    (RESULTS.parent / ("DOCS_PATH_REPORT.md" if RESULTS == HERE / "results" else f"DOCS_PATH_REPORT_{RESULTS.name}.md")).write_text("\n".join(L) + "\n"); print("\n".join(L[-len(cards) - 2:]))
 
 def loop(interval):
     while True:
         v = latest()
-        if v and not (HERE / "results" / f"docs_path_{v}.json").exists(): run(v, False); report()
+        if v and not (RESULTS / f"docs_path_{v}.json").exists(): run(v, False); report()
         time.sleep(interval)
 
 if __name__ == "__main__":

@@ -1,0 +1,46 @@
+name: Kane CLI docs-path harness (macOS)
+on:
+  push:
+    branches: [claude/awesome-gates-5h58x4]
+    paths: ['kane-onboarding-harness/docs_path.py', '.github/workflows/kane-docs-path-macos.yml']
+permissions:
+  contents: read
+jobs:
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    env:
+      LT_USERNAME: ${{ secrets.LT_USERNAME }}
+      LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
+      KANE_HARNESS_RESULTS: ${{ github.workspace }}/kane-onboarding-harness/results-macos
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Machine
+        run: sw_vers; uname -m; node --version; python3 --version; ls -d "/Applications/Google Chrome.app" || true
+      - name: Run harness
+        working-directory: kane-onboarding-harness
+        run: python3 docs_path.py run
+      - name: Summary
+        if: always()
+        working-directory: kane-onboarding-harness
+        run: |
+          python3 - <<'PY'
+          import json, glob, os
+          for f in glob.glob('results-macos/docs_path_*.json'):
+              c = json.load(open(f))
+              stuck = [r['id'] for r in c['results'] if r['passed'] is False]
+              skipped = [r['id'] for r in c['results'] if r['passed'] is None]
+              print(f"::notice title=macOS scorecard::{c['version']} {c['passed']}/{c['total']} | stuck: {' '.join(stuck)} | skipped: {' '.join(skipped)}")
+              for r in c['results']:
+                  if r['passed'] is False:
+                      print('=====', r['id'], r.get('exit')); print(r['output'][-500:])
+          PY
+          cat DOCS_PATH_REPORT_results-macos.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: docs-path-macos
+          path: kane-onboarding-harness/results-macos/

@@ -597,6 +597,9 @@ const checks = {
   },
   async label_hint_heading(p) { return checks.near_match_heading(p); },
   async max_steps_budget(p) { return checks.variables_post_ride(p); },
+  async ctx_toast(p) { return checks.landing_post_empty(p); },
+  async ctx_autocomplete(p) { return checks.address_suggestions(p); },
+  async ctx_extra_step(p) { return checks.lenient_get_started_signup(p); },
 };
 
 async function groundTruth(id) {

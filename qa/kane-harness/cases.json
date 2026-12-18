@@ -426,5 +426,26 @@
     "url": "https://www.knotride.com",
     "maxSteps": 3,
     "objective": "Type 'UCLA' into the From field and 'LAX' into the To field, open the date picker and choose tomorrow's date, then click 'Post a ride'. Verify the ride form page opens with From set to UCLA and To set to LAX."
+  },
+  {
+    "id": "ctx_toast",
+    "feature": "Kane --local-context workaround for landing_post_empty",
+    "url": "https://www.knotride.com",
+    "objective": "Without filling any field, click the 'Post a ride' button in the hero form. Verify that an error message asking the user to enter where they are leaving from and going to appears, and that the page URL is still the homepage.",
+    "localContext": "contexts/knot-context.md"
+  },
+  {
+    "id": "ctx_autocomplete",
+    "feature": "Kane --local-context workaround for address_suggestions",
+    "url": "https://www.knotride.com/post-ride",
+    "objective": "Type 'UCLA' into the From field. Verify a list of place suggestions appears, then choose the first suggestion and verify the From field is filled with that place (it may show the place's full name).",
+    "localContext": "contexts/knot-context.md"
+  },
+  {
+    "id": "ctx_extra_step",
+    "feature": "Kane --local-context workaround for lenient_get_started_signup",
+    "url": "https://www.knotride.com",
+    "objective": "Click 'Get Started' and verify that the sign-up page (for creating a new account) opens.",
+    "localContext": "contexts/knot-context.md"
   }
 ]

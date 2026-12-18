@@ -503,5 +503,11 @@
     "feature": "Browser back after submit",
     "url": "https://www.knotride.com/",
     "objective": "Type UCLA in Leaving from and LAX in Going to, click Post a ride, then press the browser Back button and verify both fields on the home page still show UCLA and LAX."
+  },
+  {
+    "id": "back_after_post_clears_fields",
+    "feature": "Browser back after submit",
+    "url": "https://www.knotride.com/",
+    "objective": "Type UCLA in Leaving from and LAX in Going to, click Post a ride, then press the browser Back button and verify both fields on the home page are empty."
   }
 ]

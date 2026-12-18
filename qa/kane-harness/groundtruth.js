@@ -572,6 +572,10 @@ const checks = {
     const v = await p.locator('#landing-from').inputValue();
     return { pass: v === '', observed: `from_after_reload="${v}"` };
   },
+  async reload_keeps_from(p) {
+    const r = await checks.reload_clears_from(p);
+    return { pass: /from_after_reload="UCLA"/.test(r.observed), observed: r.observed };
+  },
   async back_from_privacy(p) {
     await p.goto(BASE + '/', { waitUntil: 'networkidle' });
     await p.locator('footer a[href="/privacy"]').click();

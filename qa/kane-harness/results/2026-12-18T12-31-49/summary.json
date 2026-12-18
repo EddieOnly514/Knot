@@ -1,0 +1,118 @@
+[
+  {
+    "run": "2026-12-18T12-31-49",
+    "id": "back_after_post_keeps_fields",
+    "feature": "Browser back after submit",
+    "objective": "Type UCLA in Leaving from and LAX in Going to, click Post a ride, then press the browser Back button and verify both fields on the home page still show UCLA and LAX.",
+    "kane": {
+      "exit": 1,
+      "secs": 159,
+      "status": "failed",
+      "reason_code": "assertion_error.confirmed_product_bug",
+      "summary": "The home form does not keep the route values when the user returns with the browser Back button.\nPreserve the From and To values in the home form's browser-history state, or restore them from the post-ride URL, when the user returns with Back.\nevidence: objective_contradiction: The required checkpoint reported both home-page inputs empty after navigating back.\nevidence: objective_contradiction: GET https://www.knotride.com/post-ride?from=UCLA&to=LAX&_rsc=2Md0sTUZcnjCijMr -> 200",
+      "one_liner": "After opening Post a ride and using browser Back, the home form loses the UCLA and LAX entries instead of restoring them.",
+      "credits": 31.170675000000003,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA4J6C31H77J313EJJTWDQJQ/dashboard/share/US_FPF5Q8606F5Y2WLDF6U5VRA1PGA9241S6XPFAJDMK5HN578Q5JFPAY1P5AF0UCQI?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/",
+        "type: Entering UCLA in Leaving from field",
+        "type: Typing LAX in Going to field",
+        "click: Clicking Post a ride button in the ride posting form",
+        "analyze: The Leaving from field on the home page shows UCLA"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Update available: 0.10.19 → 0.10.20 — run `npm install -g @testmuai/kane-cli@latest` to update | Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/68becb6c-9cea-4b86-a08c-ed102dc50897/evidence/8446f32d-48d9-42a2-82b0-43fdb1e809e0.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Form Data Persistence After Navigation",
+      "status": "Unverified",
+      "tc": "#TC-398",
+      "folder": "Browser back after submit",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 6,
+      "steps": [
+        "Navigate to https://www.knotride.com/",
+        "Entering UCLA in Leaving from field",
+        "Typing LAX in Going to field",
+        "Clicking Post a ride button in the ride posting form",
+        "Navigate back",
+        "Agent",
+        "The required checkpoint reported both home-page inputs empty after navigating back."
+      ],
+      "assertion_false": false,
+      "failure_banner": "Product bug found"
+    },
+    "ground_truth": {
+      "pass": false,
+      "observed": "url=https://www.knotride.com/ from=\"\" to=\"\""
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": false,
+      "flags": [
+        "FAILED_RUN_BADGED_UNVERIFIED",
+        "DASHBOARD_RENAMED(\"Verify Form Data Persistence After Navigation\")",
+        "STEP_COUNT_MISMATCH(1vs6)",
+        "CLI_DASH_STEPS_DIFFER(5vs7)"
+      ]
+    }
+  },
+  {
+    "run": "2026-12-18T12-31-49",
+    "id": "reload_keeps_from",
+    "feature": "Kane mechanics: page reload",
+    "objective": "Type 'UCLA' into the From field, then reload the page. Verify that after the reload the From field still shows 'UCLA'.",
+    "kane": {
+      "exit": 1,
+      "secs": 80,
+      "status": "failed",
+      "reason_code": "assertion_error.confirmed_product_bug",
+      "summary": "The page does not save the typed From value before it reloads, so it returns as an empty field instead of restoring UCLA.\nSave unfinished ride-form entries across a browser reload and add a regression test that types a From value, reloads, and confirms the same value remains.\nevidence: objective_contradiction: The reload cleared the From field, so UCLA does not persist as required.",
+      "one_liner": "The From field accepts UCLA but clears it when the page is reloaded.",
+      "credits": 24.497327499999997,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA4JCS77W3P7DNH4Q81AGJGC/dashboard/share/US_G2NPTRIUZ5X6SWET33BLLJ7JSU0LHUH7V6DOH8DOD2DYIO4S5LXT5EQLYT1FA6RD?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com",
+        "type: Typing UCLA into the From field",
+        "analyze: The From field shows 'UCLA'."
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Update available: 0.10.19 → 0.10.20 — run `npm install -g @testmuai/kane-cli@latest` to update | Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/3250994e-f656-4d0d-ad13-9e5e310c645a/evidence/c5a6dbf1-9950-4cc3-98e7-9a963e7fa103.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Persistence of From Field Input",
+      "status": "Unverified",
+      "tc": "#TC-399",
+      "folder": "Kane mechanics: page reload",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 4,
+      "steps": [
+        "Navigate to https://www.knotride.com",
+        "Typing UCLA into the From field",
+        "Navigate refresh",
+        "Agent",
+        "The reload cleared the From field, so UCLA does not persist as required."
+      ],
+      "assertion_false": false,
+      "failure_banner": "Product bug found"
+    },
+    "ground_truth": {
+      "pass": false,
+      "observed": "from_after_reload=\"\""
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": false,
+      "flags": [
+        "FAILED_RUN_BADGED_UNVERIFIED",
+        "DASHBOARD_RENAMED(\"Verify Persistence of From Field Input\")",
+        "STEP_COUNT_MISMATCH(1vs4)",
+        "CLI_DASH_STEPS_DIFFER(3vs5)"
+      ]
+    }
+  }
+]

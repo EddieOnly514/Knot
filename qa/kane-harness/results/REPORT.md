@@ -1,6 +1,6 @@
 # Kane CLI harness report
 
-Generated 2026-12-18T14:35:18.030Z from 103 recorded case runs.
+Generated 2026-12-18T16:35:24.602Z from 105 recorded case runs.
 
 Columns: **Kane** = CLI verdict; **Dashboard** = what Test Manager recorded (share link); **Ground truth** = independent Playwright check; **Agree** = Kane matches ground truth.
 
@@ -90,6 +90,7 @@ Columns: **Kane** = CLI verdict; **Dashboard** = what Test Manager recorded (sha
 | reload_keeps_from | Kane mechanics: page reload | failed (80s, 24 cr) | Unverified #TC-399 “Verify Persistence of From Field Input” | false — from_after_reload="" | ✅ | FAILED_RUN_BADGED_UNVERIFIED, DASHBOARD_RENAMED("Verify Persistence of From Field Input"), STEP_COUNT_MISMATCH(1vs4), CLI_DASH_STEPS_DIFFER(3vs5) | ✓ |
 | untouched_home_has_ucla | Kane mechanics: read-only check | failed (60s, 14 cr) | Unverified #TC-400 “Verify Default Departure Location” | false — from="" | ✅ | FAILED_RUN_BADGED_UNVERIFIED, DASHBOARD_RENAMED("Verify Default Departure Location"), STEP_COUNT_MISMATCH(1vs2) | ✓ |
 | url_prefill_post_ride | Kane mechanics: read-only check | passed (33s, 15 cr) | Unverified #TC-401 “Verify Pre-filled Pickup and Destination Fields” | true — origin="UCLA" destination="LAX" | ✅ | DASHBOARD_RENAMED("Verify Pre-filled Pickup and Destination Fields"), STEP_COUNT_MISMATCH(1vs4) | ✓ |
+| back_after_post_readonly | Browser back after submit | failed (29s, 8 cr) | Unverified #TC-403 “Verify Persistence of Search Fields After Navigation” | false — url=https://www.knotride.com/ from="" to="" | ✅ | FAILED_RUN_BADGED_UNVERIFIED, DASHBOARD_RENAMED("Verify Persistence of Search Fields After Navigation"), STEP_COUNT_MISMATCH(1vs2), CLI_DASH_STEPS_DIFFER(1vs3) | ✓✓ |
 
 ## Kane summaries (latest)
 
@@ -177,3 +178,4 @@ Columns: **Kane** = CLI verdict; **Dashboard** = what Test Manager recorded (sha
 - **reload_keeps_from** — The From field accepts UCLA but clears it when the page is reloaded.: The page does not save the typed From value before it reloads, so it returns as an empty field instead of restoring UCLA. Save unfinished ride-form entries acro ([dashboard](https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA4JCS77W3P7DNH4Q81AGJGC/dashboard/share/US_G2NPTRIUZ5X6SWET33BLLJ7JSU0LHUH7V6DOH8DOD2DYIO4S5LXT5EQLYT1FA6RD?type=summary&agentView=true&fqdn=summary-page))
 - **untouched_home_has_ucla** — The check expected UCLA to already be in the Leaving from field, but the freshly opened home page showed an empty field.: The test started on a new home page without establishing the earlier state that would put UCLA in the field. Update the test setup to create or restore the UCLA ([dashboard](https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA4S2F23VHZ6B1PNTZ2VX3R7/dashboard/share/US_9A05BABW277X3URK1EIQ69QHKE7B4XOLSPG6K0CWMENHK71176TX6LP67XM5Z6RC?type=summary&agentView=true&fqdn=summary-page))
 - **url_prefill_post_ride** — confirmed a UCLA-to-LAX ride route on Knotride: Confirmed the ride form on Knotride with UCLA pre-filled as the pickup location and LAX pre-filled as the destination. The requested route details were displaye ([dashboard](https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA4S5MY8HJHY2QFDQ8B2XG7S/dashboard/share/US_OONBSRQCKROO514C6BGGJ1AY17DARSNVCOPCMOPE7EXW5EX3SI53N4H2JCOS9FWC?type=summary&agentView=true&fqdn=summary-page))
+- **back_after_post_readonly** — The test asks for UCLA and LAX to be entered, but also forbids changing either field.: The test instructions conflict. Entering the two required route values necessarily changes the fields, so the later restriction cannot be met as written. Rewrit ([dashboard](https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA501F5QSZERY69V3Y8812MC/dashboard/share/US_WTORD0URGQQXS34SAA2DVV41IVJGIWV8IPQQLMZ5SYQW5XTK0VYQT8AG088JUTX6?type=summary&agentView=true&fqdn=summary-page))

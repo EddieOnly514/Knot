@@ -1,0 +1,54 @@
+[
+  {
+    "run": "2026-12-18T16-32-04",
+    "id": "back_after_post_readonly",
+    "feature": "Browser back after submit",
+    "objective": "Type UCLA in Leaving from and LAX in Going to, click Post a ride, then press the browser Back button. Then, without typing into or changing any field, verify both fields on the home page still show UCLA and LAX.",
+    "kane": {
+      "exit": 1,
+      "secs": 50,
+      "status": "failed",
+      "reason_code": "assertion_error.confirmed_product_bug",
+      "summary": "The home page does not keep the entered route values when the user returns from the post-a-ride page with the browser Back button.\nPreserve the From and To values in browser history or restore them when the home page is revisited with Back; add a regression test for UCLA → LAX followed by Post a ride and browser Back.\nevidence: objective_contradiction: Leaving from and Going to are blank, but the constraint prohibits changing any field.",
+      "one_liner": "After posting a ride and returning with the browser Back button, the home-page route fields are empty instead of retaining UCLA and LAX.",
+      "credits": 13.166662499999997,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA4ZY94TB5Z3P58ZB3R2XJD7/dashboard/share/US_L8U3ZQA8H8WHHW37NTZ6BIL8SM5MCU4BBTM7BHF1DQPRN4P5JOWL8D8ZITSCEFVW?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com/"
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Update available: 0.10.19 → 0.10.20 — run `npm install -g @testmuai/kane-cli@latest` to update | Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/8f6bff58-5a57-460f-a029-d73fe2ee6dc0/evidence/2dcec5da-a38a-4650-98c2-3c3c45b2e326.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Form Field Persistence After Navigation",
+      "status": "Unverified",
+      "tc": "#TC-402",
+      "folder": "Browser back after submit",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 2,
+      "steps": [
+        "Navigate to https://www.knotride.com/",
+        "Agent",
+        "Leaving from and Going to are blank, but the constraint prohibits changing any field."
+      ],
+      "assertion_false": false,
+      "failure_banner": "Product bug found"
+    },
+    "ground_truth": {
+      "pass": false,
+      "observed": "url=https://www.knotride.com/ from=\"\" to=\"\""
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": false,
+      "flags": [
+        "FAILED_RUN_BADGED_UNVERIFIED",
+        "DASHBOARD_RENAMED(\"Verify Form Field Persistence After Navigation\")",
+        "STEP_COUNT_MISMATCH(1vs2)",
+        "CLI_DASH_STEPS_DIFFER(1vs3)"
+      ]
+    }
+  }
+]

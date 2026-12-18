@@ -625,6 +625,7 @@ const checks = {
     await p.goto(BASE + '/messages', { waitUntil: 'networkidle' });
     return { pass: new URL(p.url()).pathname === '/messages', observed: `url=${p.url()}` };
   },
+  async back_after_post_readonly(p) { return checks.back_after_post_keeps_fields(p); },
   async back_after_post_clears_fields(p) {
     const r = await checks.back_after_post_keeps_fields(p);
     return { pass: /from="" to=""/.test(r.observed), observed: r.observed };

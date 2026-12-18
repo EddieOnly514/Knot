@@ -1,0 +1,128 @@
+[
+  {
+    "run": "2026-12-18T02-32-34",
+    "id": "terms_updated_6_months",
+    "feature": "Kane date reasoning, true case",
+    "objective": "Open the Terms of Service from the footer and verify that its 'Last updated' date is within the last 6 months of today's date.",
+    "kane": {
+      "exit": 0,
+      "secs": 52,
+      "status": "passed",
+      "reason_code": "success.complete",
+      "summary": "Opened the Terms of Service page from the website footer, as requested.\nConfirmed that the Terms of Service “Last updated” date is within the past six months.\nThe Terms of Service page was successfully reached.",
+      "one_liner": "opened the Terms of Service on knotride.com",
+      "credits": 17.698942499999998,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA3FX51C0F06ZZE5QTPJ8W4S/dashboard/share/US_ZVHEVJRR6BDO4V7KTXJUQCVJROM5BDQ1YGAZIGGO2E9FSMI9VRTKCA7P8Y0DY9IH?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com",
+        "scroll: Scrolling to the Terms link in the footer",
+        "click: Clicking Terms of Service in the footer",
+        "wait: PRIMARY: wait for the Terms of Service heading to be visible",
+        "analyze: ANALYZE(textual_visual, \"the Terms of Service 'Last updated' date is within the ",
+        "assert: the Terms of Service 'Last updated' date is within the last 6 months of today's "
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/63161217-291b-48f3-a373-ff4152756d09/evidence/f0c99947-7a2c-4055-97ce-fa11d533b203.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Terms of Service Last Updated Date",
+      "status": "Unverified",
+      "tc": "#TC-373",
+      "folder": "Kane date reasoning, true case",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 6,
+      "steps": [
+        "Navigate to https://www.knotride.com",
+        "Scrolling to the Terms link in the footer",
+        "Clicking Terms of Service in the footer",
+        "the heading \"Terms of Service\" is visible",
+        "True",
+        "Waiting for the Terms of Service heading to appear",
+        "1 step",
+        "(1 step)",
+        "Checking the Terms of Service last updated date recency"
+      ],
+      "assertion_false": false,
+      "failure_banner": null
+    },
+    "ground_truth": {
+      "pass": true,
+      "observed": "last_updated=\"Aug 6, 2026\" age_days=134 limit=183"
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": true,
+      "flags": [
+        "DASHBOARD_RENAMED(\"Verify Terms of Service Last Updated Date\")",
+        "STEP_COUNT_MISMATCH(1vs6)",
+        "CLI_DASH_STEPS_DIFFER(6vs9)"
+      ]
+    }
+  },
+  {
+    "run": "2026-12-18T02-32-34",
+    "id": "privacy_updated_30_days",
+    "feature": "Kane date reasoning, false case",
+    "objective": "Open the Privacy Policy from the footer and verify that its 'Last updated' date is within the last 30 days of today's date.",
+    "kane": {
+      "exit": 1,
+      "secs": 47,
+      "status": "failed",
+      "reason_code": "assertion_error.confirmed_product_bug",
+      "summary": "The site is showing an out-of-date Privacy Policy update date.\nReview and update the Privacy Policy if it has been revised, or update the freshness requirement only if a 30-day update cadence is no longer intended.\nevidence: objective_contradiction: check FAILED: the Privacy Policy's 'Last updated' date is within the last 30 days of today's date — expected: 30 | obser",
+      "one_liner": "The Privacy Policy was reached successfully, but its displayed update date is 134 days old rather than within the required 30 days.",
+      "credits": 21.622705,
+      "test_url": "https://test-manager.lambdatest.com/projects/01M9YSQHAYRM217D8PSTY9JATW/test-cases/01MA3G04MQJAW38CH6VCS65X0M/dashboard/share/US_WW30Z4YH8NXSM1IBLMVLL9WY1QO3YH09VY4T29ULQ7J8FLJ88MKIRU3C435WXN2C?type=summary&agentView=true&fqdn=summary-page",
+      "steps": [
+        "navigate: Navigate to https://www.knotride.com",
+        "scroll: Scrolling to the Privacy link in the footer",
+        "click: Clicking Privacy Policy link in the footer",
+        "wait: PRIMARY: wait for the Privacy Policy page to load",
+        "analyze: ANALYZE(textual_visual, \"the Privacy Policy's 'Last updated' date is within the "
+      ],
+      "bug_events": 0,
+      "stderr_tail": "Running on: Desktop · Chrome | evidence: view locally with `kane-cli evidence serve /root/.testmuai/kaneai/sessions/3ab59983-60d0-4eb4-a739-02fe31cc512e/evidence/2a19d4ce-6a0d-489f-a50b-fe8d2e3c2eb3.evidence`"
+    },
+    "dashboard": {
+      "ok": true,
+      "title": "Verify Recent Privacy Policy Update",
+      "status": "Unverified",
+      "tc": "#TC-374",
+      "folder": "Kane date reasoning, false case",
+      "author": "Someone",
+      "header_steps": 1,
+      "listed_steps": 6,
+      "steps": [
+        "Navigate to https://www.knotride.com",
+        "Scrolling to the Privacy link in the footer",
+        "Clicking Privacy Policy link in the footer",
+        "the heading 'Privacy Policy' is visible",
+        "True",
+        "Waiting for the Privacy Policy page to load",
+        "1 step",
+        "(1 step)",
+        "Calculating the age of the Privacy Policy update date",
+        "lte",
+        "30"
+      ],
+      "assertion_false": true,
+      "failure_banner": "Product bug found"
+    },
+    "ground_truth": {
+      "pass": false,
+      "observed": "last_updated=\"Aug 6, 2026\" age_days=134 limit=30"
+    },
+    "verdict": {
+      "agree": true,
+      "product_ok": false,
+      "flags": [
+        "FAILED_RUN_BADGED_UNVERIFIED",
+        "DASHBOARD_RENAMED(\"Verify Recent Privacy Policy Update\")",
+        "STEP_COUNT_MISMATCH(1vs6)",
+        "CLI_DASH_STEPS_DIFFER(5vs11)"
+      ]
+    }
+  }
+]
